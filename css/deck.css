@@ -236,7 +236,7 @@ html:not(.js) .hint { display: none; }
   background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0% .09em no-repeat; transition: background-size .55s var(--ease);
 }
 .mail:hover, .mail:focus-visible { background-size: 100% .09em; }
-.soon { margin-top: 1.1rem; color: var(--muted); font-size: .9375rem; }
+.handle { margin-top: 1.1rem; color: var(--muted); font-size: .9375rem; }
 .colophon { display: grid; gap: .3rem; max-width: 64em; margin-top: clamp(.8rem, 3.4vh, 2.6rem); padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; line-height: 1.5; }
 
 /* ---------- Dikey düzen: telefon ve dar ekran ---------- */
@@ -278,8 +278,24 @@ html:not(.js) .hint { display: none; }
 [data-axis="y"] .step h3 { margin: .1rem 0 .35rem; }
 [data-axis="y"] .mail { font-size: clamp(1.7rem, 9.6vw, 4rem); margin: .9rem 0 1rem; }
 [data-axis="y"] .contact__text { font-size: 1rem; line-height: 1.45; }
-[data-axis="y"] .soon { margin-top: .8rem; font-size: .875rem; }
-[data-axis="y"] .colophon { margin-top: .9rem; padding-top: .7rem; font-size: .75rem; }
+[data-axis="y"] .handle { margin-top: .8rem; font-size: .875rem; }
+/* Telefonda sosyal hesaplar yalnızca simgeyle, tek satırda durur (adları ekran okuyucuya okunur). */
+[data-axis="y"] .contact .actions a.btn { position: relative; width: 2.75rem; padding: 0; }
+[data-axis="y"] .contact .actions a.btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Dört düğme her telefonda tek satırda kalır: dar ekranda kopyala düğmesi sıkışır, en kötü durumda yazısı kısalır. */
+[data-axis="y"] .contact .actions { flex-wrap: nowrap; }
+[data-axis="y"] .contact .actions button.btn { flex: 0 1 auto; min-width: 0; }
+[data-axis="y"] .contact .actions button.btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+@media (max-width: 380px) {
+  [data-axis="y"] .contact .actions { gap: .4rem; }
+  [data-axis="y"] .contact .actions button.btn { padding-inline: .8rem; }
+}
+@media (max-width: 350px) {
+  [data-axis="y"] .contact .actions { gap: .3rem; }
+  [data-axis="y"] .contact .actions button.btn { padding-inline: .7rem; }
+  [data-axis="y"] .contact .actions button.btn svg { display: none; }
+}
+[data-axis="y"] .colophon { margin-top: .7rem; padding-top: .6rem; font-size: .75rem; }
 
 @media (min-width: 600px) { /* tablet dikey: tek sütun ama ferah */
   [data-axis="y"] .slide__scroll { padding-inline: max(2.25rem, env(safe-area-inset-left, 0px)) max(2.25rem, env(safe-area-inset-right, 0px)); }

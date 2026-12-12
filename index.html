@@ -1,20 +1,14 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-deck>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Burak Kaya | Yazılım geliştirici</title>
 <meta name="description" data-i18n-content="meta_desc" content="Yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://burakkayadev.github.io; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef1f5">
-<script>
-/* İlk çizimden önce: betik var işareti ve tema (kayıtlı seçim, yoksa sistem tercihi). */
-(function(){var r=document.documentElement,t=null;r.className="js is-booting";
-try{t=localStorage.getItem("bk_portfolio_theme")}catch(e){}
-if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-r.setAttribute("data-theme",t);
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0b1320":"#eef1f5")})();
-</script>
+<script src="js/boot.js?v=6"></script>
 <link rel="canonical" href="https://burakkayadev.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://burakkayadev.com/">
@@ -27,25 +21,27 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("co
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@burakkayadev">
+<meta name="twitter:creator" content="@burakkayadev">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/base.css?v=4">
-<link rel="stylesheet" href="css/deck.css?v=4">
-<link rel="stylesheet" href="css/demos.css?v=4">
+<link rel="stylesheet" href="css/base.css?v=6">
+<link rel="stylesheet" href="css/deck.css?v=6">
+<link rel="stylesheet" href="css/demos.css?v=6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.com/","image":"https://burakkayadev.com/icon-512.png","jobTitle":"Software Developer","knowsAbout":["Python","JavaScript","C#",".NET","WPF","HTML","CSS","PowerShell","Game development"],"sameAs":["https://github.com/burakkayadev"]}
+{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.com/","image":"https://burakkayadev.com/icon-512.png","jobTitle":"Software Developer","knowsAbout":["Python","JavaScript","C#",".NET","WPF","HTML","CSS","PowerShell","Game development"],"sameAs":["https://github.com/burakkayadev","https://x.com/burakkayadev","https://www.instagram.com/burakkayadev/"]}
 </script>
-<script src="js/i18n.js?v=4" defer></script>
-<script src="js/site.js?v=4" defer></script>
-<script src="js/demos.js?v=4" defer></script>
+<script src="js/i18n.js?v=6" defer></script>
+<script src="js/site.js?v=6" defer></script>
+<script src="js/demos.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
 
 <header class="bar" id="bar">
-  <a class="mark" href="#intro" data-go="intro" aria-label="Burak Kaya"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g class="lg-ant"><path d="M256 116 L194 46 M256 116 L324 52" stroke="#6d7b8f" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="194" cy="46" r="20" fill="#ffc42e"/><circle cx="324" cy="52" r="20" fill="#ffc42e"/></g><defs><linearGradient id="lg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d58"/><stop offset="1" stop-color="#0e1a2b"/></linearGradient></defs><rect x="31" y="113" width="450" height="348" rx="88" fill="url(#lg-g)" stroke="#3a4d6a" stroke-width="6"/><rect x="70" y="150" width="372" height="274" rx="58" fill="#ffc42e"/><g fill="#0e1a2b"><path transform="translate(95.22 343.00) scale(0.20250 -0.20250)" d="M396 -14Q346 -14 308.5 5.0Q271 24 247.5 62.0Q224 100 216 156H197L194 0H62V259V720H223V545Q223 521 219.5 494.5Q216 468 210.5 439.0Q205 410 199 377H222Q236 431 259.0 467.0Q282 503 316.5 521.5Q351 540 398 540Q464 540 512.5 506.0Q561 472 588.0 409.5Q615 347 615 260Q615 176 588.5 114.5Q562 53 513.0 19.5Q464 -14 396 -14ZM336 116Q369 116 394.0 134.5Q419 153 432.5 186.5Q446 220 446 265Q446 311 433.0 343.5Q420 376 396.5 394.0Q373 412 340 412Q318 412 299.5 404.0Q281 396 267.0 382.0Q253 368 243.0 350.5Q233 333 228.0 313.5Q223 294 223 275V254Q223 233 229.0 209.0Q235 185 248.5 164.0Q262 143 283.5 129.5Q305 116 336 116Z"/><path transform="translate(219.96 343.00) scale(0.20250 -0.20250)" d="M62 0V721H220V323Q249 344 274.5 368.0Q300 392 321.5 418.0Q343 444 360.5 471.5Q378 499 391 528H575Q562 489 539.0 450.5Q516 412 483.0 379.5Q450 347 404.5 324.0Q359 301 302 293V275Q374 289 420.5 275.5Q467 262 495.0 232.0Q523 202 538.0 162.0Q553 122 563 83L584 0H409L399 50Q389 99 375.5 134.0Q362 169 337.0 188.5Q312 208 265 208H220V0Z"/></g><rect class="lg-cur" x="352.2" y="319" width="52" height="24" rx="5" fill="#0e1a2b"/></svg><span class="mark__name">Burak Kaya</span></a>
+  <a class="mark" href="#intro" data-go="intro" aria-label="Burak Kaya"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b47"/><stop offset="1" stop-color="#0b1320"/></linearGradient><linearGradient id="lg-gl" gradientUnits="userSpaceOnUse" x1="308" y1="0" x2="496" y2="0"><stop offset="0" stop-color="#ffdc7a"/><stop offset=".5" stop-color="#ffc42e"/><stop offset="1" stop-color="#f2ad0c"/></linearGradient><clipPath id="lg-sq"><rect width="512" height="512" rx="116"/></clipPath><clipPath id="lg-slab"><path d="M402.4 0.0 L510.4 0.0 L401.6 512.0 L293.6 512.0 Z"/></clipPath><g id="bk" transform="translate(28.39 398.92) scale(0.405 -0.405)"><path d="M353 -14Q308 -14 274.0 6.0Q240 26 217.5 65.5Q195 105 184 163H177V0H36V186V700H198V545Q198 518 195.5 487.0Q193 456 188.5 423.0Q184 390 178 356H187Q196 422 219.0 463.0Q242 504 278.0 523.0Q314 542 360 542Q419 542 462.5 512.0Q506 482 530.0 422.0Q554 362 554 271Q554 174 527.5 111.0Q501 48 455.5 17.0Q410 -14 353 -14ZM296 115Q326 115 347.0 134.5Q368 154 379.0 186.5Q390 219 390 258Q390 297 380.0 331.0Q370 365 349.0 386.0Q328 407 296 407Q282 407 267.5 402.0Q253 397 240.5 386.5Q228 376 218.0 359.5Q208 343 202.0 319.5Q196 296 196 266V259Q196 222 204.5 195.0Q213 168 227.0 150.0Q241 132 259.0 123.5Q277 115 296 115Z"/><path transform="translate(560 0)" d="M36 0V700H194V329Q228 347 252.5 370.0Q277 393 294.0 419.5Q311 446 321.5 473.5Q332 501 339 528H525Q514 488 493.5 450.5Q473 413 443.0 380.5Q413 348 373.5 322.0Q334 296 286 279V271Q348 281 387.5 273.5Q427 266 450.0 245.5Q473 225 485.5 194.0Q498 163 505 125L528 0H353L342 88Q338 120 331.0 148.0Q324 176 304.0 193.5Q284 211 241 211H194V0Z"/></g></defs><g clip-path="url(#lg-sq)"><rect width="512" height="512" fill="url(#lg-bg)"/><use href="#bk" fill="#eef2f7"/><g class="lg-slab" clip-path="url(#lg-slab)"><rect x="-512" width="1536" height="512" fill="url(#lg-gl)"/><g class="lg-ink"><use href="#bk" fill="#0b1320"/></g><path d="M402.4 0.0 L293.6 512.0" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none"/></g></g></svg><span class="mark__name">Burak Kaya</span></a>
   <div class="tools">
     <div class="lang" role="group" aria-label="Dil" data-i18n-aria="lang_label">
       <button type="button" data-lang="tr" aria-pressed="true" lang="tr">TR</button>
@@ -59,7 +55,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("co
 </header>
 
 <main class="stage" id="main" tabindex="-1">
-  <div class="cover" id="cover" aria-hidden="true"><img src="favicon.svg" width="72" height="72" alt=""></div>
+  <div class="cover" id="cover" aria-hidden="true"><img src="favicon.svg" width="72" height="72" alt="" fetchpriority="high"></div>
 
   <!-- 1. Giriş -->
   <section class="slide slide--intro" id="intro" data-tone="signal" aria-labelledby="intro-h">
@@ -284,12 +280,20 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("co
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
               <span data-i18n="cta_copy">Adresi kopyala</span>
             </button>
-            <a class="btn btn--glass" href="https://github.com/burakkayadev" target="_blank" rel="noopener">
+            <a class="btn btn--glass" href="https://github.com/burakkayadev" target="_blank" rel="me noopener" aria-label="GitHub'da @burakkayadev" data-i18n-aria="gh_label">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
               <span>GitHub</span>
             </a>
+            <a class="btn btn--glass" href="https://x.com/burakkayadev" target="_blank" rel="me noopener" aria-label="X'te @burakkayadev" data-i18n-aria="x_label">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X</span>
+            </a>
+            <a class="btn btn--glass" href="https://www.instagram.com/burakkayadev/" target="_blank" rel="me noopener" aria-label="Instagram'da @burakkayadev" data-i18n-aria="ig_label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+              <span>Instagram</span>
+            </a>
           </div>
-          <p class="soon" data-i18n="social_soon">Sosyal medya hesaplarım yakında burada olacak.</p>
+          <p class="handle" data-i18n="social_handle">GitHub, X ve Instagram'da aynı adla bulursun: @burakkayadev</p>
           <div class="colophon">
             <p data-i18n="site_note">Bu site çerçeve ve hazır kütüphane kullanılmadan elle yazıldı. Kayıtlar gerçek.</p>
             <p data-i18n="footer_note">TOUCHLINE 27 ticari olmayan bir hobi projesidir; herhangi bir kulüp, lig veya yayıncı ile resmî bağlantısı yoktur. Adlar ve logolar ilgili sahiplerine aittir.</p>

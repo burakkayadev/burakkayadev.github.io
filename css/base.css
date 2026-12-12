@@ -126,13 +126,13 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .js .bar.is-over::before { opacity: 1; }
 .is-booting .bar, .is-booting .rail { opacity: 0; }
 
-.mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em; }
-.logo { width: 2.5rem; height: 2.5rem; flex: none; overflow: visible; margin-top: -.3rem; }
-.logo .lg-ant { transform-box: view-box; transform-origin: 256px 116px; }
-.logo .lg-cur { animation: lg-blink 1.06s steps(1) infinite; }
-.mark:hover .lg-ant, .mark:focus-visible .lg-ant { animation: lg-wiggle .6s var(--ease); }
-@keyframes lg-blink { 50% { opacity: 0; } }
-@keyframes lg-wiggle { 30% { transform: rotate(-9deg); } 65% { transform: rotate(6deg); } }
+.mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em; white-space: nowrap; }
+@media (max-width: 350px) { .mark { gap: .5rem; font-size: 1rem; } } /* en dar telefonlarda ad tek satırda kalsın */
+.logo { width: 2.5rem; height: 2.5rem; flex: none; }
+/* Logodaki cam levha, üstüne gelince harflerin üzerinden kayar (sitedeki geçişin küçüğü). */
+.logo .lg-slab, .logo .lg-ink { transition: transform .75s var(--ease); }
+.mark:hover .lg-slab, .mark:focus-visible .lg-slab { transform: translateX(-232px); }
+.mark:hover .lg-ink, .mark:focus-visible .lg-ink { transform: translateX(232px); }
 
 .tools { display: inline-flex; align-items: center; gap: .5rem; }
 .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--rim); }

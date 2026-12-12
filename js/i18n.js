@@ -73,7 +73,8 @@ window.BK_I18N = {
 
     contact_title: "Bir fikrin mi var?",
     contact_text: "Yarım kalmış bir proje, bir uygulama, bir araç ya da bir site: aklındakini birkaç cümleyle yaz, nereden başlanacağını birlikte çıkaralım.",
-    social_soon: "Sosyal medya hesaplarım yakında burada olacak.",
+    social_handle: "GitHub, X ve Instagram'da aynı adla bulursun: @burakkayadev",
+    gh_label: "GitHub'da @burakkayadev", x_label: "X'te @burakkayadev", ig_label: "Instagram'da @burakkayadev",
     copied: "Adres kopyalandı.", copy_fail: "Kopyalanamadı. Adrese tıklayıp e-posta gönderebilirsin.",
     site_note: "Bu site çerçeve ve hazır kütüphane kullanılmadan elle yazıldı. Kayıtlar gerçek.",
     footer_note: "TOUCHLINE 27 ticari olmayan bir hobi projesidir; herhangi bir kulüp, lig veya yayıncı ile resmî bağlantısı yoktur. Adlar ve logolar ilgili sahiplerine aittir."
@@ -151,7 +152,8 @@ window.BK_I18N = {
 
     contact_title: "Got an idea?",
     contact_text: "A half-finished project, an app, a tool or a website: tell me what you have in mind in a few sentences, and we'll work out where to start together.",
-    social_soon: "My social media accounts will be listed here soon.",
+    social_handle: "Same name on GitHub, X and Instagram: @burakkayadev",
+    gh_label: "@burakkayadev on GitHub", x_label: "@burakkayadev on X", ig_label: "@burakkayadev on Instagram",
     copied: "Address copied.", copy_fail: "Couldn't copy. Click the address to send an email instead.",
     site_note: "This site is written by hand, with no framework or library. The recordings are real.",
     footer_note: "TOUCHLINE 27 is a non-commercial hobby project with no official affiliation to any club, league or broadcaster. Names and logos belong to their respective owners."

@@ -5,18 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sayfa bulunamadı | Burak Kaya</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://burakkayadev.github.io; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#eef1f5">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>
-/* Tema: ana sayfadaki seçim, yoksa sistem tercihi. */
-(function(){var r=document.documentElement,t=null;
-try{t=localStorage.getItem("bk_portfolio_theme")}catch(e){}
-if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-r.setAttribute("data-theme",t)})();
-</script>
-<link rel="stylesheet" href="/css/base.css?v=3">
+<script src="/js/boot.js?v=6"></script>
+<link rel="stylesheet" href="/css/base.css?v=6">
 <style>
   /* Ana sayfadaki cam levhanın tek başına hali: "404" yazısının üstünde durur, imleçle birlikte kayar. */
   body { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; overflow-x: hidden; }
@@ -60,17 +56,6 @@ r.setAttribute("data-theme",t)})();
   </div>
   <a class="btn btn--solid" href="/">Ana sayfaya dön / Back to home</a>
 </main>
-<script>
-  /* Cam, imlecin (ya da parmağın) altına kayar. Hareket azaltma açıksa yerinde durur. */
-  (function () {
-    var pane = document.getElementById("pane"), box = pane.parentNode;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    box.parentNode.addEventListener("pointermove", function (e) {
-      var r = box.getBoundingClientRect();
-      pane.classList.add("is-held");
-      pane.style.setProperty("--x", Math.max(0, Math.min(r.width - pane.offsetWidth, e.clientX - r.left - pane.offsetWidth / 2)).toFixed(1) + "px");
-    });
-  })();
-</script>
+<script src="/js/notfound.js?v=6" defer></script>
 </body>
 </html>

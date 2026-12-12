@@ -3,6 +3,7 @@
   "use strict";
 
   var win = window, doc = document, root = doc.documentElement;
+  if (!root.classList.contains("js")) root.classList.add("js", "is-booting"); // boot.js yüklenemediyse sahne yine kurulsun
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -693,21 +694,22 @@
 
   /* ---------- Sığdırma: dar ekranda kayıt çerçevesi kalan yüksekliğe göre kısalır ---------- */
   function fit() {
-    slides.forEach(function (s) {
-      var sc = s.scroll, pane = $(".pane", s.el), strips = $(".strips", s.el);
-      if (pane) pane.style.removeProperty("--pane-h");
-      if (strips) strips.style.removeProperty("--strips-h");
-      var over = sc.scrollHeight - sc.clientHeight;
-      if (over > 0 && pane) {
-        var vid = $("video", pane), h = vid.offsetHeight, nh = Math.max(axis === "y" ? 132 : 170, h - over);
-        if (nh < h) { pane.style.setProperty("--pane-h", Math.floor(nh) + "px"); over = sc.scrollHeight - sc.clientHeight; }
-      }
-      if (over > 0 && strips && axis === "y") {
-        var sh = strips.offsetHeight, ns = Math.max(64, sh - over);
-        if (ns < sh) strips.style.setProperty("--strips-h", Math.floor(ns) + "px");
-      }
-      sc.classList.toggle("is-overflow", sc.scrollHeight - sc.clientHeight > 1);
+    // Okuma ve yazmalar gruplanır: yedi slayt için yedi ayrı yerleşim hesabı yerine üç hesap yeter.
+    var over = function () { return slides.map(function (s) { return s.scroll.scrollHeight - s.scroll.clientHeight; }); };
+    var it = slides.map(function (s) { return { sc: s.scroll, pane: $(".pane", s.el), strips: $(".strips", s.el) }; });
+    it.forEach(function (x) { if (x.pane) x.pane.style.removeProperty("--pane-h"); if (x.strips) x.strips.style.removeProperty("--strips-h"); });
+    var o1 = over(), ph = it.map(function (x, i) { return o1[i] > 0 && x.pane ? $("video", x.pane).offsetHeight : 0; });
+    it.forEach(function (x, i) {
+      var nh = Math.max(axis === "y" ? 132 : 170, ph[i] - o1[i]);
+      if (ph[i] && nh < ph[i]) x.pane.style.setProperty("--pane-h", Math.floor(nh) + "px");
     });
+    var o2 = over(), sh = it.map(function (x, i) { return o2[i] > 0 && x.strips && axis === "y" ? x.strips.offsetHeight : 0; });
+    it.forEach(function (x, i) {
+      var ns = Math.max(64, sh[i] - o2[i]);
+      if (sh[i] && ns < sh[i]) x.strips.style.setProperty("--strips-h", Math.floor(ns) + "px");
+    });
+    var o3 = over();
+    it.forEach(function (x, i) { x.sc.classList.toggle("is-overflow", o3[i] > 1); });
   }
   function syncOver() { // içerik çubukların altına kaydığında çubuklar buzlu cama döner
     var sc = slides[cur].scroll, max = sc.scrollHeight - sc.clientHeight;

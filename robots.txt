@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://burakkayadev.github.io/sitemap.xml
+Sitemap: https://burakkayadev.com/sitemap.xml

@@ -20,10 +20,12 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc42e'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='29' font-weight='800' text-anchor='middle' fill='%230e1a2b'%3EBK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.github.io/","image":"https://burakkayadev.github.io/og.jpg","jobTitle":"Software Developer","knowsAbout":["Python","JavaScript","C#",".NET","WPF","HTML","CSS","PowerShell","Game development"],"sameAs":["https://github.com/burakkayadev"]}
+{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.github.io/","image":"https://burakkayadev.github.io/icon-512.png","jobTitle":"Software Developer","knowsAbout":["Python","JavaScript","C#",".NET","WPF","HTML","CSS","PowerShell","Game development"],"sameAs":["https://github.com/burakkayadev"]}
 </script>
 <style>
   @font-face {
@@ -117,7 +119,20 @@
   .top.is-stuck { border-bottom-color: var(--rule); }
   .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
   .mark { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em; }
-  .mark__bk { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--signal); color: var(--on-signal); font-size: .875rem; font-weight: 800; letter-spacing: 0; }
+  .mark__logo { width: 2.4rem; height: 2.4rem; flex: none; overflow: visible; margin-top: -.3rem; }
+  .logo .lg-screen, .logo .lg-text { transform-box: view-box; transform-origin: 256px 287px; }
+  .logo .lg-ant { transform-box: view-box; transform-origin: 256px 116px; }
+  .mark .lg-screen { animation: lg-on .5s var(--ease) .15s both; }
+  .mark .lg-b { animation: lg-type .01s .7s both; }
+  .mark .lg-k { animation: lg-type .01s .9s both; }
+  .mark .lg-cur { animation: lg-blink 1.06s 1.05s steps(1) infinite both; }
+  .mark:hover .lg-text, .mark:focus-visible .lg-text { animation: lg-glitch .42s steps(3) both; }
+  .mark:hover .lg-ant, .mark:focus-visible .lg-ant { animation: lg-wiggle .6s var(--ease); }
+  @keyframes lg-on { 0% { transform: scale(1, .02); filter: brightness(2.4); } 60% { transform: scale(1, 1.04); } 100% { transform: none; filter: none; } }
+  @keyframes lg-type { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lg-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes lg-glitch { 0% { transform: translateX(-14px) skewX(-8deg); opacity: .6; } 40% { transform: translateX(10px); opacity: 1; } 70% { transform: translateX(-5px) skewX(4deg); } 100% { transform: none; } }
+  @keyframes lg-wiggle { 30% { transform: rotate(-9deg); } 65% { transform: rotate(6deg); } }
   .nav { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.75rem); }
   .nav a { text-decoration: none; color: var(--muted); font-size: .9375rem; padding-block: .25rem; border-bottom: 2px solid transparent; }
   .nav a:hover { color: var(--ink); }
@@ -191,7 +206,7 @@
   .tv.is-off .tv__off::before { animation: tvoff .45s var(--ease) both; }
   @keyframes tvoff { 0% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(0); opacity: 0; } }
   .tv__panel { display: flex; flex-direction: column; align-items: center; gap: 2.2cqi; padding-top: .6cqi; }
-  .tv__brand { font: 800 clamp(.7rem, 2.5cqi, 1rem)/1 var(--display); letter-spacing: -.02em; color: var(--signal); }
+  .tv__brand { display: block; width: 6cqi; min-width: 22px; height: auto; }
   .tv__knob {
     position: relative; width: 7.2cqi; height: 7.2cqi; min-width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
     background: radial-gradient(circle at 35% 30%, #4a5a72, #1a2537 70%); box-shadow: 0 3px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2);
@@ -248,6 +263,10 @@
   .proj--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
   .proj--flip .proj__info { order: 2; }
   .proj__info { position: sticky; top: 6rem; }
+  .proj__stage { display: grid; gap: .9rem; min-width: 0; align-content: start; }
+  .viewseg { justify-self: start; }
+  .app--rec video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .rec-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #e5383b; box-shadow: 0 0 0 3px rgba(229,56,59,.25); }
   .proj__info h3 { display: flex; align-items: center; gap: .8rem; font-size: var(--step-3); line-height: 1; letter-spacing: -.035em; }
   .proj__info h3::before { content: ""; flex: none; width: .55rem; height: .9em; border-radius: 3px; background: var(--c); }
   .proj__info > p { margin-top: 1.25rem; max-width: 46ch; }
@@ -414,7 +433,7 @@
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="mark" href="#main"><span class="mark__bk" aria-hidden="true">BK</span><span class="mark__name">Burak Kaya</span></a>
+    <a class="mark" href="#main"><svg class="logo mark__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g class="lg-ant"><path d="M256 116 L194 46 M256 116 L324 52" stroke="#6d7b8f" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="194" cy="46" r="20" fill="#ffc42e"/><circle cx="324" cy="52" r="20" fill="#ffc42e"/></g><defs><linearGradient id="lg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d58"/><stop offset="1" stop-color="#0e1a2b"/></linearGradient></defs><rect class="lg-body" x="31" y="113" width="450" height="348" rx="88" fill="url(#lg-g)" stroke="#3a4d6a" stroke-width="6"/><rect class="lg-screen" x="70" y="150" width="372" height="274" rx="58" fill="#ffc42e"/><g class="lg-text" fill="#0e1a2b"><path class="lg-b" transform="translate(95.22 343.00) scale(0.20250 -0.20250)" d="M396 -14Q346 -14 308.5 5.0Q271 24 247.5 62.0Q224 100 216 156H197L194 0H62V259V720H223V545Q223 521 219.5 494.5Q216 468 210.5 439.0Q205 410 199 377H222Q236 431 259.0 467.0Q282 503 316.5 521.5Q351 540 398 540Q464 540 512.5 506.0Q561 472 588.0 409.5Q615 347 615 260Q615 176 588.5 114.5Q562 53 513.0 19.5Q464 -14 396 -14ZM336 116Q369 116 394.0 134.5Q419 153 432.5 186.5Q446 220 446 265Q446 311 433.0 343.5Q420 376 396.5 394.0Q373 412 340 412Q318 412 299.5 404.0Q281 396 267.0 382.0Q253 368 243.0 350.5Q233 333 228.0 313.5Q223 294 223 275V254Q223 233 229.0 209.0Q235 185 248.5 164.0Q262 143 283.5 129.5Q305 116 336 116Z"/><path class="lg-k" transform="translate(219.96 343.00) scale(0.20250 -0.20250)" d="M62 0V721H220V323Q249 344 274.5 368.0Q300 392 321.5 418.0Q343 444 360.5 471.5Q378 499 391 528H575Q562 489 539.0 450.5Q516 412 483.0 379.5Q450 347 404.5 324.0Q359 301 302 293V275Q374 289 420.5 275.5Q467 262 495.0 232.0Q523 202 538.0 162.0Q553 122 563 83L584 0H409L399 50Q389 99 375.5 134.0Q362 169 337.0 188.5Q312 208 265 208H220V0Z"/></g><rect class="lg-cur" x="352.2" y="319" width="52" height="24" rx="5" fill="#0e1a2b"/></svg><span class="mark__name">Burak Kaya</span></a>
     <nav class="nav" aria-label="Ana gezinme" data-i18n-aria="nav_label">
       <span class="nav nav__links">
         <a href="#projects" data-i18n="nav_projects">Projeler</a>
@@ -457,7 +476,7 @@
               </div>
             </div>
             <div class="tv__panel">
-              <span class="tv__brand" aria-hidden="true">BK</span>
+              <img class="tv__brand" src="favicon.svg" width="40" height="40" alt="">
               <button class="tv__knob" type="button" id="tv-next" aria-label="Sonraki kanal" data-i18n-aria="tv_next"></button>
               <span class="tv__grille" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               <div class="tv__ch" role="group" aria-label="Kanallar" data-i18n-aria="tv_channels">
@@ -505,6 +524,11 @@
           </dl>
           <a class="more" href="https://touchline27.com" target="_blank" rel="noopener"><span data-i18n="tl_link">Oyunun sitesine git</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
         </div>
+        <div class="proj__stage">
+          <div class="seg viewseg" role="group" aria-label="Görünüm" data-i18n-aria="view_label">
+            <button type="button" data-view="try" aria-pressed="true" data-i18n="view_try">Dene</button>
+            <button type="button" data-view="rec" aria-pressed="false" data-i18n="view_rec">Gerçek kayıt</button>
+          </div>
         <div class="app">
           <div class="app__bar" aria-hidden="true">
             <span class="app__addr">touchline27.com</span>
@@ -544,6 +568,11 @@
             <p class="hint" data-i18n="tl_hint">Oyuncuları sürükle ya da birini seçip ok tuşlarıyla taşı.</p>
           </div>
         </div>
+          <div class="app app--rec" hidden>
+            <div class="app__bar" aria-hidden="true"><span class="rec-dot"></span><span data-i18n="rec_bar">Gerçek ekran kaydı</span></div>
+            <video muted loop playsinline preload="none" poster="media/tv-tl.jpg" data-src="media/tv-tl.mp4" data-i18n-aria="tv_desc_tl"></video>
+          </div>
+        </div>
       </article>
 
       <!-- TekTıkla -->
@@ -558,6 +587,11 @@
           </dl>
           <a class="more" href="https://github.com/burakkayadev/TekTikla" target="_blank" rel="noopener"><span data-i18n="gh_link">GitHub'da incele</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
         </div>
+        <div class="proj__stage">
+          <div class="seg viewseg" role="group" aria-label="Görünüm" data-i18n-aria="view_label">
+            <button type="button" data-view="try" aria-pressed="true" data-i18n="view_try">Dene</button>
+            <button type="button" data-view="rec" aria-pressed="false" data-i18n="view_rec">Gerçek kayıt</button>
+          </div>
         <div class="app">
           <div class="app__bar" aria-hidden="true">
             <span class="app__icon">T</span><span>TekTıkla</span>
@@ -592,6 +626,11 @@
             <ul class="files" id="tt-files" hidden></ul>
           </div>
         </div>
+          <div class="app app--rec" hidden>
+            <div class="app__bar" aria-hidden="true"><span class="rec-dot"></span><span data-i18n="rec_bar">Gerçek ekran kaydı</span></div>
+            <video muted loop playsinline preload="none" poster="media/tv-tt.jpg" data-src="media/tv-tt.mp4" data-i18n-aria="tv_desc_tt"></video>
+          </div>
+        </div>
       </article>
 
       <!-- KolayKur -->
@@ -606,6 +645,11 @@
           </dl>
           <a class="more" href="https://github.com/burakkayadev/KolayKur" target="_blank" rel="noopener"><span data-i18n="gh_link">GitHub'da incele</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
         </div>
+        <div class="proj__stage">
+          <div class="seg viewseg" role="group" aria-label="Görünüm" data-i18n-aria="view_label">
+            <button type="button" data-view="try" aria-pressed="true" data-i18n="view_try">Dene</button>
+            <button type="button" data-view="rec" aria-pressed="false" data-i18n="view_rec">Gerçek kayıt</button>
+          </div>
         <div class="app">
           <div class="app__bar" aria-hidden="true">
             <span class="app__icon">K</span><span>KolayKur</span>
@@ -627,6 +671,11 @@
             <ul class="apps" id="kk-list"></ul>
             <div class="kk-foot"><span id="kk-count"></span></div>
             <p class="status" id="kk-status" aria-live="polite"></p>
+          </div>
+        </div>
+          <div class="app app--rec" hidden>
+            <div class="app__bar" aria-hidden="true"><span class="rec-dot"></span><span data-i18n="rec_bar">Gerçek ekran kaydı</span></div>
+            <video muted loop playsinline preload="none" poster="media/tv-kk.jpg" data-src="media/tv-kk.mp4" data-i18n-aria="tv_desc_kk"></video>
           </div>
         </div>
       </article>
@@ -728,6 +777,7 @@
       now_text: "Yeni projelere açığım.",
       tv_now: "Şimdi yayında: {name}", tv_paused: "Durduruldu: {name}", tv_next: "Sonraki kanal", tv_channels: "Kanallar",
       tv_pause: "Yayını durdur", tv_play: "Yayını başlat",
+      view_label: "Görünüm", view_try: "Dene", view_rec: "Gerçek kayıt", rec_bar: "Gerçek ekran kaydı",
       tv_desc_tl: "TOUCHLINE 27 maç motorundan gerçek kayıt", tv_desc_tt: "TekTıkla ile gerçek bir video analizi ve indirme", tv_desc_kk: "KolayKur ile gerçek bir uygulama araması",
       idx_caption: "Projelerin özeti", idx_project: "Proje", idx_what: "Ne yapıyor", idx_where: "Nerede çalışıyor", idx_state: "Durum",
       idx_tl_what: "3D futbol menajerlik oyunu", idx_tl_where: "Tarayıcı, Windows, Linux, Android",
@@ -794,6 +844,7 @@
       now_text: "Open to new projects.",
       tv_now: "Now showing: {name}", tv_paused: "Paused: {name}", tv_next: "Next channel", tv_channels: "Channels",
       tv_pause: "Pause the broadcast", tv_play: "Play the broadcast",
+      view_label: "View", view_try: "Try it", view_rec: "Real recording", rec_bar: "Real screen recording",
       tv_desc_tl: "A real recording from the TOUCHLINE 27 match engine", tv_desc_tt: "A real video analysis and download in TekTıkla", tv_desc_kk: "A real app search in KolayKur",
       idx_caption: "Project overview", idx_project: "Project", idx_what: "What it does", idx_where: "Where it runs", idx_state: "Status",
       idx_tl_what: "3D football management game", idx_tl_where: "Browser, Windows, Linux, Android",
@@ -1007,6 +1058,23 @@
     }
     tune(0, true);
     listeners.push(renderTv);
+
+    /* ---------- Projeler: deneme örneği ile gerçek kayıt arasında geçiş ---------- */
+    each(".proj__stage", function (st) {
+      var app = st.querySelector(".app:not(.app--rec)"), rec = st.querySelector(".app--rec"), v = rec.querySelector("video");
+      each("[data-view]", function (b) {
+        b.addEventListener("click", function () {
+          var r = b.getAttribute("data-view") === "rec";
+          app.hidden = r; rec.hidden = !r;
+          each("[data-view]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }, st);
+          if (r) {
+            if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+            if (reduce) v.controls = true;
+            else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          } else v.pause();
+        });
+      }, st);
+    });
 
     // Koordinatlar sahanın yüzdesi: x soldaki kendi kalemizden sağa, y yukarıdan aşağı.
     var FORM = {

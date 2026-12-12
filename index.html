@@ -1117,6 +1117,12 @@
       { k: "tt", name: "TekTıkla", desc: "tv_desc_tt", what: "idx_tt_what", led: "#7d9cff" },
       { k: "kk", name: "KolayKur", desc: "tv_desc_kk", what: "idx_kk_what", led: "#a98bf0" }
     ];
+    // Videolar her zaman GitHub Pages'ten gelir: orası parça isteklerini (Range) destekler, iPhone'daki Safari bunu şart koşar.
+    // Site başka bir alan adında (Cloudflare'deki kopya) açıldığında da videolar oradan istenir.
+    var GH_HOST = "burakkayadev.github.io";
+    var onSource = location.hostname === GH_HOST || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
+    var VIDEO_BASE = onSource ? "media/" : "https://" + GH_HOST + "/media/";
+    if (!onSource) { var pc = el("link"); pc.rel = "preconnect"; pc.href = "https://" + GH_HOST; document.head.appendChild(pc); }
     var tvEl = $("tv"), tvVid = $("tv-video"), tvScr = $("tv-screen"), tvCan = $("tv-static"), tvOsd = $("tv-osd"), tvL3 = $("tv-l3");
     var tv = { ch: 0, on: !reduce, off: false, visible: true, tuned: false, osdT: 0, l3T: 0, l3Off: 0, noise: 0 }; // off: kullanıcı güç düğmesiyle kapattı
     var nctx = tvCan.getContext("2d"), nimg = nctx.createImageData(tvCan.width, tvCan.height);
@@ -1172,7 +1178,7 @@
       var c = TV[tv.ch];
       if (!quiet) burst();
       tvVid.poster = "media/tv-" + c.k + ".jpg";
-      tvVid.src = "media/tv-" + c.k + ".mp4";
+      tvVid.src = VIDEO_BASE + "tv-" + c.k + ".mp4";
       tvOsd.classList.add("is-on"); tvL3.classList.remove("is-on");
       clearTimeout(tv.osdT); clearTimeout(tv.l3T); clearTimeout(tv.l3Off);
       tv.osdT = setTimeout(function () { tvOsd.classList.remove("is-on"); }, 1800);
@@ -1184,7 +1190,14 @@
       play();
     }
     tvVid.addEventListener("ended", function () { tune(tv.ch + 1); });
-    tvVid.addEventListener("error", function () { if (tvVid.src) setTimeout(function () { tune(tv.ch + 1, true); }, 400); });
+    // Video yüklenemezse sıradaki kanal denenir; üst üste hepsi başarısız olursa yayın durur (sonsuz deneme yapılmaz).
+    tvVid.addEventListener("playing", function () { tv.errs = 0; });
+    tvVid.addEventListener("error", function () {
+      if (!tvVid.getAttribute("src")) return;
+      tv.errs = (tv.errs || 0) + 1;
+      if (tv.errs >= TV.length) { tv.on = false; tvVid.removeAttribute("src"); tvVid.load(); renderTv(); return; }
+      setTimeout(function () { tune(tv.ch + 1, true); }, 400);
+    });
     each(".tv__ch button", function (b) { b.addEventListener("click", function () { tv.on = true; tv.off = false; tune(+b.getAttribute("data-ch")); }); });
     var knobTurn = 0;
     $("tv-next").addEventListener("click", function () {
@@ -1194,7 +1207,9 @@
     });
     $("tv-power").addEventListener("click", function () {
       tv.on = !tv.on; tv.off = !tv.on;
-      if (tv.on) { burst(); play(); } else tvVid.pause();
+      if (!tv.on) tvVid.pause();
+      else if (!tvVid.getAttribute("src")) tune(tv.ch); // yükleme başarısız olduysa yeniden dene
+      else { burst(); play(); }
       renderTv();
     });
     if ("IntersectionObserver" in window) {
@@ -1264,7 +1279,7 @@
           app.hidden = r; rec.hidden = !r;
           each("[data-view]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }, st);
           if (r) {
-            if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+            if (!v.getAttribute("src")) v.src = v.getAttribute("data-src").replace("media/", VIDEO_BASE);
             if (reduce) v.controls = true;
             else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
           } else v.pause();

@@ -3,185 +3,531 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta_title">Burak Kaya · Yazılım Geliştirici</title>
-<meta name="description" content="Fikirleri yapay zekayla çalışan ürünlere çeviriyorum. Uygulamalar, araçlar ve web projeleri.">
-<meta name="theme-color" content="#0e0f14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e0f14'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%23ff9a00'%3EB%3C/text%3E%3C/svg%3E">
+<title data-i18n="meta_title">Burak Kaya | Yazılım geliştirici</title>
+<meta name="description" data-i18n-content="meta_desc" content="Fikirleri yapay zekayla çalışan ürünlere çeviriyorum. Uygulamalar, günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f1f">
+<link rel="canonical" href="https://burakkayadev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burakkayadev.github.io/">
+<meta property="og:title" content="Burak Kaya | Yazılım geliştirici">
+<meta property="og:description" content="Fikirleri yapay zekayla çalışan ürünlere çeviriyorum.">
+<meta property="og:image" content="https://burakkayadev.github.io/og.jpg">
+<meta property="og:image:alt" content="Burak Kaya: Fikirleri yapay zekayla çalışan ürünlere çeviriyorum.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffa21f'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%231a1206'%3EBK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.github.io/","image":"https://burakkayadev.github.io/foto.jpg","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressCountry":"TR"},"sameAs":["https://github.com/burakkayadev"]}
+</script>
 <style>
+  @font-face {
+    font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(fonts/bricolage-latin-ext.woff2) format("woff2-variations"), url(fonts/bricolage-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(fonts/bricolage-latin.woff2) format("woff2-variations"), url(fonts/bricolage-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
   :root {
-    --bg: #0e0f14;
-    --bg-glow: #2b2f4a;
-    --text: #eaeaf0;
-    --text-soft: #cfd2e4;
-    --muted: #9aa0c0;
-    --faint: #8b90b0;
-    --accent: #ff9a00;
-    --card: rgba(255,255,255,.06);
-    --card-solid: #1a1c27;
-    --line: rgba(255,255,255,.13);
-    --radius: 16px;
-    --space-section: clamp(2.5rem, 2rem + 4vw, 5rem);
-    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --wall: #0a0f1f;
+    --wall-2: #111833;
+    --aurora-indigo: #3b3f9e;
+    --aurora-teal: #0e7c86;
+    --amber: #ffa21f;
+    --amber-hi: #ffb84d;
+    --amber-ink: #1a1206;
+    --text: #eef1fa;
+    --muted: #aab1cc;
+    --faint: #8f97b6;
+    --glass: rgba(255,255,255,.065);
+    --glass-2: rgba(255,255,255,.1);
+    --glass-solid: #161d36;
+    --stroke: rgba(255,255,255,.12);
+    --hairline: rgba(255,255,255,.22);
+    --pitch: #0f3a2a;
+
+    --display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --r-win: 22px;
+    --r-inner: 12px;
+    --gap: clamp(1rem, .7rem + 1vw, 1.5rem);
+    --section: clamp(4rem, 3rem + 5vw, 8rem);
+    --ease: cubic-bezier(.2,.7,.2,1);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: var(--font); color: var(--text); line-height: 1.6;
-    background: radial-gradient(circle at 12% -5%, var(--bg-glow) 0%, rgba(43,47,74,0) 55%), var(--bg);
-    background-attachment: fixed; min-height: 100vh; overflow-wrap: anywhere;
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--text);
+    background: var(--wall); min-height: 100vh; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
+  /* Masaüstü duvar kâğıdı: sabit aurora + ince doku */
+  body::before {
+    content: ""; position: fixed; inset: -10vmax; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(40vmax 32vmax at 18% 8%, rgba(59,63,158,.55), transparent 70%),
+      radial-gradient(36vmax 30vmax at 88% 22%, rgba(14,124,134,.42), transparent 70%),
+      radial-gradient(44vmax 26vmax at 70% 108%, rgba(255,162,31,.16), transparent 70%),
+      linear-gradient(180deg, var(--wall) 0%, var(--wall-2) 100%);
+    animation: wake 1.2s var(--ease) both;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+  img, svg { display: block; max-width: 100%; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--amber); color: var(--amber-ink); padding: .6rem 1rem; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 1rem; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 
-  header { border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
-  .brand { font-weight: 800; letter-spacing: .14em; font-size: .9rem; text-decoration: none; }
-  nav { display: flex; align-items: center; gap: 1.4rem; font-size: .9rem; color: var(--muted); }
-  nav a { text-decoration: none; }
-  nav a:hover { color: var(--text); }
-  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .lang button {
-    font: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .06em; color: var(--muted);
-    background: transparent; border: 0; padding: .3rem .8rem; cursor: pointer;
-  }
-  .lang button[aria-pressed="true"] { color: var(--bg); background: var(--accent); }
-  @media (max-width: 600px) { nav a { display: none; } }
-
-  .hero { padding-block: clamp(3rem, 2rem + 8vw, 7rem) var(--space-section); }
-  .eyebrow { color: var(--accent); font-size: .8rem; letter-spacing: .18em; font-weight: 700; }
-  h1 { font-size: clamp(2rem, 1.2rem + 4.5vw, 4rem); line-height: 1.08; letter-spacing: -.02em; margin: .8rem 0 1rem; max-width: 18ch; }
-  .lead { color: var(--muted); font-size: clamp(1rem, .95rem + .4vw, 1.2rem); max-width: 52ch; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.8rem; }
-  .btn {
-    display: inline-block; text-decoration: none; font-weight: 700; padding: .75rem 1.4rem; border-radius: 999px;
-    background: var(--accent); color: var(--bg); transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,154,0,.25); }
-  .soft-link { color: var(--muted); text-decoration: none; }
-  .soft-link:hover { color: var(--text); }
-
-  section { padding-block: 0 var(--space-section); }
-  h2 { font-size: .8rem; letter-spacing: .18em; color: var(--muted); font-weight: 700; margin-bottom: 1.2rem; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    display: flex; flex-direction: column; min-width: 0;
-    transition: transform .2s ease, border-color .2s ease;
+  /* Cam yüzey */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--stroke);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.6);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .card, .contact { background: var(--card-solid); }
+    .glass { background: var(--glass-solid); }
   }
-  .card:hover, .card:focus-within { transform: translateY(-3px); border-color: rgba(255,154,0,.5); }
-  .art { height: 96px; }
-  .art.g1 { background: linear-gradient(135deg, #1f6f43, #0e3b25); }
-  .art.g2 { background: linear-gradient(135deg, #7b2ff7, #2a1068); }
-  .art.g3 { background: linear-gradient(135deg, #0d6efd, #06285c); }
-  .card-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-  .card h3 { font-size: 1.15rem; }
-  .card p { color: var(--muted); font-size: .95rem; }
-  .status { color: var(--faint); font-size: .8rem; letter-spacing: .04em; margin-top: auto; padding-top: .4rem; }
-  .card a { color: var(--accent); font-weight: 700; text-decoration: none; }
-  .card a:hover { text-decoration: underline; }
-
-  .about { color: var(--text-soft); max-width: 62ch; font-size: 1.05rem; }
-
-  .contact {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem;
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
-  .contact p { color: var(--text-soft); margin-bottom: 1rem; }
-  .socials { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
-  .socials li { border: 1px dashed rgba(255,255,255,.25); border-radius: 999px; padding: .25rem .9rem; color: var(--faint); font-size: .85rem; }
 
-  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: .8rem; padding-block: 1.4rem 2rem; }
-  footer p + p { margin-top: .5rem; }
+  /* Üst çubuk */
+  .topbar { position: sticky; top: 0; z-index: 20; border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+  .mark { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font-family: var(--display); font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
+  .mark__logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--amber); color: var(--amber-ink); font-weight: 800; font-size: .85rem; letter-spacing: .02em; }
+  .nav { display: flex; align-items: center; gap: .3rem; }
+  .nav a { text-decoration: none; color: var(--muted); padding: .45rem .8rem; border-radius: 999px; font-size: .95rem; transition: color .2s, background-color .2s; }
+  .nav a:hover { color: var(--text); background: var(--glass); }
+  .nav a[aria-current="true"] { color: var(--text); background: var(--glass-2); }
+  .lang { display: inline-flex; margin-left: .6rem; padding: 3px; border-radius: 999px; border: 1px solid var(--stroke); background: rgba(0,0,0,.18); }
+  .lang button { border: 0; background: transparent; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .04em; padding: .3rem .7rem; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--amber); color: var(--amber-ink); }
+  @media (max-width: 680px) { .nav a { display: none; } .lang { margin-left: 0; } }
 
+  /* Karşılama */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem) var(--section); }
+  .hero__hi { color: var(--muted); font-size: 1.1rem; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 720; font-size: clamp(2.5rem, 1.2rem + 5vw, 5.25rem);
+    line-height: 1.02; letter-spacing: -.035em; margin: .6rem 0 1.4rem; max-width: 15ch; text-wrap: balance;
+  }
+  .hero__lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); max-width: 52ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .75rem 1.35rem; border-radius: 999px;
+    font-weight: 650; text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .18s var(--ease), background-color .18s, box-shadow .18s;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn--primary { background: var(--amber); color: var(--amber-ink); box-shadow: 0 10px 30px -12px rgba(255,162,31,.6); }
+  .btn--primary:hover { background: var(--amber-hi); transform: translateY(-1px); }
+  .btn--ghost { background: var(--glass); border-color: var(--stroke); color: var(--text); }
+  .btn--ghost:hover { background: var(--glass-2); }
+  .btn:active { transform: translateY(1px); }
+
+  .hero > div > * { animation: rise .8s var(--ease) both; }
+  .hero > div > :nth-child(2) { animation-delay: .08s; }
+  .hero > div > :nth-child(3) { animation-delay: .16s; }
+  .hero > div > :nth-child(4) { animation-delay: .24s; }
+  .portrait { position: relative; animation: rise .9s .2s var(--ease) both; }
+  .portrait__win { border-radius: var(--r-win); overflow: hidden; transform: rotate(1.5deg); }
+  .portrait__win img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; }
+  .now {
+    position: absolute; left: -1.5rem; bottom: -1.4rem; max-width: 78%; border-radius: 16px; padding: .8rem 1rem;
+    display: flex; gap: .7rem; align-items: flex-start; transform: rotate(-1.5deg);
+  }
+  .now__dot { width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; margin-top: .4rem; flex: none; box-shadow: 0 0 0 4px rgba(61,220,132,.18); }
+  .now__text { font-size: .98rem; line-height: 1.35; font-weight: 600; }
+
+  /* Pencere bileşeni */
+  .win { border-radius: var(--r-win); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .win__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .8rem .7rem 1.1rem; border-bottom: 1px solid var(--stroke); }
+  .win__title { font-family: var(--display); font-weight: 650; font-size: 1.15rem; letter-spacing: -.01em; }
+  .win__ctrl { display: flex; gap: .2rem; color: var(--faint); }
+  .win__ctrl svg { width: 30px; height: 22px; padding: 6px 10px; }
+  .win__demo { padding: 1.1rem; border-bottom: 1px solid var(--stroke); background: rgba(0,0,0,.14); }
+  .win__body { padding: 1.2rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+  .win__body p { color: var(--muted); max-width: 60ch; }
+  .win__foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding-top: .4rem; }
+  .state { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--faint); }
+  .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  .state--live::before { background: #3ddc84; box-shadow: 0 0 0 3px rgba(61,220,132,.18); }
+  .go { display: inline-flex; align-items: center; gap: .4rem; color: var(--amber); font-weight: 650; text-decoration: none; padding: .35rem 0; }
+  .go:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .go svg { width: 14px; height: 14px; }
+
+  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .section-head h2, .about h2, .contact h2 { font-family: var(--display); font-weight: 680; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.1rem); line-height: 1.05; letter-spacing: -.03em; }
+  .section-head p { color: var(--muted); max-width: 52ch; }
+  section { scroll-margin-top: 80px; }
+  .projects { padding-bottom: var(--section); }
+  .bento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tl tl" "tt kk"; gap: var(--gap); }
+  .win--tl { grid-area: tl; }
+  .win--tt { grid-area: tt; }
+  .win--kk { grid-area: kk; }
+  .win__split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); flex: 1; }
+  .win__title--addr { font-family: var(--body); font-weight: 500; font-size: .9rem; color: var(--muted); letter-spacing: 0; }
+  .tl-name { font-family: var(--display); font-weight: 750; font-size: clamp(2rem, 1.3rem + 1.8vw, 2.9rem); line-height: 1; letter-spacing: -.035em; margin-bottom: .3rem; }
+  .win--tl .win__demo { border-bottom: 0; border-right: 1px solid var(--stroke); padding: 1.3rem; }
+  .win--tl .win__body { padding: 1.6rem 1.7rem; gap: 1rem; }
+  .win--tl .win__body p { font-size: 1.15rem; color: var(--text); }
+  .win--tl .win__body .tl-platforms { font-size: 1rem; color: var(--muted); }
+
+  /* Ortak demo kontrolleri */
+  .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip {
+    position: relative;
+    border: 1px solid var(--stroke); background: var(--glass); color: var(--muted); border-radius: 999px;
+    padding: .38rem .85rem; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--hairline); }
+  .chip[aria-pressed="true"], .chip:has(input:checked) { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip:has(input:focus-visible) { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .demo-status { color: var(--faint); font-size: .85rem; min-height: 1.4em; margin-top: .7rem; }
+
+  /* TOUCHLINE: taktik tahtası */
+  .pitch { width: 100%; height: auto; border-radius: var(--r-inner); background: var(--pitch); }
+  .pitch .line { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1.2; }
+  .pitch .stripe { fill: rgba(255,255,255,.025); }
+  .pl { transition: transform .7s var(--ease); }
+  .pl circle { fill: var(--amber); stroke: var(--amber-ink); stroke-width: 1.5; }
+  .pl--gk circle { fill: #eef1fa; }
+  .tl-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .9rem; }
+  .tl-controls .demo-status { margin: 0; }
+
+  /* TekTıkla */
+  .tt-url { display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; border-radius: var(--r-inner); border: 1px solid var(--stroke); background: rgba(0,0,0,.22); font-size: .88rem; color: var(--muted); min-width: 0; }
+  .tt-url svg { width: 16px; height: 16px; flex: none; color: var(--faint); }
+  .tt-url span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .tt-opts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: .8rem; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  .tt-run { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.2ch; align-items: center; gap: .8rem; margin-top: .9rem; }
+  .btn-mini { border: 0; border-radius: 10px; padding: .5rem 1rem; font-weight: 700; font-size: .9rem; background: var(--amber); color: var(--amber-ink); cursor: pointer; min-height: 38px; }
+  .btn-mini:hover { background: var(--amber-hi); }
+  .btn-mini:disabled { background: var(--glass-2); color: var(--faint); cursor: default; }
+  .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--amber), var(--amber-hi)); }
+  .tt-pct { font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--muted); text-align: right; }
+
+  /* KolayKur */
+  .kk-search { display: flex; align-items: center; gap: .6rem; padding: 0 .8rem; border-radius: var(--r-inner); border: 1px solid var(--stroke); background: rgba(0,0,0,.22); }
+  .kk-search:focus-within { border-color: var(--amber); }
+  .kk-search svg { width: 16px; height: 16px; color: var(--faint); flex: none; }
+  .kk-search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .6rem 0; outline: none; font-size: .92rem; }
+  .kk-search input::placeholder { color: var(--faint); }
+  .kk-list { list-style: none; padding: 0; margin-top: .6rem; display: grid; gap: .3rem; }
+  .kk-item { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .45rem .5rem; border-radius: 10px; }
+  .kk-item:hover { background: rgba(255,255,255,.04); }
+  .kk-item[hidden] { display: none; }
+  .kk-ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-family: var(--display); font-weight: 750; color: #fff; }
+  .kk-name { font-size: .93rem; line-height: 1.25; }
+  .kk-src { display: block; color: var(--faint); font-size: .76rem; }
+  .kk-btn { min-width: 6.5rem; background: var(--glass); color: var(--amber); border: 1px solid var(--stroke); }
+  .kk-btn:hover { background: var(--glass-2); }
+  .kk-btn[data-state="busy"]:disabled { background: var(--glass); color: var(--muted); }
+  .kk-btn[data-state="done"]:disabled { background: rgba(61,220,132,.14); border-color: rgba(61,220,132,.3); color: #7ff0b0; }
+
+  /* Hakkımda */
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); padding-bottom: var(--section); align-items: start; }
+  .about__text p { color: var(--muted); font-size: 1.1rem; max-width: 56ch; }
+  .about__text p + p { margin-top: 1rem; }
+  .about h2 { margin-bottom: 1.2rem; }
+  .lately { border-radius: var(--r-win); padding: 1.4rem 1.5rem; }
+  .lately h3 { font-family: var(--display); font-weight: 650; font-size: 1.2rem; margin-bottom: .8rem; }
+  .lately ul { list-style: none; padding: 0; display: grid; gap: .1rem; }
+  .lately li { display: flex; gap: .8rem; align-items: baseline; padding: .65rem 0; border-top: 1px solid var(--stroke); color: var(--text); }
+  .lately li:first-child { border-top: 0; }
+  .lately li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex: none; transform: translateY(-2px); }
+
+  /* İletişim */
+  .contact { border-radius: calc(var(--r-win) + 6px); padding: clamp(1.8rem, 1rem + 4vw, 3.5rem); margin-bottom: var(--section); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .contact p { color: var(--muted); font-size: 1.1rem; margin-top: 1rem; max-width: 46ch; }
+  .contact .actions { margin-top: 0; justify-content: flex-end; }
+  .contact .contact__social { grid-column: 1 / -1; max-width: none; margin-top: 0; color: var(--faint); font-size: .9rem; padding-top: 1.2rem; border-top: 1px solid var(--stroke); }
+
+  footer { border-top: 1px solid var(--stroke); color: var(--faint); font-size: .85rem; padding-block: 1.6rem 2.4rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
+  footer p:first-child { max-width: 72ch; }
+
+  /* Bildirim */
+  .toast {
+    position: fixed; left: 50%; bottom: 1.5rem; z-index: 40; transform: translate(-50%, 140%); opacity: 0;
+    border-radius: 999px; padding: .7rem 1.2rem; font-weight: 600; font-size: .95rem; pointer-events: none;
+    transition: transform .35s var(--ease), opacity .35s;
+  }
+  .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes wake { from { opacity: 0; } }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .portrait { max-width: 340px; margin-inline: auto 1.5rem; }
+    .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tl" "tt" "kk"; }
+    .win__split { grid-template-columns: minmax(0, 1fr); }
+    .win--tl .win__demo { border-right: 0; border-bottom: 1px solid var(--stroke); padding: 1.1rem; }
+    .win--tl .win__body { padding: 1.2rem 1.25rem 1.35rem; }
+    .section-head, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+    .contact .actions { justify-content: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .now { left: -.6rem; max-width: 88%; }
+    .tt-run { grid-template-columns: auto minmax(0, 1fr); }
+    .tt-pct { display: none; }
+    .btn { width: 100%; justify-content: center; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn, .card { transition: none; }
-    .btn:hover, .card:hover, .card:focus-within { transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
-<header>
+<a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+<header class="topbar glass">
   <div class="wrap">
-    <a class="brand" href="#top">BURAK KAYA</a>
-    <nav aria-label="Ana gezinme" data-i18n-aria="nav_label">
+    <a class="mark" href="#main"><span class="mark__logo" aria-hidden="true">BK</span>Burak Kaya</a>
+    <nav class="nav" aria-label="Ana gezinme" data-i18n-aria="nav_label">
       <a href="#projects" data-i18n="nav_projects">Projeler</a>
       <a href="#about" data-i18n="nav_about">Hakkımda</a>
       <a href="#contact" data-i18n="nav_contact">İletişim</a>
-      <span class="lang" role="group" aria-label="Dil / Language">
-        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <span class="lang" role="group" aria-label="Dil" data-i18n-aria="lang_label">
+        <button type="button" data-lang="tr" aria-pressed="true" lang="tr">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       </span>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
   <div class="wrap">
+
     <div class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">YAZILIM GELİŞTİRİCİ · İSTANBUL</p>
-      <h1 data-i18n="hero_title">Fikirleri yapay zekayla çalışan ürünlere çeviriyorum.</h1>
-      <p class="lead" data-i18n="hero_lead">Uygulamalar, günlük işleri kolaylaştıran araçlar ve sade arayüzlü web projeleri.</p>
-      <div class="actions">
-        <a class="btn" href="mailto:burakcnkkaya@gmail.com" data-i18n="cta_mail">E-posta gönder</a>
-        <a class="soft-link" href="#projects" data-i18n="cta_projects">Projelere göz at ↓</a>
+      <div>
+        <p class="hero__hi" data-i18n="hero_hi">Merhaba, ben Burak.</p>
+        <h1 data-i18n="hero_title">Fikirleri yapay zekayla çalışan ürünlere çeviriyorum.</h1>
+        <p class="hero__lead" data-i18n="hero_lead">İstanbul'da yaşıyorum. Günlük işleri kolaylaştıran araçlar, sade arayüzlü uygulamalar ve hayalini kurduğum bir futbol menajerlik oyunu yapıyorum.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:burakcnkkaya@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span data-i18n="cta_mail">E-posta gönder</span>
+          </a>
+          <button class="btn btn--ghost" type="button" data-copy>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span data-i18n="cta_copy">Adresi kopyala</span>
+          </button>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="portrait__win glass">
+          <img src="foto.jpg" width="460" height="460" alt="Burak Kaya'nın portresi" data-i18n-alt="photo_alt" fetchpriority="high">
+        </div>
+        <div class="now glass">
+          <span class="now__dot" aria-hidden="true"></span>
+          <p class="now__text" data-i18n="now_text">Yeni fikirlere ve projelere açığım.</p>
+        </div>
       </div>
     </div>
 
-    <section id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h" data-i18n="projects_title">PROJELER</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="art g1" aria-hidden="true"></div>
-          <div class="card-body">
-            <h3>TOUCHLINE 27</h3>
-            <p data-i18n="p1_desc">3D futbol menajerlik oyunu. Hep yapmak istediğim bir hayaldi; isteyen oynayabilir. Kişisel, ticari olmayan bir hobi projesi.</p>
-            <span class="status" data-i18n="p1_status">Gelişiyor</span>
-            <a href="https://touchline27.com" target="_blank" rel="noopener" data-i18n="p1_link">Oyna / İndir →</a>
+    <section class="projects" id="projects" aria-labelledby="projects-h">
+      <div class="section-head">
+        <h2 id="projects-h" data-i18n="projects_title">Yaptıklarım</h2>
+        <p data-i18n="projects_intro">Her biri gerçek bir ihtiyaçtan doğdu. Pencerelerdeki küçük arayüzler ekran görüntüsü değil; her uygulamanın ne yaptığını göstermek için çizildi. Deneyebilirsin.</p>
+      </div>
+
+      <div class="bento">
+        <!-- TOUCHLINE 27 -->
+        <article class="win win--tl glass" aria-labelledby="tl-h">
+          <div class="win__bar">
+            <span class="win__title win__title--addr">touchline27.com</span>
+            <span class="win__ctrl" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor"/></svg>
+              <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor"/></svg>
+              <svg viewBox="0 0 10 10"><path d="m1.5 1.5 7 7m0-7-7 7" stroke="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="win__split">
+          <div class="win__demo">
+            <svg class="pitch" viewBox="0 0 300 196" role="img" aria-label="Taktik tahtası çizimi" data-i18n-aria="tl_board">
+              <rect class="stripe" x="0" y="0" width="300" height="196"/>
+              <rect class="stripe" x="37.5" y="0" width="37.5" height="196"/>
+              <rect class="stripe" x="112.5" y="0" width="37.5" height="196"/>
+              <rect class="stripe" x="187.5" y="0" width="37.5" height="196"/>
+              <rect class="stripe" x="262.5" y="0" width="37.5" height="196"/>
+              <rect class="line" x="8" y="8" width="284" height="180" rx="2"/>
+              <path class="line" d="M150 8v180"/>
+              <circle class="line" cx="150" cy="98" r="24"/>
+              <rect class="line" x="8" y="54" width="40" height="88"/>
+              <rect class="line" x="252" y="54" width="40" height="88"/>
+              <rect class="line" x="8" y="78" width="14" height="40"/>
+              <rect class="line" x="278" y="78" width="14" height="40"/>
+              <g id="tl-players"></g>
+            </svg>
+            <div class="tl-controls">
+              <div class="chip-row" role="group" aria-label="Diziliş seç" data-i18n-aria="tl_pick">
+                <button class="chip" type="button" data-formation="4-3-3" aria-pressed="true">4-3-3</button>
+                <button class="chip" type="button" data-formation="4-4-2" aria-pressed="false">4-4-2</button>
+                <button class="chip" type="button" data-formation="3-5-2" aria-pressed="false">3-5-2</button>
+              </div>
+              <p class="demo-status" id="tl-status" aria-live="polite">Diziliş: 4-3-3</p>
+            </div>
+          </div>
+          <div class="win__body">
+            <h3 class="tl-name" id="tl-h">TOUCHLINE 27</h3>
+            <p data-i18n="tl_desc">Hep yapmak istediğim 3D futbol menajerlik oyunu. Ticari bir amacım yok; isteyen oynayabilir.</p>
+            <p class="tl-platforms" data-i18n="tl_platforms">Tarayıcıda oynanıyor; Windows, Linux ve Android için de indirilebiliyor.</p>
+            <div class="win__foot">
+              <span class="state state--live" data-i18n="state_live">Gelişiyor</span>
+              <a class="go" href="https://touchline27.com" target="_blank" rel="noopener">
+                <span data-i18n="tl_link">Oyunun sitesine git</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+              </a>
+            </div>
+          </div>
           </div>
         </article>
-        <article class="card">
-          <div class="art g2" aria-hidden="true"></div>
-          <div class="card-body">
-            <h3>TekTıkla</h3>
-            <p data-i18n="p2_desc">Bütün sitelerden video indirici: tüm kaliteler, MP3, altyazı ve AI video özeti. Windows için.</p>
-            <span class="status" data-i18n="p_status_stopped">Geliştirme durdu, kullanılabilir</span>
-            <a href="https://github.com/burakkayadev/TekTikla" target="_blank" rel="noopener" data-i18n="link_github">GitHub →</a>
+
+        <!-- TekTıkla -->
+        <article class="win win--tt glass" aria-labelledby="tt-h">
+          <div class="win__bar">
+            <h3 class="win__title" id="tt-h">TekTıkla</h3>
+            <span class="win__ctrl" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor"/></svg>
+              <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor"/></svg>
+              <svg viewBox="0 0 10 10"><path d="m1.5 1.5 7 7m0-7-7 7" stroke="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="win__demo">
+            <div class="tt-url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+              <span>https://video.ornek/izle/yaz-tatili-2026</span>
+              <span class="sr-only" data-i18n="tt_url">Örnek video bağlantısı</span>
+            </div>
+            <div class="tt-opts">
+              <fieldset class="chip-row">
+                <legend class="sr-only" data-i18n="tt_format">Biçim</legend>
+                <label class="chip"><input type="radio" name="tt-fmt" value="1080p" checked><span>1080p</span></label>
+                <label class="chip"><input type="radio" name="tt-fmt" value="4K"><span>4K</span></label>
+                <label class="chip"><input type="radio" name="tt-fmt" value="MP3"><span>MP3</span></label>
+              </fieldset>
+              <div class="chip-row">
+                <label class="chip"><input type="checkbox" data-opt="sub" checked><span data-i18n="tt_sub">Altyazı</span></label>
+                <label class="chip"><input type="checkbox" data-opt="ai"><span data-i18n="tt_ai">AI özet</span></label>
+              </div>
+            </div>
+            <div class="tt-run">
+              <button class="btn-mini" type="button" id="tt-go">İndir</button>
+              <div class="bar" aria-hidden="true"><i id="tt-fill"></i></div>
+              <span class="tt-pct" id="tt-pct" aria-hidden="true">0%</span>
+            </div>
+            <p class="demo-status" id="tt-status" aria-live="polite">Biçimi seç ve indir.</p>
+          </div>
+          <div class="win__body">
+            <p data-i18n="tt_desc">Linki yapıştır, kaliteyi seç, indir. Tüm kaliteler, MP3, altyazı ve yapay zekayla video özeti. Windows için.</p>
+            <div class="win__foot">
+              <span class="state" data-i18n="state_stopped">Geliştirme durdu, kullanılabilir</span>
+              <a class="go" href="https://github.com/burakkayadev/TekTikla" target="_blank" rel="noopener">
+                <span data-i18n="gh_link">GitHub'da incele</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+              </a>
+            </div>
           </div>
         </article>
-        <article class="card">
-          <div class="art g3" aria-hidden="true"></div>
-          <div class="card-body">
-            <h3>KolayKur</h3>
-            <p data-i18n="p3_desc">Windows için tek tıkla uygulama kurucu: uygulamaları terminalsiz ara, kur, güncelle, kaldır.</p>
-            <span class="status" data-i18n="p_status_stopped2">Geliştirme durdu, kullanılabilir</span>
-            <a href="https://github.com/burakkayadev/KolayKur" target="_blank" rel="noopener" data-i18n="link_github2">GitHub →</a>
+
+        <!-- KolayKur -->
+        <article class="win win--kk glass" aria-labelledby="kk-h">
+          <div class="win__bar">
+            <h3 class="win__title" id="kk-h">KolayKur</h3>
+            <span class="win__ctrl" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor"/></svg>
+              <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor"/></svg>
+              <svg viewBox="0 0 10 10"><path d="m1.5 1.5 7 7m0-7-7 7" stroke="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="win__demo">
+            <label class="kk-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only" data-i18n="kk_search_label">Uygulama ara</span>
+              <input type="search" id="kk-q" placeholder="Uygulama ara" data-i18n-ph="kk_ph" autocomplete="off">
+            </label>
+            <ul class="kk-list" id="kk-list">
+              <li class="kk-item" data-app="1"><span class="kk-ico" style="background:#2f6fec" aria-hidden="true">T</span><span class="kk-name"><span data-i18n="kk_app1">Tarayıcı</span><span class="kk-src">winget</span></span><button class="btn-mini kk-btn" type="button">Kur</button></li>
+              <li class="kk-item" data-app="2"><span class="kk-ico" style="background:#e0662b" aria-hidden="true">V</span><span class="kk-name"><span data-i18n="kk_app2">Video oynatıcı</span><span class="kk-src">winget</span></span><button class="btn-mini kk-btn" type="button">Kur</button></li>
+              <li class="kk-item" data-app="3"><span class="kk-ico" style="background:#7c4ddb" aria-hidden="true">A</span><span class="kk-name"><span data-i18n="kk_app3">Arşiv aracı</span><span class="kk-src">Microsoft Store</span></span><button class="btn-mini kk-btn" type="button">Kur</button></li>
+            </ul>
+            <p class="demo-status" id="kk-status" aria-live="polite"></p>
+          </div>
+          <div class="win__body">
+            <p data-i18n="kk_desc">Windows uygulamalarını terminal açmadan ara, kur, güncelle ve kaldır. winget ve Microsoft Store uygulamalarıyla çalışır.</p>
+            <div class="win__foot">
+              <span class="state" data-i18n="state_stopped">Geliştirme durdu, kullanılabilir</span>
+              <a class="go" href="https://github.com/burakkayadev/KolayKur" target="_blank" rel="noopener">
+                <span data-i18n="gh_link">GitHub'da incele</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+              </a>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="about" aria-labelledby="about-h">
-      <h2 id="about-h" data-i18n="about_title">HAKKIMDA</h2>
-      <p class="about" data-i18n="about_text">Her şeyin sade, hızlı ve güzel olmasını seviyorum. Yapay zekayla yeni ürünler geliştiriyor, 3D oyun yapmayı öğreniyor ve Windows'u minimal, şeffaf bir tarza göre kişiselleştiriyorum.</p>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h" data-i18n="contact_title">İLETİŞİM</h2>
-      <div class="contact">
-        <p data-i18n="contact_text">Bir fikrin ya da ihtiyacın varsa bana e-postayla yazabilirsin.</p>
-        <a class="btn" href="mailto:burakcnkkaya@gmail.com" data-i18n="cta_mail2">E-posta gönder</a>
-        <ul class="socials" id="socials">
-          <li data-i18n="social_soon">Sosyal medya hesapları · yakında</li>
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about__text">
+        <h2 id="about-h" data-i18n="about_title">Hakkımda</h2>
+        <p data-i18n="about_p1">Her şeyin sade, hızlı ve güzel olmasını seviyorum. Bir fikri alıp yapay zekayla kısa sürede çalışan bir ürüne çevirmek en sevdiğim iş.</p>
+        <p data-i18n="about_p2">Bilgisayarımı da aynı zevkle kullanıyorum: Windows'u minimal ve şeffaf bir tarza göre kişiselleştiriyorum. Bu sitenin yarı saydam pencereleri de oradan geliyor.</p>
+      </div>
+      <div class="lately glass">
+        <h3 data-i18n="lately_title">Şu sıralar</h3>
+        <ul>
+          <li data-i18n="lately_1">Yapay zekayla yeni ürünler geliştiriyorum</li>
+          <li data-i18n="lately_2">3D oyun geliştirmeyi öğreniyorum</li>
+          <li data-i18n="lately_3">TOUCHLINE 27'yi büyütüyorum</li>
         </ul>
       </div>
     </section>
+
+    <section class="contact glass" id="contact" aria-labelledby="contact-h">
+      <div>
+        <h2 id="contact-h" data-i18n="contact_title">Bir fikrin mi var?</h2>
+        <p data-i18n="contact_text">Yarım kalmış bir proje, bir uygulama, bir araç ya da bir site. Bana yaz, birlikte netleştirelim.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:burakcnkkaya@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="cta_mail">E-posta gönder</span>
+        </a>
+        <button class="btn btn--ghost" type="button" data-copy>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span data-i18n="cta_copy">Adresi kopyala</span>
+        </button>
+      </div>
+      <p class="contact__social" id="socials" data-i18n="social_soon">Sosyal medya hesaplarım yakında burada olacak.</p>
+    </section>
+
   </div>
 </main>
 
@@ -192,90 +538,252 @@
   </div>
 </footer>
 
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
 <script>
   window.I18N = {
     tr: {
-      meta_title: "Burak Kaya · Yazılım Geliştirici",
-      nav_label: "Ana gezinme",
-      nav_projects: "Projeler", nav_about: "Hakkımda", nav_contact: "İletişim",
-      eyebrow: "YAZILIM GELİŞTİRİCİ · İSTANBUL",
+      meta_title: "Burak Kaya | Yazılım geliştirici",
+      meta_desc: "Fikirleri yapay zekayla çalışan ürünlere çeviriyorum. Uygulamalar, günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu.",
+      skip: "İçeriğe geç",
+      nav_label: "Ana gezinme", nav_projects: "Projeler", nav_about: "Hakkımda", nav_contact: "İletişim", lang_label: "Dil",
+      hero_hi: "Merhaba, ben Burak.",
       hero_title: "Fikirleri yapay zekayla çalışan ürünlere çeviriyorum.",
-      hero_lead: "Uygulamalar, günlük işleri kolaylaştıran araçlar ve sade arayüzlü web projeleri.",
-      cta_mail: "E-posta gönder", cta_mail2: "E-posta gönder", cta_projects: "Projelere göz at ↓",
-      projects_title: "PROJELER",
-      p1_desc: "3D futbol menajerlik oyunu. Hep yapmak istediğim bir hayaldi; isteyen oynayabilir. Kişisel, ticari olmayan bir hobi projesi.",
-      p1_status: "Gelişiyor", p1_link: "Oyna / İndir →",
-      p2_desc: "Bütün sitelerden video indirici: tüm kaliteler, MP3, altyazı ve AI video özeti. Windows için.",
-      p3_desc: "Windows için tek tıkla uygulama kurucu: uygulamaları terminalsiz ara, kur, güncelle, kaldır.",
-      p_status_stopped: "Geliştirme durdu, kullanılabilir", p_status_stopped2: "Geliştirme durdu, kullanılabilir",
-      link_github: "GitHub →", link_github2: "GitHub →",
-      about_title: "HAKKIMDA",
-      about_text: "Her şeyin sade, hızlı ve güzel olmasını seviyorum. Yapay zekayla yeni ürünler geliştiriyor, 3D oyun yapmayı öğreniyor ve Windows'u minimal, şeffaf bir tarza göre kişiselleştiriyorum.",
-      contact_title: "İLETİŞİM",
-      contact_text: "Bir fikrin ya da ihtiyacın varsa bana e-postayla yazabilirsin.",
-      social_soon: "Sosyal medya hesapları · yakında",
+      hero_lead: "İstanbul'da yaşıyorum. Günlük işleri kolaylaştıran araçlar, sade arayüzlü uygulamalar ve hayalini kurduğum bir futbol menajerlik oyunu yapıyorum.",
+      cta_mail: "E-posta gönder", cta_copy: "Adresi kopyala",
+      photo_alt: "Burak Kaya'nın portresi",
+      now_text: "Yeni fikirlere ve projelere açığım.",
+      projects_title: "Yaptıklarım",
+      projects_intro: "Her biri gerçek bir ihtiyaçtan doğdu. Pencerelerdeki küçük arayüzler ekran görüntüsü değil; her uygulamanın ne yaptığını göstermek için çizildi. Deneyebilirsin.",
+      tl_board: "Taktik tahtası çizimi", tl_pick: "Diziliş seç", tl_formation: "Diziliş: {f}",
+      tl_desc: "Hep yapmak istediğim 3D futbol menajerlik oyunu. Ticari bir amacım yok; isteyen oynayabilir.",
+      tl_platforms: "Tarayıcıda oynanıyor; Windows, Linux ve Android için de indirilebiliyor.",
+      state_live: "Gelişiyor", state_stopped: "Geliştirme durdu, kullanılabilir",
+      tl_link: "Oyunun sitesine git", gh_link: "GitHub'da incele",
+      tt_url: "Örnek video bağlantısı", tt_format: "Biçim", tt_sub: "Altyazı", tt_ai: "AI özet",
+      tt_go: "İndir", tt_again: "Yeniden indir", tt_idle: "Biçimi seç ve indir.", tt_busy: "İndiriliyor: {what}",
+      tt_done: "Hazır: {what}", tt_video: "{q} video", tt_audio: "MP3 ses", tt_with_sub: "altyazı", tt_with_ai: "AI özet", tt_and: "ve",
+      tt_desc: "Linki yapıştır, kaliteyi seç, indir. Tüm kaliteler, MP3, altyazı ve yapay zekayla video özeti. Windows için.",
+      kk_search_label: "Uygulama ara", kk_ph: "Uygulama ara",
+      kk_app1: "Tarayıcı", kk_app2: "Video oynatıcı", kk_app3: "Arşiv aracı",
+      kk_install: "Kur", kk_installing: "Kuruluyor", kk_installed: "Kuruldu",
+      kk_done: "{app} kuruldu.", kk_empty: "Bu adla bir uygulama yok. Başka bir ad dene.",
+      kk_desc: "Windows uygulamalarını terminal açmadan ara, kur, güncelle ve kaldır. winget ve Microsoft Store uygulamalarıyla çalışır.",
+      about_title: "Hakkımda",
+      about_p1: "Her şeyin sade, hızlı ve güzel olmasını seviyorum. Bir fikri alıp yapay zekayla kısa sürede çalışan bir ürüne çevirmek en sevdiğim iş.",
+      about_p2: "Bilgisayarımı da aynı zevkle kullanıyorum: Windows'u minimal ve şeffaf bir tarza göre kişiselleştiriyorum. Bu sitenin yarı saydam pencereleri de oradan geliyor.",
+      lately_title: "Şu sıralar",
+      lately_1: "Yapay zekayla yeni ürünler geliştiriyorum", lately_2: "3D oyun geliştirmeyi öğreniyorum", lately_3: "TOUCHLINE 27'yi büyütüyorum",
+      contact_title: "Bir fikrin mi var?",
+      contact_text: "Yarım kalmış bir proje, bir uygulama, bir araç ya da bir site. Bana yaz, birlikte netleştirelim.",
+      social_soon: "Sosyal medya hesaplarım yakında burada olacak.",
+      copied: "Adres kopyalandı.", copy_fail: "Kopyalanamadı. E-posta gönder düğmesini kullan.",
       footer_note: "TOUCHLINE 27 ticari olmayan bir hobi projesidir; herhangi bir kulüp, lig veya yayıncı ile resmî bağlantısı yoktur. Adlar ve logolar ilgili sahiplerine aittir."
     },
     en: {
-      meta_title: "Burak Kaya · Software Developer",
-      nav_label: "Main navigation",
-      nav_projects: "Projects", nav_about: "About", nav_contact: "Contact",
-      eyebrow: "SOFTWARE DEVELOPER · ISTANBUL",
+      meta_title: "Burak Kaya | Software developer",
+      meta_desc: "I turn ideas into working products with AI. Apps, tools that make everyday tasks easier, and a football management game.",
+      skip: "Skip to content",
+      nav_label: "Main navigation", nav_projects: "Projects", nav_about: "About", nav_contact: "Contact", lang_label: "Language",
+      hero_hi: "Hi, I'm Burak.",
       hero_title: "I turn ideas into working products with AI.",
-      hero_lead: "Apps, tools that make everyday tasks easier, and web projects with clean interfaces.",
-      cta_mail: "Send an email", cta_mail2: "Send an email", cta_projects: "See my projects ↓",
-      projects_title: "PROJECTS",
-      p1_desc: "A 3D football management game. It has always been a dream of mine to make one; anyone can play. A personal, non-commercial hobby project.",
-      p1_status: "In development", p1_link: "Play / Download →",
-      p2_desc: "A video downloader for almost any site: all qualities, MP3, subtitles and an AI video summary. For Windows.",
-      p3_desc: "A one-click app installer for Windows: search, install, update and remove apps without a terminal.",
-      p_status_stopped: "Development stopped, still usable", p_status_stopped2: "Development stopped, still usable",
-      link_github: "GitHub →", link_github2: "GitHub →",
-      about_title: "ABOUT",
-      about_text: "I like things to be simple, fast and good-looking. I am building new products with AI, learning 3D game development, and customizing Windows in a minimal, transparent style.",
-      contact_title: "CONTACT",
-      contact_text: "If you have an idea or a need, you can write to me by email.",
-      social_soon: "Social media accounts · coming soon",
+      hero_lead: "I live in Istanbul. I build tools that make everyday tasks easier, apps with clean interfaces, and the football management game I always dreamed of.",
+      cta_mail: "Send an email", cta_copy: "Copy address",
+      photo_alt: "Portrait of Burak Kaya",
+      now_text: "Open to new ideas and projects.",
+      projects_title: "What I've built",
+      projects_intro: "Each one started from a real need. The small interfaces in these windows aren't screenshots; they're drawn to show what each app does. Go ahead and try them.",
+      tl_board: "Drawing of a tactics board", tl_pick: "Choose a formation", tl_formation: "Formation: {f}",
+      tl_desc: "The 3D football management game I always wanted to make. It's non-commercial; anyone can play.",
+      tl_platforms: "Play it in the browser, or download it for Windows, Linux and Android.",
+      state_live: "In development", state_stopped: "No longer developed, still usable",
+      tl_link: "Visit the game's site", gh_link: "View on GitHub",
+      tt_url: "Example video link", tt_format: "Format", tt_sub: "Subtitles", tt_ai: "AI summary",
+      tt_go: "Download", tt_again: "Download again", tt_idle: "Pick a format and download.", tt_busy: "Downloading: {what}",
+      tt_done: "Done: {what}", tt_video: "{q} video", tt_audio: "MP3 audio", tt_with_sub: "subtitles", tt_with_ai: "AI summary", tt_and: "and",
+      tt_desc: "Paste a link, pick a quality, download. Every quality, MP3, subtitles and an AI video summary. For Windows.",
+      kk_search_label: "Search apps", kk_ph: "Search apps",
+      kk_app1: "Web browser", kk_app2: "Video player", kk_app3: "Archive tool",
+      kk_install: "Install", kk_installing: "Installing", kk_installed: "Installed",
+      kk_done: "{app} installed.", kk_empty: "No app with that name. Try another one.",
+      kk_desc: "Search, install, update and remove Windows apps without opening a terminal. Works with winget and Microsoft Store apps.",
+      about_title: "About",
+      about_p1: "I like things simple, fast and good-looking. Taking an idea and quickly turning it into a working product with AI is my favorite kind of work.",
+      about_p2: "I use my computer the same way: I customize Windows in a minimal, transparent style. That's where this site's translucent windows come from.",
+      lately_title: "Lately",
+      lately_1: "Building new products with AI", lately_2: "Learning 3D game development", lately_3: "Growing TOUCHLINE 27",
+      contact_title: "Got an idea?",
+      contact_text: "A half-finished project, an app, a tool or a website. Write to me and we'll shape it together.",
+      social_soon: "My social media accounts will be listed here soon.",
+      copied: "Address copied.", copy_fail: "Couldn't copy. Use the Send an email button.",
       footer_note: "TOUCHLINE 27 is a non-commercial hobby project with no official affiliation to any club, league or broadcaster. Names and logos belong to their respective owners."
     }
   };
 
-  // Hangi dil açılsın: kayıtlı seçim önce, yoksa tarayıcı dili (en ile başlıyorsa İngilizce), yoksa Türkçe.
-  window.__pickLang = function (navLang, stored) {
+  // Dil önceliği: adres çubuğu (?lang=) > kayıtlı seçim > tarayıcı dili (en ile başlıyorsa İngilizce) > Türkçe.
+  window.__pickLang = function (navLang, stored, query) {
+    if (query === "tr" || query === "en") return query;
     if (stored === "tr" || stored === "en") return stored;
     return String(navLang || "").toLowerCase().indexOf("en") === 0 ? "en" : "tr";
   };
 
   (function () {
-    var dict = window.I18N;
-    // Aynı alan adında başka uygulamalar da çalışabildiği için anahtar özel bir adla tutulur.
-    var KEY = "bk_portfolio_lang";
+    var KEY = "bk_portfolio_lang"; // aynı alan adındaki başka uygulamalarla çakışmasın diye özel ad
+    var lang = "tr";
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var listeners = [];
+
+    function t(key, vars) {
+      var s = (I18N[lang] && I18N[lang][key]) || I18N.tr[key] || "";
+      if (vars) for (var k in vars) s = s.split("{" + k + "}").join(vars[k]);
+      return s;
+    }
+    window.__t = t;
     function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
     function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-    function apply(lang) {
-      var d = dict[lang];
+    function query() { try { return new URLSearchParams(location.search).get("lang"); } catch (e) { return null; } }
+
+    function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+    function apply(next) {
+      lang = next;
       document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach(function (el) {
-        var k = el.getAttribute("data-i18n");
-        if (d[k] !== undefined) el.textContent = d[k];
-      });
-      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-        var k = el.getAttribute("data-i18n-aria");
-        if (d[k] !== undefined) el.setAttribute("aria-label", d[k]);
-      });
-      document.title = d.meta_title;
-      document.querySelectorAll(".lang button").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
-      });
+      each("[data-i18n]", function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+      each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+      each("[data-i18n-ph]", function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+      each("[data-i18n-alt]", function (el) { el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
+      each("[data-i18n-content]", function (el) { el.setAttribute("content", t(el.getAttribute("data-i18n-content"))); });
+      document.title = t("meta_title");
+      each(".lang button", function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+      listeners.forEach(function (fn) { fn(); });
     }
-    document.querySelectorAll(".lang button").forEach(function (b) {
+    each(".lang button", function (b) {
+      b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); write(l); apply(l); });
+    });
+
+    /* Bildirim */
+    var toast = document.getElementById("toast"), toastTimer;
+    function notify(msg) {
+      toast.textContent = msg; toast.classList.add("is-on");
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2600);
+    }
+
+    /* E-posta adresini kopyala */
+    var addr = document.querySelector('a[href^="mailto:"]').getAttribute("href").slice(7);
+    each("[data-copy]", function (b) {
       b.addEventListener("click", function () {
-        var l = b.getAttribute("data-lang");
-        write(l);
-        apply(l);
+        var ok = function () { notify(t("copied")); }, fail = function () { notify(t("copy_fail")); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(ok, fail);
+        else fail();
       });
     });
-    apply(window.__pickLang(navigator.language, read()));
+
+    /* Gezinmede bulunulan bölümü işaretle */
+    if ("IntersectionObserver" in window) {
+      var links = {};
+      each(".nav a", function (a) { links[a.getAttribute("href").slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var a = links[e.target.id]; if (!a) return;
+          if (e.isIntersecting) { each(".nav a", function (x) { x.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "true"); }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      each("main section[id]", function (s) { io.observe(s); });
+    }
+
+    /* TOUCHLINE 27: diziliş tahtası */
+    var FORMATIONS = {
+      "4-3-3": [[22,98],[72,34],[68,76],[68,120],[72,162],[134,54],[128,98],[134,142],[206,40],[220,98],[206,156]],
+      "4-4-2": [[22,98],[72,34],[68,76],[68,120],[72,162],[138,30],[130,76],[130,120],[138,166],[210,74],[210,122]],
+      "3-5-2": [[22,98],[70,52],[66,98],[70,144],[132,22],[124,62],[118,98],[124,134],[132,174],[208,74],[208,122]]
+    };
+    var tl = { f: "4-3-3" };
+    var g = document.getElementById("tl-players"), NS = "http://www.w3.org/2000/svg", players = [];
+    FORMATIONS["4-3-3"].forEach(function (p, i) {
+      var node = document.createElementNS(NS, "g"); node.setAttribute("class", i === 0 ? "pl pl--gk" : "pl");
+      var c = document.createElementNS(NS, "circle"); c.setAttribute("r", "6.5"); node.appendChild(c); g.appendChild(node); players.push(node);
+    });
+    function placePlayers() {
+      FORMATIONS[tl.f].forEach(function (p, i) { players[i].style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; });
+    }
+    function renderTl() {
+      each("[data-formation]", function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-formation") === tl.f)); });
+      document.getElementById("tl-status").textContent = t("tl_formation", { f: tl.f });
+    }
+    each("[data-formation]", function (b) {
+      b.addEventListener("click", function () { tl.f = b.getAttribute("data-formation"); placePlayers(); renderTl(); });
+    });
+    placePlayers();
+    listeners.push(renderTl);
+
+    /* TekTıkla: indirme örneği */
+    var tt = { phase: "idle", pct: 0 }, ttGo = document.getElementById("tt-go"), ttFill = document.getElementById("tt-fill"),
+        ttPct = document.getElementById("tt-pct"), ttStatus = document.getElementById("tt-status"), raf;
+    function ttWhat() {
+      var fmt = document.querySelector('input[name="tt-fmt"]:checked').value;
+      var main = fmt === "MP3" ? t("tt_audio") : t("tt_video", { q: fmt });
+      var extra = [];
+      if (fmt !== "MP3" && document.querySelector('[data-opt="sub"]').checked) extra.push(t("tt_with_sub"));
+      if (document.querySelector('[data-opt="ai"]').checked) extra.push(t("tt_with_ai"));
+      return extra.length ? main + " + " + extra.join(" " + t("tt_and") + " ") : main;
+    }
+    function renderTt() {
+      ttGo.textContent = t(tt.phase === "done" ? "tt_again" : "tt_go");
+      ttGo.disabled = tt.phase === "busy";
+      ttFill.style.width = tt.pct + "%";
+      ttPct.textContent = Math.round(tt.pct) + "%";
+      if (tt.phase === "idle") ttStatus.textContent = t("tt_idle");
+      if (tt.phase === "busy") ttStatus.textContent = t("tt_busy", { what: tt.what });
+      if (tt.phase === "done") ttStatus.textContent = t("tt_done", { what: tt.what });
+    }
+    ttGo.addEventListener("click", function () {
+      if (tt.phase === "busy") return;
+      tt.what = ttWhat(); tt.pct = 0;
+      if (reduce) { tt.phase = "done"; tt.pct = 100; renderTt(); return; }
+      tt.phase = "busy"; renderTt();
+      var start = performance.now(), dur = 2200;
+      cancelAnimationFrame(raf);
+      (function step(now) {
+        var k = Math.min(1, (now - start) / dur);
+        tt.pct = 100 * (1 - Math.pow(1 - k, 2.2));
+        if (k < 1) { ttFill.style.width = tt.pct + "%"; ttPct.textContent = Math.round(tt.pct) + "%"; raf = requestAnimationFrame(step); }
+        else { tt.pct = 100; tt.phase = "done"; renderTt(); }
+      })(start);
+    });
+    each('.win--tt input', function (inp) {
+      inp.addEventListener("change", function () { if (tt.phase === "done") { tt.phase = "idle"; tt.pct = 0; renderTt(); } });
+    });
+    listeners.push(function () { if (tt.what) tt.what = ttWhat(); renderTt(); });
+
+    /* KolayKur: arama ve kurulum örneği */
+    var kkState = {}, kkQ = document.getElementById("kk-q"), kkStatus = document.getElementById("kk-status");
+    function kkName(li) { return t("kk_app" + li.getAttribute("data-app")); }
+    function renderKk() {
+      var q = kkQ.value.trim().toLocaleLowerCase(lang), shown = 0;
+      each(".kk-item", function (li) {
+        var id = li.getAttribute("data-app"), st = kkState[id] || "idle", btn = li.querySelector(".kk-btn");
+        var match = !q || kkName(li).toLocaleLowerCase(lang).indexOf(q) !== -1;
+        li.hidden = !match; if (match) shown++;
+        btn.dataset.state = st;
+        btn.textContent = t(st === "busy" ? "kk_installing" : st === "done" ? "kk_installed" : "kk_install");
+        btn.disabled = st !== "idle";
+        btn.setAttribute("aria-label", btn.textContent + ": " + kkName(li));
+      });
+      if (!shown) kkStatus.textContent = t("kk_empty");
+      else if (kkStatus.dataset.app) kkStatus.textContent = t("kk_done", { app: t("kk_app" + kkStatus.dataset.app) });
+      else kkStatus.textContent = "";
+    }
+    each(".kk-item", function (li) {
+      li.querySelector(".kk-btn").addEventListener("click", function () {
+        var id = li.getAttribute("data-app");
+        if (kkState[id] && kkState[id] !== "idle") return;
+        kkState[id] = "busy"; renderKk();
+        setTimeout(function () { kkState[id] = "done"; kkStatus.dataset.app = id; renderKk(); }, reduce ? 0 : 1100);
+      });
+    });
+    kkQ.addEventListener("input", renderKk);
+    listeners.push(renderKk);
+
+    apply(window.__pickLang(navigator.language, read(), query()));
   })();
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta_title">Burak Kaya | Yazılım geliştirici</title>
-<meta name="description" data-i18n-content="meta_desc" content="İstanbul'da yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.">
+<meta name="description" data-i18n-content="meta_desc" content="Yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f3f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1722">
@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc42e'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='29' font-weight='800' text-anchor='middle' fill='%230e1a2b'%3EBK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.github.io/","image":"https://burakkayadev.github.io/foto.jpg","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressCountry":"TR"},"sameAs":["https://github.com/burakkayadev"]}
+{"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.github.io/","image":"https://burakkayadev.github.io/og.jpg","jobTitle":"Software Developer","knowsAbout":["Python","JavaScript","C#",".NET","WPF","HTML","CSS","PowerShell","Game development"],"sameAs":["https://github.com/burakkayadev"]}
 </script>
 <style>
   @font-face {
@@ -47,6 +47,7 @@
     --muted: #4b5869;
     --rule: #d3d9e1;
     --signal: #ffc42e;
+    --deep: #0e1a2b;
     --on-signal: #0e1a2b;
     --focus: #2450d6;
     --tl: #17694a;
@@ -80,6 +81,7 @@
       --muted: #9aa6b6;
       --rule: #2a3647;
       --focus: #ffc42e;
+      --deep: #05090f;
       --tl: #3fae7f;
       --tt: #7d9cff;
       --kk: #a98bf0;
@@ -123,7 +125,11 @@
   .lang { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; padding: 2px; }
   .lang button { border: 0; background: none; cursor: pointer; font-size: .8125rem; font-weight: 600; padding: .3rem .55rem; border-radius: 6px; color: var(--muted); }
   .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-  @media (max-width: 640px) { .nav__links { display: none; } }
+  @media (max-width: 640px) {
+    .mark__name { display: none; }
+    .nav a { font-size: .875rem; }
+  }
+  @media (max-width: 390px) { .nav__links { display: none; } }
 
   /* ---------- Düğmeler ---------- */
   .btn {
@@ -144,14 +150,25 @@
   .hero h1 { font-size: var(--step-4); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 17ch; }
   .hero__lead { margin-top: 1.5rem; max-width: 52ch; color: var(--muted); font-size: var(--step-1); line-height: 1.55; }
   .hero .actions { margin-top: 2rem; }
-  .portrait { position: relative; margin: 0 14px 14px 0; }
-  .portrait::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; background: var(--signal); border-radius: 8px; }
-  .portrait img { position: relative; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .sigil { position: relative; margin: 0 16px 16px 0; }
+  .sigil::before { content: ""; position: absolute; inset: 16px -16px -16px 16px; background: var(--deep); border-radius: 12px; }
+  .sigil__face {
+    position: relative; aspect-ratio: 1; display: grid; grid-template-rows: auto 1fr auto; container-type: inline-size;
+    padding: clamp(1.1rem, 2.2vw, 1.75rem); border-radius: 12px; background: var(--signal); color: #0e1a2b;
+  }
+  .sigil__handle { font-size: .9375rem; font-weight: 600; opacity: .72; }
+  .sigil__bk { align-self: end; margin-left: -.04em; font: 800 6rem/.78 var(--display); font-size: 54cqi; letter-spacing: -.07em; }
+  .sigil__bars { display: flex; gap: 3.2cqi; margin-top: 8cqi; }
+  .sigil__bars i { flex: 1; height: 4cqi; min-height: 6px; border-radius: 99px; transform-origin: left; animation: bar .7s var(--ease) both; }
+  .sigil__bars i:nth-child(1) { background: #17694a; animation-delay: .15s; }
+  .sigil__bars i:nth-child(2) { background: #2450d6; animation-delay: .3s; }
+  .sigil__bars i:nth-child(3) { background: #6b46c1; animation-delay: .45s; }
+  @keyframes bar { from { transform: scaleX(0); } }
   .avail { display: flex; align-items: center; gap: .5rem; margin-top: 1.75rem; font-size: .9375rem; color: var(--muted); }
   .avail::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; }
-    .hero > figure { order: -1; width: min(220px, 60%); }
+    .hero > figure { order: -1; width: min(200px, 56%); }
   }
 
   /* ---------- Proje dizini ---------- */
@@ -294,14 +311,36 @@
   .kk-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; font-size: .9375rem; color: var(--muted); }
 
   /* ---------- Hakkımda ---------- */
-  .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 6rem); padding-top: var(--section); }
+  .about { padding-top: var(--section); }
+  .about__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 6rem); }
   .about h2 { font-size: var(--step-3); line-height: 1.05; margin-bottom: 1.5rem; }
-  .about__text p { max-width: 60ch; font-size: var(--step-1); line-height: 1.6; }
-  .about__text p + p { margin-top: 1rem; color: var(--muted); font-size: var(--step-0); }
+  .about__text p { max-width: 60ch; color: var(--muted); }
+  .about__text p + p { margin-top: 1rem; }
+  .about__text .about__lead { color: var(--ink); font-size: var(--step-1); line-height: 1.55; }
   .lately h3 { font-size: var(--step-1); margin-bottom: 1rem; }
   .lately ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .lately li { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
-  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .pillar { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+  .pillar h3 { font-size: var(--step-1); letter-spacing: -.02em; margin-bottom: 1.25rem; }
+  .pillar ul, .pillar ol { list-style: none; margin: 0; padding: 0; }
+  .pillar li + li { margin-top: 1.1rem; }
+  .pillar strong { display: block; font-weight: 600; }
+  .pillar li span { display: block; margin-top: .2rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+  .steps { counter-reset: step; }
+  .steps li { position: relative; padding-left: 2.4rem; counter-increment: step; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: .05rem; display: grid; place-items: center;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--signal); color: var(--on-signal);
+    font: 700 .8125rem/1 var(--display);
+  }
+  .stack { display: grid; grid-template-columns: auto 1fr; gap: .9rem 1.25rem; margin: 0; }
+  .stack dt { color: var(--muted); font-size: .9375rem; padding-top: .3rem; }
+  .stack dd { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip { padding: .2rem .6rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--rule); font-size: .875rem; font-weight: 600; }
+  @media (max-width: 960px) { .pillars { grid-template-columns: 1fr 1fr; } .pillar--stack { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .about__top, .pillars { grid-template-columns: 1fr; } }
 
   /* ---------- İletişim ---------- */
   .contact { margin-top: var(--section); padding: clamp(2.5rem, 6vw, 5rem) 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem 4rem; align-items: end; }
@@ -330,7 +369,7 @@
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="mark" href="#main"><span class="mark__bk" aria-hidden="true">BK</span>Burak Kaya</a>
+    <a class="mark" href="#main"><span class="mark__bk" aria-hidden="true">BK</span><span class="mark__name">Burak Kaya</span></a>
     <nav class="nav" aria-label="Ana gezinme" data-i18n-aria="nav_label">
       <span class="nav nav__links">
         <a href="#projects" data-i18n="nav_projects">Projeler</a>
@@ -351,7 +390,7 @@
     <section class="hero" aria-labelledby="hero-h">
       <div>
         <h1 id="hero-h" data-i18n="hero_title">Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.</h1>
-        <p class="hero__lead" data-i18n="hero_lead">Ben Burak, İstanbul'da yazılım geliştiriyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan, sade ve hızlı bir ürüne çeviriyorum.</p>
+        <p class="hero__lead" data-i18n="hero_lead">Ben Burak, yazılım geliştiriyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan, sade ve hızlı bir ürüne çeviriyorum.</p>
         <div class="actions">
           <a class="btn btn--solid" href="mailto:burakcnkkaya@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -360,8 +399,10 @@
           <a class="btn btn--line" href="#projects" data-i18n="cta_projects">Projeleri gör</a>
         </div>
       </div>
-      <figure class="portrait-wrap" style="margin:0">
-        <div class="portrait"><img src="foto.jpg" width="460" height="460" alt="Burak Kaya'nın portresi" data-i18n-alt="photo_alt" fetchpriority="high"></div>
+      <figure style="margin:0">
+        <div class="sigil" aria-hidden="true">
+          <div class="sigil__face"><span class="sigil__handle">burakkayadev</span><span class="sigil__bk">BK</span><span class="sigil__bars"><i></i><i></i><i></i></span></div>
+        </div>
         <figcaption class="avail" data-i18n="now_text">Yeni projelere açığım.</figcaption>
       </figure>
     </section>
@@ -523,18 +564,51 @@
     </section>
 
     <section class="about" id="about" aria-labelledby="about-h">
-      <div class="about__text">
-        <h2 id="about-h" data-i18n="about_title">Hakkımda</h2>
-        <p data-i18n="about_p1">Her şeyin sade, hızlı ve güzel olmasını seviyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan bir ürüne çevirmek en sevdiğim iş.</p>
-        <p data-i18n="about_p2">Bilgisayarımı da aynı zevkle kullanıyorum: Windows'u minimal ve düzenli bir tarza göre kişiselleştiriyorum. Yaptığım uygulamalar da bu alışkanlıktan doğuyor; önce kendi işimi kolaylaştırıyorum, sonra herkesle paylaşıyorum.</p>
+      <div class="about__top">
+        <div class="about__text">
+          <h2 id="about-h" data-i18n="about_title">Hakkımda</h2>
+          <p class="about__lead" data-i18n="about_p1">Her şeyin sade, hızlı ve güzel olmasını seviyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan bir ürüne çevirmek en sevdiğim iş.</p>
+          <p data-i18n="about_p2">Bilgisayarımı da aynı zevkle kullanıyorum: Windows'u minimal ve düzenli bir tarza göre kişiselleştiriyorum. Yaptığım uygulamalar da bu alışkanlıktan doğuyor; önce kendi işimi kolaylaştırıyorum, sonra herkesle paylaşıyorum.</p>
+          <p data-i18n="about_p3">Futbolu ve menajerlik oyunlarını çok seviyorum. TOUCHLINE 27 bu sevgiden doğdu: taktik kurmanın ve kadro yönetmenin keyfini, kurulum gerektirmeden herkesin oynayabileceği bir oyuna taşıyorum.</p>
+        </div>
+        <div class="lately">
+          <h3 data-i18n="lately_title">Şu sıralar</h3>
+          <ul>
+            <li data-i18n="lately_1">TOUCHLINE 27'yi büyütüyorum</li>
+            <li data-i18n="lately_2">3D oyun geliştirmeyi öğreniyorum</li>
+            <li data-i18n="lately_3">Yapay zekâyla yeni ürünler deniyorum</li>
+          </ul>
+        </div>
       </div>
-      <div class="lately">
-        <h3 data-i18n="lately_title">Şu sıralar</h3>
-        <ul>
-          <li data-i18n="lately_1">TOUCHLINE 27'yi büyütüyorum</li>
-          <li data-i18n="lately_2">3D oyun geliştirmeyi öğreniyorum</li>
-          <li data-i18n="lately_3">Yapay zekâyla yeni ürünler deniyorum</li>
-        </ul>
+
+      <div class="pillars">
+        <section class="pillar" aria-labelledby="do-h">
+          <h3 id="do-h" data-i18n="do_title">Neler yapıyorum</h3>
+          <ul>
+            <li><strong data-i18n="do_1">Windows uygulamaları</strong><span data-i18n="do_1d">Gündelik işleri birkaç tıka indiren, sade arayüzlü masaüstü araçlar.</span></li>
+            <li><strong data-i18n="do_2">Web siteleri</strong><span data-i18n="do_2d">Hızlı açılan, telefonda da düzgün görünen, gerektiğinde iki dilli sayfalar.</span></li>
+            <li><strong data-i18n="do_3">Tarayıcı oyunları</strong><span data-i18n="do_3d">Kurulum gerektirmeden açılan 3D oyunlar ve etkileşimli deneyimler.</span></li>
+            <li><strong data-i18n="do_4">Otomasyon</strong><span data-i18n="do_4d">Tekrarlayan işleri komut dosyaları ve küçük araçlarla ortadan kaldırıyorum.</span></li>
+          </ul>
+        </section>
+        <section class="pillar" aria-labelledby="how-h">
+          <h3 id="how-h" data-i18n="how_title">Nasıl çalışıyorum</h3>
+          <ol class="steps">
+            <li><strong data-i18n="how_1">Sorunu netleştiriyorum</strong><span data-i18n="how_1d">Neyin, kimin için ve neden gerektiğini konuşarak başlıyorum.</span></li>
+            <li><strong data-i18n="how_2">Hızlı bir ilk sürüm</strong><span data-i18n="how_2d">Yapay zekâyla kısa sürede tıklanabilir, denenebilir bir taslak çıkarıyorum.</span></li>
+            <li><strong data-i18n="how_3">Deneyip sadeleştiriyorum</strong><span data-i18n="how_3d">Gerçek kullanımda takılan her adımı düzeltiyor, gereksiz olanı çıkarıyorum.</span></li>
+            <li><strong data-i18n="how_4">Yayınlıyorum</strong><span data-i18n="how_4d">Kurulumu kolay, anlaşılır ve paylaşılabilir hâle getiriyorum.</span></li>
+          </ol>
+        </section>
+        <section class="pillar pillar--stack" aria-labelledby="stack-h">
+          <h3 id="stack-h" data-i18n="stack_title">Kullandığım araçlar</h3>
+          <dl class="stack">
+            <dt data-i18n="stack_lang">Diller</dt><dd><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">C#</span></dd>
+            <dt data-i18n="stack_ui">Arayüz</dt><dd><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">WPF</span></dd>
+            <dt data-i18n="stack_plat">Platform</dt><dd><span class="chip">.NET</span><span class="chip">Windows</span><span class="chip">PowerShell</span><span class="chip">winget</span></dd>
+            <dt data-i18n="stack_way">Yöntem</dt><dd><span class="chip" data-i18n="stack_ai">Yapay zekâ destekli geliştirme</span></dd>
+          </dl>
+        </section>
       </div>
     </section>
 
@@ -576,13 +650,12 @@
   window.I18N = {
     tr: {
       meta_title: "Burak Kaya | Yazılım geliştirici",
-      meta_desc: "İstanbul'da yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.",
+      meta_desc: "Yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.",
       skip: "İçeriğe geç",
       nav_label: "Ana gezinme", nav_projects: "Projeler", nav_about: "Hakkımda", nav_contact: "İletişim", lang_label: "Dil",
       hero_title: "Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.",
-      hero_lead: "Ben Burak, İstanbul'da yazılım geliştiriyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan, sade ve hızlı bir ürüne çeviriyorum.",
+      hero_lead: "Ben Burak, yazılım geliştiriyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan, sade ve hızlı bir ürüne çeviriyorum.",
       cta_mail: "E-posta gönder", cta_projects: "Projeleri gör", cta_copy: "Adresi kopyala",
-      photo_alt: "Burak Kaya'nın portresi",
       now_text: "Yeni projelere açığım.",
       idx_caption: "Projelerin özeti", idx_project: "Proje", idx_what: "Ne yapıyor", idx_where: "Nerede çalışıyor", idx_state: "Durum",
       idx_tl_what: "3D futbol menajerlik oyunu", idx_tl_where: "Tarayıcı, Windows, Linux, Android",
@@ -618,6 +691,18 @@
       about_title: "Hakkımda",
       about_p1: "Her şeyin sade, hızlı ve güzel olmasını seviyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan bir ürüne çevirmek en sevdiğim iş.",
       about_p2: "Bilgisayarımı da aynı zevkle kullanıyorum: Windows'u minimal ve düzenli bir tarza göre kişiselleştiriyorum. Yaptığım uygulamalar da bu alışkanlıktan doğuyor; önce kendi işimi kolaylaştırıyorum, sonra herkesle paylaşıyorum.",
+      about_p3: "Futbolu ve menajerlik oyunlarını çok seviyorum. TOUCHLINE 27 bu sevgiden doğdu: taktik kurmanın ve kadro yönetmenin keyfini, kurulum gerektirmeden herkesin oynayabileceği bir oyuna taşıyorum.",
+      do_title: "Neler yapıyorum",
+      do_1: "Windows uygulamaları", do_1d: "Gündelik işleri birkaç tıka indiren, sade arayüzlü masaüstü araçlar.",
+      do_2: "Web siteleri", do_2d: "Hızlı açılan, telefonda da düzgün görünen, gerektiğinde iki dilli sayfalar.",
+      do_3: "Tarayıcı oyunları", do_3d: "Kurulum gerektirmeden açılan 3D oyunlar ve etkileşimli deneyimler.",
+      do_4: "Otomasyon", do_4d: "Tekrarlayan işleri komut dosyaları ve küçük araçlarla ortadan kaldırıyorum.",
+      how_title: "Nasıl çalışıyorum",
+      how_1: "Sorunu netleştiriyorum", how_1d: "Neyin, kimin için ve neden gerektiğini konuşarak başlıyorum.",
+      how_2: "Hızlı bir ilk sürüm", how_2d: "Yapay zekâyla kısa sürede tıklanabilir, denenebilir bir taslak çıkarıyorum.",
+      how_3: "Deneyip sadeleştiriyorum", how_3d: "Gerçek kullanımda takılan her adımı düzeltiyor, gereksiz olanı çıkarıyorum.",
+      how_4: "Yayınlıyorum", how_4d: "Kurulumu kolay, anlaşılır ve paylaşılabilir hâle getiriyorum.",
+      stack_title: "Kullandığım araçlar", stack_lang: "Diller", stack_ui: "Arayüz", stack_plat: "Platform", stack_way: "Yöntem", stack_ai: "Yapay zekâ destekli geliştirme",
       lately_title: "Şu sıralar",
       lately_1: "TOUCHLINE 27'yi büyütüyorum", lately_2: "3D oyun geliştirmeyi öğreniyorum", lately_3: "Yapay zekâyla yeni ürünler deniyorum",
       contact_title: "Bir fikrin mi var?",
@@ -628,13 +713,12 @@
     },
     en: {
       meta_title: "Burak Kaya | Software developer",
-      meta_desc: "Software developer in Istanbul. I build tools that make everyday tasks easier, and a football management game.",
+      meta_desc: "Software developer. I build tools that make everyday tasks easier, and a football management game.",
       skip: "Skip to content",
       nav_label: "Main navigation", nav_projects: "Projects", nav_about: "About", nav_contact: "Contact", lang_label: "Language",
       hero_title: "I build tools that make everyday tasks easier, and a football management game.",
-      hero_lead: "I'm Burak, a software developer in Istanbul. I take an idea and, with AI, quickly turn it into a product that works, simple and fast.",
+      hero_lead: "I'm Burak, a software developer. I take an idea and, with AI, quickly turn it into a product that works, simple and fast.",
       cta_mail: "Send an email", cta_projects: "See the projects", cta_copy: "Copy address",
-      photo_alt: "Portrait of Burak Kaya",
       now_text: "Open to new projects.",
       idx_caption: "Project overview", idx_project: "Project", idx_what: "What it does", idx_where: "Where it runs", idx_state: "Status",
       idx_tl_what: "3D football management game", idx_tl_where: "Browser, Windows, Linux, Android",
@@ -670,6 +754,18 @@
       about_title: "About",
       about_p1: "I like things simple, fast and good-looking. Taking an idea and quickly turning it into a working product with AI is my favorite kind of work.",
       about_p2: "I use my computer the same way: I customize Windows in a minimal, tidy style. My apps come from that habit; I make my own work easier first, then share the result with everyone.",
+      about_p3: "I love football and management games. TOUCHLINE 27 grew out of that: I'm bringing the fun of setting up tactics and running a squad into a game anyone can play without installing anything.",
+      do_title: "What I build",
+      do_1: "Windows apps", do_1d: "Desktop tools with clean interfaces that cut everyday tasks down to a few clicks.",
+      do_2: "Websites", do_2d: "Fast pages that look right on phones too, in two languages when needed.",
+      do_3: "Browser games", do_3d: "3D games and interactive experiences that open without an install.",
+      do_4: "Automation", do_4d: "I get rid of repetitive work with scripts and small tools.",
+      how_title: "How I work",
+      how_1: "Pin down the problem", how_1d: "I start by talking through what's needed, who it's for and why.",
+      how_2: "A quick first version", how_2d: "With AI, I build a clickable draft you can try in a short time.",
+      how_3: "Test and simplify", how_3d: "I fix every step that gets in the way in real use, and cut what isn't needed.",
+      how_4: "Ship it", how_4d: "I make it easy to install, easy to understand and ready to share.",
+      stack_title: "Tools I use", stack_lang: "Languages", stack_ui: "Interface", stack_plat: "Platform", stack_way: "Approach", stack_ai: "AI-assisted development",
       lately_title: "Lately",
       lately_1: "Growing TOUCHLINE 27", lately_2: "Learning 3D game development", lately_3: "Trying out new products with AI",
       contact_title: "Got an idea?",

@@ -2,99 +2,74 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinyal yok | Burak Kaya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sayfa bulunamadı | Burak Kaya</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>try{var bkT=localStorage.getItem("bk_portfolio_theme");if(bkT==="light"||bkT==="dark")document.documentElement.setAttribute("data-theme",bkT)}catch(e){}</script>
+<script>
+/* Tema: ana sayfadaki seçim, yoksa sistem tercihi. */
+(function(){var r=document.documentElement,t=null;
+try{t=localStorage.getItem("bk_portfolio_theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+r.setAttribute("data-theme",t)})();
+</script>
+<link rel="stylesheet" href="/css/base.css?v=3">
 <style>
-  @font-face {
-    font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800;
-    src: url(/fonts/bricolage-latin.woff2) format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  /* Ana sayfadaki cam levhanın tek başına hali: "404" yazısının üstünde durur, imleçle birlikte kayar. */
+  body { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; overflow-x: hidden; }
+  .bar { position: static; background: none; }
+  main { position: relative; display: grid; align-content: center; justify-items: start; gap: 1.1rem; padding: 1rem max(var(--gut), env(safe-area-inset-right, 0px)) 4rem max(var(--gut), env(safe-area-inset-left, 0px)); }
+  .light { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, transparent 55%, var(--bg-deep)), radial-gradient(110% 80% at 72% 8%, color-mix(in srgb, var(--signal) 12%, var(--bg)), var(--bg) 62%); }
+  .light i { position: absolute; top: -25%; height: 150%; transform: skewX(var(--lean)); opacity: var(--band); }
+  .light i:nth-child(1) { left: 55%; width: 29%; background: linear-gradient(90deg, transparent, var(--signal) 26%, color-mix(in srgb, var(--signal) 50%, transparent) 64%, transparent); }
+  .light i:nth-child(2) { left: 82%; width: 12%; background: linear-gradient(90deg, transparent, var(--signal) 42%, transparent); }
+  .num { position: relative; width: 100%; line-height: .8; }
+  .num b { display: block; font-size: min(38vw, 52vh); font-weight: 800; font-stretch: 75%; letter-spacing: -.02em; margin-left: -.04em; }
+  .pane {
+    position: absolute; top: -14%; bottom: -3%; left: 0; width: clamp(4.5rem, 11vw, 9rem); border-radius: 1.9rem;
+    transform: translate3d(var(--x, 32vw), 0, 0) skewX(var(--lean)); transition: transform .9s var(--ease);
+    background: linear-gradient(90deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 17%, rgba(255, 255, 255, .02) 80%, rgba(255, 255, 255, .22)), color-mix(in srgb, var(--signal) 16%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(175%) brightness(1.07); backdrop-filter: blur(12px) saturate(175%) brightness(1.07);
+    box-shadow: inset 1.5px 0 0 var(--rim), inset -1.5px 0 0 color-mix(in srgb, var(--rim) 55%, transparent), 0 0 48px -6px var(--glass-shade);
+    animation: idle 9s ease-in-out infinite alternate;
   }
-  @font-face {
-    font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800;
-    src: url(/fonts/bricolage-latin-ext.woff2) format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF;
-  }
-  :root { --paper: #f1f3f6; --ink: #0e1a2b; --muted: #4b5869; --rule: #d3d9e1; --focus: #2450d6; --signal: #ffc42e; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0f1722; --ink: #e8edf4; --muted: #9aa6b6; --rule: #2a3647; --focus: #ffc42e; } }
-  :root[data-theme="dark"] { --paper: #0f1722; --ink: #e8edf4; --muted: #9aa6b6; --rule: #2a3647; --focus: #ffc42e; color-scheme: dark; }
-  :root[data-theme="light"] { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.5rem; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; width: min(64rem, 100%); }
-  .mark { display: inline-block; margin-bottom: 2.25rem; }
-  .mark img { display: block; width: 3.25rem; height: 3.25rem; }
-  h1 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem); line-height: 1.02; letter-spacing: -.04em; margin: 0; }
-  p { color: var(--muted); margin: 1rem 0 0; max-width: 44ch; }
-  .en { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-  .en h2 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; font-size: 1.25rem; letter-spacing: -.02em; margin: 0; color: var(--ink); }
-  .en p { margin-top: .35rem; }
-  .btn { display: inline-flex; align-items: center; min-height: 2.875rem; margin-top: 2rem; padding: .7rem 1.15rem; border-radius: 9px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-
-  /* Televizyon: bu kanalda yayın yok */
-  .tv { position: relative; container-type: inline-size; margin-top: 7cqi; }
-  .tv__ant { position: absolute; left: 50%; bottom: 100%; width: 20cqi; height: 9cqi; transform: translateX(-50%); }
-  .tv__ant i { position: absolute; bottom: 1.2cqi; left: 50%; width: .55cqi; min-width: 2px; height: 9cqi; margin-left: -.27cqi; border-radius: 2px; background: #6d7b8f; transform-origin: bottom center; transform: rotate(-32deg); }
-  .tv__ant i + i { height: 8cqi; transform: rotate(30deg); }
-  .tv__ant i::after { content: ""; position: absolute; top: -.8cqi; left: 50%; width: 1.6cqi; height: 1.6cqi; margin-left: -.8cqi; border-radius: 50%; background: var(--signal); }
-  .tv__ant b { position: absolute; bottom: 0; left: 50%; width: 7cqi; height: 2cqi; margin-left: -3.5cqi; border-radius: 2cqi 2cqi .5cqi .5cqi; background: #1b2738; }
-  .tv__body { position: relative; padding: 3cqi; border-radius: 5cqi; background: linear-gradient(160deg, #2a3a52 0%, #17233a 45%, #0e1726 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,.14), inset 0 -3px 0 rgba(0,0,0,.35), 0 30px 60px -30px rgba(14,26,43,.55); }
-  .tv__body::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -3.2cqi; height: 3cqi; z-index: -1; border-radius: 0 0 1cqi 1cqi; background: linear-gradient(90deg, #1b2738 0 4%, transparent 4% 96%, #1b2738 96%); }
-  .tv__bezel { padding: 2cqi; border-radius: 4cqi; background: linear-gradient(180deg, #070b12, #111a28); box-shadow: inset 0 0 0 2px rgba(255,255,255,.05), inset 0 6px 14px rgba(0,0,0,.7); }
-  .tv__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2.6cqi; background: #1a1a1a; }
-  .tv__screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-  .tv__screen::before { content: ""; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(0,0,0,.2) 2px 3px), radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.6) 100%); }
-  .tv__osd { position: absolute; left: 5%; top: 7%; z-index: 2; display: grid; gap: .25em; color: #7cff8a; font: 700 clamp(1rem, 6cqi, 2.4rem)/1 "Cascadia Mono", Consolas, ui-monospace, monospace; text-shadow: 2px 2px 0 #000; padding: .3em .45em; border-radius: .2em; background: rgba(0,0,0,.6); }
-  .tv__osd span { font-size: .45em; }
-  @media (max-width: 760px) { main { grid-template-columns: 1fr; } .tv { order: -1; max-width: 26rem; } .mark { margin-bottom: 1.5rem; } }
+  .pane.is-held { animation: none; transition: transform .25s var(--ease); }
+  @keyframes idle { from { transform: translate3d(14vw, 0, 0) skewX(var(--lean)); } to { transform: translate3d(58vw, 0, 0) skewX(var(--lean)); } }
+  h1 { font-size: clamp(1.7rem, 4.2vw, 3.2rem); font-weight: 760; font-stretch: 94%; letter-spacing: -.03em; }
+  p { max-width: 38em; color: var(--muted); }
+  .en { display: grid; gap: .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .en h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+  .btn { margin-top: .4rem; }
 </style>
 </head>
 <body>
+<div class="light" aria-hidden="true"><i></i><i></i></div>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Burak Kaya, ana sayfa"><img class="logo" src="/favicon.svg" width="40" height="40" alt=""><span class="mark__name">Burak Kaya</span></a>
+</header>
 <main>
-  <div>
-    <a class="mark" href="/" aria-label="Burak Kaya, ana sayfa"><img src="/favicon.svg" width="52" height="52" alt=""></a>
-    <h1>Bu kanalda yayın yok.</h1>
-    <p>Aradığın sayfa bulunamadı: adres yanlış yazılmış ya da sayfa taşınmış olabilir. Projeler ve iletişim bilgileri ana sayfada.</p>
-    <div class="en" lang="en">
-      <h2>Nothing is on this channel.</h2>
-      <p>The page you were looking for wasn't found: the address may be mistyped, or the page has moved. Projects and contact details are on the home page.</p>
-    </div>
-    <a class="btn" href="/">Ana sayfaya dön / Back to home</a>
+  <div class="num" aria-hidden="true"><b>404</b><span class="pane" id="pane"></span></div>
+  <h1>Bu camın arkası boş.</h1>
+  <p>Aradığın sayfa bulunamadı: adres yanlış yazılmış ya da sayfa taşınmış olabilir. Projeler ve iletişim bilgileri ana sayfada.</p>
+  <div class="en" lang="en">
+    <h2>Nothing behind this pane.</h2>
+    <p>The page you were looking for wasn't found: the address may be mistyped, or the page has moved. Projects and contact details are on the home page.</p>
   </div>
-  <div class="tv" aria-hidden="true">
-    <div class="tv__ant"><i></i><i></i><b></b></div>
-    <div class="tv__body">
-      <div class="tv__bezel">
-        <div class="tv__screen">
-          <canvas id="static" width="192" height="108"></canvas>
-          <div class="tv__osd"><b>CH 404</b><span>SİNYAL YOK / NO SIGNAL</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <a class="btn btn--solid" href="/">Ana sayfaya dön / Back to home</a>
 </main>
 <script>
+  /* Cam, imlecin (ya da parmağın) altına kayar. Hareket azaltma açıksa yerinde durur. */
   (function () {
-    var c = document.getElementById("static"), x = c.getContext("2d"), img = x.createImageData(c.width, c.height), last = 0;
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function draw() {
-      var d = img.data;
-      for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 215 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
-      x.putImageData(img, 0, 0);
-    }
-    draw();
-    if (still) return; // hareket azaltma: tek kare parazit
-    (function loop(now) {
-      if (!document.hidden && now - last > 66) { draw(); last = now; } // ~15 kare/sn yeterli
-      requestAnimationFrame(loop);
-    })(0);
+    var pane = document.getElementById("pane"), box = pane.parentNode;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    box.parentNode.addEventListener("pointermove", function (e) {
+      var r = box.getBoundingClientRect();
+      pane.classList.add("is-held");
+      pane.style.setProperty("--x", Math.max(0, Math.min(r.width - pane.offsetWidth, e.clientX - r.left - pane.offsetWidth / 2)).toFixed(1) + "px");
+    });
   })();
 </script>
 </body>

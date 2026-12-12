@@ -673,7 +673,7 @@
   $$("dialog.demo").forEach(function (dlg) {
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); closeDemo(dlg); }); // Esc
     dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDemo(dlg); }); // pencerenin dışına tıklama
-    dlg.addEventListener("close", function () { dlg.classList.remove("is-closing"); if (!tr) playSlide(cur); });
+    dlg.addEventListener("close", function () { dlg.classList.remove("is-closing"); if (resizeHeld) onResize(); if (booted && !tr) playSlide(cur); });
     $$("[data-close]", dlg).forEach(function (b) { b.addEventListener("click", function () { closeDemo(dlg); }); });
   });
 
@@ -730,13 +730,18 @@
     slides.forEach(function (s) { s.clip = true; putEdge(slides.indexOf(s), -1, 0); }); // eksen değişmiş olabilir: dönüşümleri sıfırla
     measure(); fit(); measureRail(); rest(false);
   }
-  win.addEventListener("resize", function () {
+  var resizeHeld = false;
+  function onResize() {
     cancelAnimationFrame(rsRaf);
     rsRaf = requestAnimationFrame(function () {
+      // Örnek penceresi açıkken (telefonda klavye ekranı daraltabilir) düzen değiştirilmez; pencere kapanınca uygulanır.
+      if (dialogOpen()) { resizeHeld = true; return; }
+      resizeHeld = false;
       if (mqFlow.matches !== flow) { if (flow) { flow = false; root.classList.add("js"); open(); } else enterFlow(); return; }
       relayout();
     });
-  });
+  }
+  win.addEventListener("resize", onResize);
   if (doc.fonts && doc.fonts.addEventListener) doc.fonts.addEventListener("loadingdone", function () { cancelAnimationFrame(rsRaf); rsRaf = requestAnimationFrame(relayout); });
   langListeners.push(function () { cancelAnimationFrame(rsRaf); rsRaf = requestAnimationFrame(relayout); });
 

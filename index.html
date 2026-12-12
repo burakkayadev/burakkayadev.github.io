@@ -146,29 +146,74 @@
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
   /* ---------- Giriş ---------- */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 340px); gap: clamp(2rem, 5vw, 5rem); align-items: end; padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3rem, 2rem + 3vw, 4.5rem); }
-  .hero h1 { font-size: var(--step-4); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 17ch; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .hero h1 { font-size: clamp(2.3rem, 1.2rem + 2.9vw, 3.6rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 17ch; }
   .hero__lead { margin-top: 1.5rem; max-width: 52ch; color: var(--muted); font-size: var(--step-1); line-height: 1.55; }
   .hero .actions { margin-top: 2rem; }
-  .sigil { position: relative; margin: 0 16px 16px 0; }
-  .sigil::before { content: ""; position: absolute; inset: 16px -16px -16px 16px; background: var(--deep); border-radius: 12px; }
-  .sigil__face {
-    position: relative; aspect-ratio: 1; display: grid; grid-template-rows: auto 1fr auto; container-type: inline-size;
-    padding: clamp(1.1rem, 2.2vw, 1.75rem); border-radius: 12px; background: var(--signal); color: #0e1a2b;
-  }
-  .sigil__handle { font-size: .9375rem; font-weight: 600; opacity: .72; }
-  .sigil__bk { align-self: end; margin-left: -.04em; font: 800 6rem/.78 var(--display); font-size: 54cqi; letter-spacing: -.07em; }
-  .sigil__bars { display: flex; gap: 3.2cqi; margin-top: 8cqi; }
-  .sigil__bars i { flex: 1; height: 4cqi; min-height: 6px; border-radius: 99px; transform-origin: left; animation: bar .7s var(--ease) both; }
-  .sigil__bars i:nth-child(1) { background: #17694a; animation-delay: .15s; }
-  .sigil__bars i:nth-child(2) { background: #2450d6; animation-delay: .3s; }
-  .sigil__bars i:nth-child(3) { background: #6b46c1; animation-delay: .45s; }
-  @keyframes bar { from { transform: scaleX(0); } }
-  .avail { display: flex; align-items: center; gap: .5rem; margin-top: 1.75rem; font-size: .9375rem; color: var(--muted); }
+  .avail { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; color: var(--muted); }
   .avail::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
+
+  /* ---------- Televizyon: projelerden gerçek ekran kayıtları ---------- */
+  .tvfig { margin: 0; }
+  .tv { position: relative; container-type: inline-size; margin-top: 7cqi; }
+  .tv__ant { position: absolute; left: 50%; bottom: 100%; width: 20cqi; height: 9cqi; transform: translateX(-50%); pointer-events: none; }
+  .tv__ant i { position: absolute; bottom: 1.2cqi; left: 50%; width: .55cqi; min-width: 2px; height: 9cqi; margin-left: -.27cqi; border-radius: 2px; background: #6d7b8f; transform-origin: bottom center; transform: rotate(-32deg); }
+  .tv__ant i + i { height: 8cqi; transform: rotate(30deg); }
+  .tv__ant i::after { content: ""; position: absolute; top: -.8cqi; left: 50%; width: 1.6cqi; height: 1.6cqi; margin-left: -.8cqi; border-radius: 50%; background: var(--signal); }
+  .tv__ant b { position: absolute; bottom: 0; left: 50%; width: 7cqi; height: 2cqi; margin-left: -3.5cqi; border-radius: 2cqi 2cqi .5cqi .5cqi; background: #1b2738; }
+  .tv__body {
+    position: relative; display: grid; grid-template-columns: 1fr max(11cqi, 36px); gap: 2.4cqi; padding: 3cqi 2.6cqi 3cqi 3.6cqi; border-radius: 5cqi;
+    background: linear-gradient(160deg, #2a3a52 0%, #17233a 45%, #0e1726 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.14), inset 0 -3px 0 rgba(0,0,0,.35), 0 30px 60px -30px rgba(14,26,43,.55);
+  }
+  .tv__body::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -3.2cqi; height: 3cqi; z-index: -1; border-radius: 0 0 1cqi 1cqi;
+    background: linear-gradient(90deg, #1b2738 0 4%, transparent 4% 96%, #1b2738 96%); }
+  .tv__bezel { padding: 2cqi; border-radius: 4cqi; background: linear-gradient(180deg, #070b12, #111a28); box-shadow: inset 0 0 0 2px rgba(255,255,255,.05), inset 0 6px 14px rgba(0,0,0,.7); }
+  .tv__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2.6cqi; background: #000; isolation: isolate; }
+  .tv__screen video, .tv__screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tv__screen video { filter: saturate(1.1) contrast(1.05); transition: opacity .25s; }
+  .tv__screen canvas { image-rendering: pixelated; opacity: 0; transition: opacity .12s; }
+  .tv__screen.is-tuning canvas { opacity: 1; }
+  .tv__screen::before { /* tarama çizgileri ve kenar kararması */
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(0,0,0,.18) 2px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+  .tv__screen::after { /* cam parlaması */
+    content: ""; position: absolute; inset: -40% -10% auto -30%; height: 75%; z-index: 3; pointer-events: none; border-radius: 50%; transform: rotate(-9deg);
+    background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 60%, transparent);
+  }
+  .tv__osd { position: absolute; left: 4.5%; top: 6%; z-index: 4; display: grid; gap: .2em; color: #7cff8a; font: 700 clamp(.75rem, 4.6cqi, 1.9rem)/1 "Cascadia Mono", Consolas, ui-monospace, monospace; text-shadow: 2px 2px 0 #000; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .tv__osd span { font-size: .5em; }
+  .tv__osd.is-on { opacity: 1; }
+  .tv__off { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .tv__off::before { content: ""; width: 70%; height: 2px; background: rgba(255,255,255,.75); box-shadow: 0 0 18px 4px rgba(170,200,255,.35); transform: scaleX(0); }
+  .tv.is-off .tv__off { opacity: 1; }
+  .tv.is-off .tv__off::before { animation: tvoff .45s var(--ease) both; }
+  @keyframes tvoff { 0% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(0); opacity: 0; } }
+  .tv__panel { display: flex; flex-direction: column; align-items: center; gap: 2.2cqi; padding-top: .6cqi; }
+  .tv__brand { font: 800 clamp(.7rem, 2.5cqi, 1rem)/1 var(--display); letter-spacing: -.02em; color: var(--signal); }
+  .tv__knob {
+    position: relative; width: 7.2cqi; height: 7.2cqi; min-width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #4a5a72, #1a2537 70%); box-shadow: 0 3px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2);
+    transition: transform .35s var(--ease);
+  }
+  .tv__knob::after { content: ""; position: absolute; left: 50%; top: 12%; width: 14%; height: 30%; margin-left: -7%; border-radius: 3px; background: var(--signal); }
+  .tv__grille { display: grid; gap: 1cqi; width: 7.2cqi; min-width: 30px; }
+  .tv__grille i { height: .65cqi; min-height: 2px; border-radius: 4px; background: #0a111c; box-shadow: 0 1px 0 rgba(255,255,255,.07); }
+  .tv__ch { display: grid; gap: 1.2cqi; margin-top: auto; }
+  .tv__ch button {
+    display: grid; place-items: center; width: 6.4cqi; height: 4.6cqi; min-width: 30px; min-height: 24px; padding: 0; border: 0; border-radius: 1cqi; cursor: pointer;
+    background: #0f1828; color: #8a97ab; font: 700 clamp(.625rem, 2.2cqi, .875rem)/1 var(--body); box-shadow: inset 0 -2px 0 rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.06);
+  }
+  .tv__ch button[aria-pressed="true"] { color: #0e1a2b; background: var(--led); box-shadow: 0 0 12px color-mix(in srgb, var(--led) 60%, transparent); }
+  .tv__power { width: 3.6cqi; height: 3.6cqi; min-width: 24px; min-height: 24px; padding: 0; border: 2px solid #2a3647; border-radius: 50%; cursor: pointer; background: #e5383b; box-shadow: 0 0 10px rgba(229,56,59,.7); }
+  .tv__power[aria-pressed="false"] { background: #3a1416; box-shadow: none; }
+  .tv button:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .tvfig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.25rem; margin-top: clamp(1.5rem, 1rem + 2vw, 2.25rem); font-size: .9375rem; color: var(--muted); }
+  .tv-now b { color: var(--ink); font-weight: 600; }
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; }
-    .hero > figure { order: -1; width: min(200px, 56%); }
+    .hero > figure { max-width: 34rem; }
   }
 
   /* ---------- Proje dizini ---------- */
@@ -399,11 +444,35 @@
           <a class="btn btn--line" href="#projects" data-i18n="cta_projects">Projeleri gör</a>
         </div>
       </div>
-      <figure style="margin:0">
-        <div class="sigil" aria-hidden="true">
-          <div class="sigil__face"><span class="sigil__handle">burakkayadev</span><span class="sigil__bk">BK</span><span class="sigil__bars"><i></i><i></i><i></i></span></div>
+      <figure class="tvfig">
+        <div class="tv" id="tv">
+          <div class="tv__ant" aria-hidden="true"><i></i><i></i><b></b></div>
+          <div class="tv__body">
+            <div class="tv__bezel">
+              <div class="tv__screen" id="tv-screen">
+                <video id="tv-video" muted playsinline preload="metadata" poster="media/tv-tl.jpg" aria-describedby="tv-now"></video>
+                <canvas id="tv-static" width="160" height="90" aria-hidden="true"></canvas>
+                <div class="tv__off" aria-hidden="true"></div>
+                <div class="tv__osd" id="tv-osd" aria-hidden="true"><b id="tv-osd-ch">CH 1</b><span id="tv-osd-name">TOUCHLINE 27</span></div>
+              </div>
+            </div>
+            <div class="tv__panel">
+              <span class="tv__brand" aria-hidden="true">BK</span>
+              <button class="tv__knob" type="button" id="tv-next" aria-label="Sonraki kanal" data-i18n-aria="tv_next"></button>
+              <span class="tv__grille" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <div class="tv__ch" role="group" aria-label="Kanallar" data-i18n-aria="tv_channels">
+                <button type="button" data-ch="0" style="--led: #3fae7f" aria-pressed="true" aria-label="TOUCHLINE 27">1</button>
+                <button type="button" data-ch="1" style="--led: #7d9cff" aria-pressed="false" aria-label="TekTıkla">2</button>
+                <button type="button" data-ch="2" style="--led: #a98bf0" aria-pressed="false" aria-label="KolayKur">3</button>
+              </div>
+              <button class="tv__power" type="button" id="tv-power" aria-pressed="true" aria-label="Yayını durdur" data-i18n-aria="tv_pause"></button>
+            </div>
+          </div>
         </div>
-        <figcaption class="avail" data-i18n="now_text">Yeni projelere açığım.</figcaption>
+        <figcaption>
+          <span class="tv-now" id="tv-now" aria-live="polite"></span>
+          <span class="avail" data-i18n="now_text">Yeni projelere açığım.</span>
+        </figcaption>
       </figure>
     </section>
 
@@ -657,6 +726,9 @@
       hero_lead: "Ben Burak, yazılım geliştiriyorum. Bir fikri alıp yapay zekâyla kısa sürede çalışan, sade ve hızlı bir ürüne çeviriyorum.",
       cta_mail: "E-posta gönder", cta_projects: "Projeleri gör", cta_copy: "Adresi kopyala",
       now_text: "Yeni projelere açığım.",
+      tv_now: "Şimdi yayında: {name}", tv_paused: "Durduruldu: {name}", tv_next: "Sonraki kanal", tv_channels: "Kanallar",
+      tv_pause: "Yayını durdur", tv_play: "Yayını başlat",
+      tv_desc_tl: "TOUCHLINE 27 maç motorundan gerçek kayıt", tv_desc_tt: "TekTıkla ile gerçek bir video analizi ve indirme", tv_desc_kk: "KolayKur ile gerçek bir uygulama araması",
       idx_caption: "Projelerin özeti", idx_project: "Proje", idx_what: "Ne yapıyor", idx_where: "Nerede çalışıyor", idx_state: "Durum",
       idx_tl_what: "3D futbol menajerlik oyunu", idx_tl_where: "Tarayıcı, Windows, Linux, Android",
       idx_tt_what: "Yapay zekâ araçlarıyla video ve ses indirici", idx_tt_where: "Windows, telefondan kullanım",
@@ -720,6 +792,9 @@
       hero_lead: "I'm Burak, a software developer. I take an idea and, with AI, quickly turn it into a product that works, simple and fast.",
       cta_mail: "Send an email", cta_projects: "See the projects", cta_copy: "Copy address",
       now_text: "Open to new projects.",
+      tv_now: "Now showing: {name}", tv_paused: "Paused: {name}", tv_next: "Next channel", tv_channels: "Channels",
+      tv_pause: "Pause the broadcast", tv_play: "Play the broadcast",
+      tv_desc_tl: "A real recording from the TOUCHLINE 27 match engine", tv_desc_tt: "A real video analysis and download in TekTıkla", tv_desc_kk: "A real app search in KolayKur",
       idx_caption: "Project overview", idx_project: "Project", idx_what: "What it does", idx_where: "Where it runs", idx_state: "Status",
       idx_tl_what: "3D football management game", idx_tl_where: "Browser, Windows, Linux, Android",
       idx_tt_what: "Video and audio downloader with AI tools", idx_tt_where: "Windows, usable from a phone",
@@ -855,7 +930,84 @@
       each("main section[id]", function (s) { io.observe(s); });
     }
 
-    /* ---------- TOUCHLINE 27: taktik tahtası ---------- */
+    /* ---------- Televizyon ---------- */
+    // Kanallar sırayla oynar; video bitince sonraki kanala geçilir. Kanal değişiminde kısa bir parazit gösterilir.
+    var TV = [
+      { k: "tl", name: "TOUCHLINE 27", desc: "tv_desc_tl" },
+      { k: "tt", name: "TekTıkla", desc: "tv_desc_tt" },
+      { k: "kk", name: "KolayKur", desc: "tv_desc_kk" }
+    ];
+    var tvEl = $("tv"), tvVid = $("tv-video"), tvScr = $("tv-screen"), tvCan = $("tv-static"), tvOsd = $("tv-osd");
+    var tv = { ch: 0, on: !reduce, off: false, visible: true, osdT: 0, noise: 0 }; // off: kullanıcı güç düğmesiyle kapattı
+    var nctx = tvCan.getContext("2d"), nimg = nctx.createImageData(tvCan.width, tvCan.height);
+
+    function drawNoise() {
+      var d = nimg.data;
+      for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+      nctx.putImageData(nimg, 0, 0);
+    }
+    function burst() {
+      if (reduce) return;
+      var end = performance.now() + 320;
+      tvScr.classList.add("is-tuning");
+      cancelAnimationFrame(tv.noise);
+      (function loop(now) { drawNoise(); if (now < end) tv.noise = requestAnimationFrame(loop); else tvScr.classList.remove("is-tuning"); })(performance.now());
+    }
+    function renderTv() {
+      var c = TV[tv.ch];
+      each(".tv__ch button", function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-ch") === tv.ch)); });
+      $("tv-osd-ch").textContent = "CH " + (tv.ch + 1);
+      $("tv-osd-name").textContent = c.name;
+      $("tv-now").innerHTML = "";
+      var label = t(tv.on ? "tv_now" : "tv_paused", { name: "\u0000" }).split("\u0000");
+      $("tv-now").appendChild(document.createTextNode(label[0]));
+      $("tv-now").appendChild(el("b", null, c.name));
+      if (label[1]) $("tv-now").appendChild(document.createTextNode(label[1]));
+      tvVid.setAttribute("aria-label", t(c.desc));
+      var pw = $("tv-power");
+      pw.setAttribute("aria-pressed", String(tv.on));
+      pw.setAttribute("aria-label", t(tv.on ? "tv_pause" : "tv_play"));
+      tvEl.classList.toggle("is-off", tv.off);
+    }
+    function play() {
+      if (!tv.on || !tv.visible) return;
+      var p = tvVid.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function tune(i, quiet) {
+      tv.ch = (i + TV.length) % TV.length;
+      var c = TV[tv.ch];
+      if (!quiet) burst();
+      tvVid.poster = "media/tv-" + c.k + ".jpg";
+      tvVid.src = "media/tv-" + c.k + ".mp4";
+      tvOsd.classList.add("is-on");
+      clearTimeout(tv.osdT); tv.osdT = setTimeout(function () { tvOsd.classList.remove("is-on"); }, 1800);
+      renderTv();
+      play();
+    }
+    tvVid.addEventListener("ended", function () { tune(tv.ch + 1); });
+    tvVid.addEventListener("error", function () { if (tvVid.src) setTimeout(function () { tune(tv.ch + 1, true); }, 400); });
+    each(".tv__ch button", function (b) { b.addEventListener("click", function () { tv.on = true; tv.off = false; tune(+b.getAttribute("data-ch")); }); });
+    var knobTurn = 0;
+    $("tv-next").addEventListener("click", function () {
+      knobTurn += 60; this.style.transform = "rotate(" + knobTurn + "deg)";
+      tv.on = true; tv.off = false;
+      tune(tv.ch + 1);
+    });
+    $("tv-power").addEventListener("click", function () {
+      tv.on = !tv.on; tv.off = !tv.on;
+      if (tv.on) { burst(); play(); } else tvVid.pause();
+      renderTv();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        tv.visible = es[0].isIntersecting;
+        if (tv.visible) play(); else tvVid.pause();
+      }, { threshold: .15 }).observe(tvEl);
+    }
+    tune(0, true);
+    listeners.push(renderTv);
+
     // Koordinatlar sahanın yüzdesi: x soldaki kendi kalemizden sağa, y yukarıdan aşağı.
     var FORM = {
       "4-3-3": [[6,50],[22,15],[20,38],[20,62],[22,85],[42,28],[39,50],[42,72],[66,18],[70,50],[66,82]],

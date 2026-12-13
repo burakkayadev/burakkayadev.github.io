@@ -37,6 +37,7 @@
   --font: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-io: cubic-bezier(.7, 0, .2, 1);
+  --spring: cubic-bezier(.3, 1.6, .5, 1); /* hedefi biraz aşıp geri oturan, yaylı dönüş */
   --gut: clamp(1.125rem, 4.6vw, 5.5rem);
   --bar-h: 4.75rem;
   --rail-h: 4.5rem;
@@ -95,11 +96,13 @@ main:focus, h1:focus, h2:focus { outline: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   min-height: 3rem; padding: .7rem 1.3rem; border-radius: 999px; border: 1px solid transparent;
   font-weight: 600; font-size: 1rem; line-height: 1.1; text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: transform .18s var(--ease), background-color .18s, box-shadow .18s, filter .18s;
+  transition: transform .5s var(--spring), background-color .18s, box-shadow .18s, filter .18s;
 }
 .btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
-.btn .i-ext { width: .85rem; height: .85rem; }
-.btn:active { transform: scale(.97); }
+.btn .i-ext { width: .85rem; height: .85rem; transition: transform .45s var(--spring); }
+.btn:hover .i-ext { transform: translate(2px, -2px); } /* dışarı açılan bağlantının oku gideceği yöne kıpırdar */
+/* Basınca düğme içe göçer, bırakınca yaylanarak döner */
+.btn:active { transform: scale(.95); transition-duration: .1s, .18s, .18s, .18s; transition-timing-function: var(--ease), ease, ease, ease; }
 .btn--solid { background: var(--signal); color: var(--ink-d); box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--signal) 80%, #000); }
 .btn--solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .btn--tone { background: var(--tone); color: var(--on-tone); box-shadow: 0 12px 28px -14px var(--tone); }
@@ -143,6 +146,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .theme { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; cursor: pointer; background: var(--glass); border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--rim); color: var(--ink); transition: transform .5s var(--ease); }
 .theme:hover { transform: rotate(40deg); }
+.theme:active { transform: rotate(40deg) scale(.88); transition-duration: .12s; }
 .theme svg { width: 1.1rem; height: 1.1rem; }
 .theme .i-sun, [data-theme="dark"] .theme .i-moon { display: none; }
 [data-theme="dark"] .theme .i-sun { display: block; }
@@ -162,6 +166,10 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .rail a:hover, .rail a[aria-current="true"] { color: var(--ink); }
 .rail a i { display: none; }
 .rail__bead { position: absolute; left: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + .95rem); width: 100px; height: 3px; border-radius: 3px; background: var(--signal); transform-origin: 0 50%; }
+/* Gösterge yeni slayda vardığında bir an parlar (site.js, rest) */
+.rail__bead::after { content: ""; position: absolute; inset: -1px 0; border-radius: inherit; box-shadow: 0 0 12px 2px var(--signal); opacity: 0; }
+.rail__bead.is-land::after { animation: bead-land .9s var(--ease); }
+@keyframes bead-land { 18% { opacity: .9; } to { opacity: 0; } }
 .rail__now { display: none; }
 .rail__count { margin-left: auto; color: var(--muted); font-size: .9375rem; font-weight: 550; font-variant-numeric: tabular-nums; }
 
@@ -170,7 +178,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 [data-axis="y"] .rail__list { gap: 0; margin-left: -.5rem; }
 [data-axis="y"] .rail a { justify-content: center; width: 1.5rem; color: var(--ink); }
 [data-axis="y"] .rail a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-[data-axis="y"] .rail a i { display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .38; transition: opacity .3s, transform .3s var(--ease), background-color .3s; }
+[data-axis="y"] .rail a i { display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .38; transition: opacity .3s, transform .45s var(--spring), background-color .3s; }
 [data-axis="y"] .rail a[aria-current="true"] i { opacity: 1; transform: scale(1.7); background: var(--signal); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-d) 35%, transparent); }
 [data-axis="y"] .rail__bead { display: none; }
 [data-axis="y"] .rail__now { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: .9375rem; }

@@ -87,9 +87,13 @@
   var bead = $("#bead"), railNow = $("#rail-now"), railCount = $("#rail-count"), live = $("#live");
   var links = $$("a[data-go]", rail);
   var TONE = { signal: "var(--signal)", tl: "var(--tl)", tt: "var(--tt)", kk: "var(--kk)", steel: "var(--steel)", tri: "var(--steel)" };
+  // Geçişte katman katman yerine oturan öğeler (okuma sırasıyla; bkz. shift)
+  var DEPTH = ".intro__text > *, .intro__show, .hint, .proj__title, .proj__info > *, .pane, .about__text > *, .card, .how > .h-big, .step, .contact > *";
   var slides = $$(".slide", stage).map(function (el, i) {
     el.style.zIndex = String(i + 1);
-    return { el: el, id: el.id, inner: $(".slide__in", el), scroll: $(".slide__scroll", el), content: $(".slide__content", el), head: $("h1, h2", el), videos: $$("video", el), pane: !!$(".pane video", el), tone: el.getAttribute("data-tone"), on: false, clip: false, shifted: false };
+    var dp = $$(DEPTH, el);
+    dp.forEach(function (n) { n.classList.add("dp"); });
+    return { el: el, id: el.id, inner: $(".slide__in", el), bg: $(".slide__bg", el), dp: dp, scroll: $(".slide__scroll", el), content: $(".slide__content", el), head: $("h1, h2", el), videos: $$("video", el), pane: !!$(".pane video", el), tone: el.getAttribute("data-tone"), on: false, clip: false, shifted: false };
   });
   var N = slides.length;
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -188,11 +192,19 @@
     else { s.el.style.transform = "translate3d(0," + p + "px,0) skewY(" + a + "deg)"; s.inner.style.transform = "skewY(" + b + "deg) translate3d(0,-" + p + "px,0)"; }
   }
   function show(i, on) { var s = slides[i]; if (s.on !== on) { s.on = on; s.el.classList.toggle("is-on", on); } }
-  function shift(s, d, o) { // içeriğin hafif paralaksı
-    if (Math.abs(d) < .01 && o > .999) { if (s.shifted) { s.shifted = false; s.content.style.transform = ""; s.content.style.opacity = ""; } return; }
+  /* İçeriğin hafif paralaksı. dz: derinlik payı (px). Slaydın öğeleri (başlık, metin, eylemler, çerçeve...) okuma sırasıyla biraz daha
+     derinde durur: sıradakiler dz'nin artan bir kesriyle geride kalır, böylece içerik cam süpürürken tek blok değil, katman katman yerine oturur. */
+  function tx(v) { return axis === "x" ? "translate3d(" + v.toFixed(2) + "px,0,0)" : "translate3d(0," + v.toFixed(2) + "px,0)"; }
+  function shift(s, d, o, dz) {
+    dz = dz || 0;
+    if (Math.abs(d) < .01 && o > .999 && Math.abs(dz) < .01) {
+      if (s.shifted) { s.shifted = false; s.content.style.transform = ""; s.content.style.opacity = ""; s.dp.forEach(function (n) { n.style.transform = ""; }); }
+      return;
+    }
     s.shifted = true;
-    s.content.style.transform = axis === "x" ? "translate3d(" + d.toFixed(2) + "px,0,0)" : "translate3d(0," + d.toFixed(2) + "px,0)";
+    s.content.style.transform = tx(d);
     s.content.style.opacity = o.toFixed(3);
+    s.dp.forEach(function (n, i) { n.style.transform = i ? tx(dz * (1 - Math.pow(.72, i))) : ""; });
   }
   function ease3(x) { return x * x * (3 - 2 * x); }
 
@@ -217,14 +229,15 @@
       else show(i, false);
     }
     var P = axis === "x" ? Math.min(96, W * .06) : 46;
-    shift(slides[lo], -uc * P * .55, 1 - uc * .5);
-    shift(slides[hi], (1 - uc) * P, 1);
+    shift(slides[lo], -uc * P * .55, 1 - uc * .5, -P * .5 * ease3(uc));
+    shift(slides[hi], (1 - uc) * P, 1, P * 1.2 * Math.pow(1 - uc, 1.6));
     railAt(lo, hi, uc);
   }
   function layoutRest() { if (cur < N - 1) layout(cur, cur + 1, 0); else layout(cur - 1, cur, 1); }
 
   /* ---------- Alt ray ---------- */
   var railPos = [];
+  bead.addEventListener("animationend", function () { bead.classList.remove("is-land"); });
   function measureRail() {
     var r0 = rail.getBoundingClientRect();
     railPos = links.map(function (a) { var r = a.getBoundingClientRect(); return { x: r.left - r0.left, w: r.width }; });
@@ -268,7 +281,7 @@
   }
   doc.addEventListener("visibilitychange", function () {
     if (doc.hidden) slides.forEach(function (s, i) { pauseSlide(i); });
-    else if (booted && !dialogOpen()) playSlide(tr ? tr.to : cur);
+    else if (booted && !dialogOpen() && !tr) playSlide(cur); // geçiş sürüyorsa kayıtlar yerine oturunca başlar
   });
   if ("IntersectionObserver" in win) { // akış halinde (sahne kapalıyken) kayıt ekrana girince oynar
     var vio = new IntersectionObserver(function (es) {
@@ -319,13 +332,17 @@
   function dialogOpen() { return !!doc.querySelector("dialog[open]"); }
 
   function begin(from, to, drag) {
+    stopWarm();
     tr = { from: from, to: to, lo: Math.min(from, to), hi: Math.max(from, to), u: to > from ? 0 : 1, drag: !!drag };
+    warmed[tr.hi] = true; // eğik haliyle şimdi zaten çizilecek
     stage.classList.add("is-moving");
     resetTilt();
     slabs.forEach(function (sl) { sl.el.classList.remove("is-nudge"); });
     if (!drag) setLive(to);
     markRail(to);
-    if (!slides[to].pane) playSlide(to); // giriş şeritleri geçişle birlikte, çerçeve kayıtları yerine oturunca başlar
+    // Giriş şeritlerindeki kayıtlar hareket boyunca durur, slayt yerine oturunca (rest) yeniden başlar: eğik şeritte oynayan kayıt varken
+    // Chrome sahneyi ekran hızının yarısında çiziyor (ölçüldü: 165 Hz ekranda geçiş 83 kare/sn; şeritler durunca 165).
+    if (!slides[from].pane) pauseSlide(from);
   }
   function settle(index) {
     var changed = index !== cur;
@@ -335,6 +352,7 @@
     if (focusAfter === cur && slides[cur].head) slides[cur].head.focus({ preventScroll: true });
     focusAfter = -1;
     if (queue !== null) { var q = queue; queue = null; if (q !== cur) go(q, { chained: true }); }
+    if (!tr) warmLater(450);
   }
   function rest(announce) {
     var k = cur;
@@ -354,6 +372,7 @@
       s.el.inert = !role;
     });
     markRail(k); syncOver();
+    if (announce && !mqReduce.matches) bead.classList.add("is-land"); // alt raydaki gösterge vardığı yerde bir an parlar (animationend kaldırır)
     if (announce) {
       try { history.replaceState(null, "", k === 0 ? location.pathname + location.search : "#" + slides[k].id); } catch (e) {}
       live.textContent = t("live_pos", { name: slideName(k), n: k + 1, total: N });
@@ -398,6 +417,50 @@
   }
   function step(d) { go((queue !== null ? queue : tr ? tr.to : cur) + d); }
 
+  /* ---------- Isınma ----------
+     Prova yalnızca açılıştaki geçişi çizer. Öbür slaytların içeriği (cam kartlar, oynamış bir kaydın karesi) eğik haliyle ilk kez
+     geçişin ortasında çizilince ekran kartı yeni bir çizim türü derler ve o kare 40-100 ms takılır (ölçüldü: 3→4, 5→4, 3→2 geçişleri).
+     Sahne boştayken her slayt bir kez, ekrandaki opak slaydın arkasında (görünmez) geçişteki eğik halleriyle birkaç kare çizdirilir;
+     derleme o sırada olur. Dinlenirken ekranda görünen slayda (telefonda alttaki camın arkası) dokunulmaz. */
+  var warmed = [], warmedVid = false, warmT = 0, warming = null;
+  function warmLater(ms) { clearTimeout(warmT); warmT = setTimeout(warmNext, ms); }
+  function hasFrame(s) { return s.pane && s.videos.some(function (v) { return v.readyState >= 2 && v.played && v.played.length > 0; }); }
+  function stopWarm() {
+    clearTimeout(warmT);
+    var s = warming;
+    if (!s) return;
+    warming = null;
+    s.el.classList.remove("is-warming");
+    var i = slides.indexOf(s);
+    putEdge(i, -1, 0); shift(s, 0, 1); show(i, false);
+  }
+  function warmNext() {
+    if (warming || !booted || flow || tr || mqReduce.matches || stage.classList.contains("is-moving")) return; // geçiş bitince settle yeniden çağırır
+    if (doc.hidden || dialogOpen()) { warmLater(1000); return; }
+    var i = -1;
+    for (var d = 1; d < N && i < 0; d++) {
+      [cur + d, cur - d].forEach(function (j) {
+        var s = slides[j];
+        if (i < 0 && j > 0 && s && !s.on && (!warmed[j] || (!warmedVid && hasFrame(s)))) i = j;
+      });
+    }
+    if (i < 0) return;
+    var s = slides[i], n = 0, P = axis === "x" ? Math.min(96, W * .06) : 46;
+    var states = [.15, .3, .45, .6, .75, .9]; // geçişin u anları: kenar ekranı süpürürken içerik farklı kırpılır, her biri ayrı çizim türü isteyebilir
+    warmed[i] = true; if (hasFrame(s)) warmedVid = true;
+    warming = s; s.el.classList.add("is-warming");
+    (function frame() {
+      if (warming !== s) return; // bu arada geçiş başladı: stopWarm temizledi
+      if (n < states.length) {
+        var u = states[n++];
+        show(i, true); putEdge(i, lerp(M.parkN, M.parkP, u), -SKEW * Math.sin(Math.PI * u)); shift(s, (1 - u) * P, 1, P * 1.2 * Math.pow(1 - u, 1.6));
+        requestAnimationFrame(frame); return;
+      }
+      stopWarm(); layoutRest();
+      warmLater(160);
+    })();
+  }
+
   /* ---------- Sürükleme ---------- */
   function band(s, instant) { // ilk ve son slaytta lastik gibi esneme
     var c = slides[cur].content;
@@ -419,6 +482,7 @@
     pauseSlide(tr.to);
     tr = null; stage.classList.remove("is-moving");
     setLive(cur); markRail(cur); layoutRest();
+    playSlide(cur); // begin durdurduysa (giriş şeritleri) yeniden başlasın
   }
   function dragTo(s) { // s: ileri (+) ya da geri (-) doğru alınan yol, slayt biriminde
     if (tr && !tr.drag) return; // başka bir geçiş sürüyor
@@ -604,9 +668,46 @@
       return sp;
     }) };
   });
+  /* Arka planın paralaksı ve çerçevenin eğimi imleci yumuşak izler: her karede hedefe doğru, geçen gerçek süreye göre üstel yaklaşılır
+     (yüksek tazeleme hızlı ekranda da aynı his). Önceden her imleç karesinde CSS geçişi baştan başlıyordu; hareket kesik kesik akıyordu.
+     Değişkenler yalnızca arka plan kutusuna ve çerçeveye yazılır (slaydın kendisine yazılınca bütün alt ağacın biçemi yeniden hesaplanıyordu). */
+  var fol = { s: null, pane: null, raf: 0, last: 0, back: false, c: [0, 0, 0, 0], g: [0, 0, 0, 0] }; // c: şimdiki, g: hedef (px, py, nx, ny)
+  function folWrite() {
+    var s = fol.s, c = fol.c;
+    if (s.bg) { s.bg.style.setProperty("--px", c[0].toFixed(4)); s.bg.style.setProperty("--py", c[1].toFixed(4)); }
+    if (fol.pane) {
+      var p = fol.pane.style;
+      p.setProperty("--ry", (c[2] * 6).toFixed(3) + "deg"); p.setProperty("--rx", (-c[3] * 4.5).toFixed(3) + "deg");
+      p.setProperty("--gx", (50 + c[2] * 46).toFixed(2) + "%"); p.setProperty("--gy", (30 + c[3] * 46).toFixed(2) + "%");
+    }
+  }
+  function folClear() { // izleyen slaydı sıfır haline bırak
+    var s = fol.s;
+    if (!s) return;
+    if (s.bg) { s.bg.classList.remove("is-follow"); s.bg.style.removeProperty("--px"); s.bg.style.removeProperty("--py"); }
+    if (fol.pane) { fol.pane.classList.remove("is-tilting"); ["--rx", "--ry", "--gx", "--gy"].forEach(function (k) { fol.pane.style.removeProperty(k); }); }
+    fol.s = fol.pane = null; fol.c = [0, 0, 0, 0]; fol.g = [0, 0, 0, 0]; fol.back = false;
+  }
+  function folStep(now) {
+    fol.raf = 0;
+    if (!fol.s) return;
+    var dt = Math.min(64, Math.max(0, now - fol.last)); fol.last = now;
+    // zaman sabitleri (ms): arka plan ağır, çerçeve çevik; dönüşte ikisi de biraz daha sakin
+    var kb = 1 - Math.exp(-dt / (fol.back ? 300 : 260)), kp = 1 - Math.exp(-dt / (fol.back ? 150 : 75)), done = true;
+    for (var i = 0; i < 4; i++) {
+      var d = fol.g[i] - fol.c[i];
+      fol.c[i] += d * (i < 2 ? kb : kp);
+      if (Math.abs(fol.g[i] - fol.c[i]) > .004) done = false; else fol.c[i] = fol.g[i]; // .004: arka planda 0,07 px, çerçevede 0,02°
+    }
+    folWrite();
+    if (done && fol.back) { folClear(); return; }
+    if (!done) fol.raf = requestAnimationFrame(folStep);
+  }
+  function folRun() { if (!fol.raf && fol.s) { fol.last = performance.now(); fol.raf = requestAnimationFrame(folStep); } }
+  var glint = null; // imlecin altındaki cam kart (ışığı yanık)
   function resetTilt() {
-    $$(".pane.is-tilting", stage).forEach(function (p) { p.classList.remove("is-tilting"); ["--rx", "--ry", "--gx", "--gy"].forEach(function (k) { p.style.removeProperty(k); }); });
-    slides.forEach(function (s) { s.el.style.removeProperty("--px"); s.el.style.removeProperty("--py"); });
+    if (fol.s) { fol.back = true; fol.g = [0, 0, 0, 0]; folRun(); }
+    if (glint) { glint.classList.remove("is-glint"); glint = null; }
     titles.forEach(function (ti) {
       if (!ti || !ti.lit) return;
       ti.lit = false;
@@ -615,23 +716,24 @@
     });
   }
   if (mqFine.matches && !mqReduce.matches) {
-    var tiltRaf = 0, mx = 0, my = 0;
+    var tiltRaf = 0, mx = 0, my = 0, mt = null;
     stage.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
-      mx = e.clientX; my = e.clientY;
+      mx = e.clientX; my = e.clientY; mt = e.target;
       if (tiltRaf || tr || !booted) return;
       tiltRaf = requestAnimationFrame(function () {
         tiltRaf = 0;
         if (tr || !booted) return;
         var sl = slides[cur], pane = $(".pane", sl.el), ti = titles[cur];
-        sl.el.style.setProperty("--px", ((mx / W) * 2 - 1).toFixed(3)); sl.el.style.setProperty("--py", ((my / H) * 2 - 1).toFixed(3));
+        if (fol.s !== sl) { folClear(); fol.s = sl; fol.pane = pane; if (sl.bg) sl.bg.classList.add("is-follow"); if (pane) pane.classList.add("is-tilting"); }
+        fol.back = false;
+        fol.g[0] = (mx / W) * 2 - 1; fol.g[1] = (my / H) * 2 - 1;
         if (pane) {
           var r = pane.getBoundingClientRect();
-          var nx = clamp((mx - (r.left + r.width / 2)) / (W * .5), -1, 1), ny = clamp((my - (r.top + r.height / 2)) / (H * .5), -1, 1);
-          pane.classList.add("is-tilting");
-          pane.style.setProperty("--ry", (nx * 6).toFixed(2) + "deg"); pane.style.setProperty("--rx", (-ny * 4.5).toFixed(2) + "deg");
-          pane.style.setProperty("--gx", (50 + nx * 46).toFixed(1) + "%"); pane.style.setProperty("--gy", (30 + ny * 46).toFixed(1) + "%");
+          fol.g[2] = clamp((mx - (r.left + r.width / 2)) / (W * .5), -1, 1); fol.g[3] = clamp((my - (r.top + r.height / 2)) / (H * .5), -1, 1);
         }
+        folRun();
+        var card = mt && mt.closest ? mt.closest(".card, .step") : null, cr = card && card.getBoundingClientRect();
         if (ti) {
           var R = Math.max(190, W * .2), rects = ti.chars.map(function (c) { return c.getBoundingClientRect(); }); // önce ölç, sonra yaz
           ti.lit = true; ti.el.classList.add("is-lensing");
@@ -640,6 +742,11 @@
             var k = clamp(1 - Math.sqrt(dx * dx + dy * dy) / R, 0, 1), w = Math.round(800 - 520 * k * k * (3 - 2 * k));
             c.style.fontWeight = w >= 796 ? "" : String(w);
           });
+        }
+        if (card !== glint) { if (glint) glint.classList.remove("is-glint"); glint = card; if (card) card.classList.add("is-glint"); }
+        if (card) {
+          card.style.setProperty("--gx", ((mx - cr.left) / cr.width * 100).toFixed(1) + "%");
+          card.style.setProperty("--gy", ((my - cr.top) / cr.height * 100).toFixed(1) + "%");
         }
       });
     });
@@ -727,6 +834,7 @@
   var rsRaf = 0;
   function relayout() {
     if (!booted) return;
+    stopWarm();
     if (tr) { cancelAnimationFrame(rafId); cur = tr.drag ? cur : tr.to; tr = null; stage.classList.remove("is-moving"); }
     band(0, true);
     slides.forEach(function (s) { s.clip = true; putEdge(slides.indexOf(s), -1, 0); }); // eksen değişmiş olabilir: dönüşümleri sıfırla
@@ -749,6 +857,7 @@
 
   /* ---------- Açılış: levha ekranı bir kez süpürür, sayfa arkasından çıkar ---------- */
   function enterFlow() { // sahneyi kapat: slaytlar alt alta, sıradan bir sayfa gibi akar
+    stopWarm();
     flow = true; booted = false;
     cancelAnimationFrame(rafId); tr = null; queue = null;
     root.classList.remove("js", "is-booting", "has-lens"); root.removeAttribute("data-axis");
@@ -757,6 +866,7 @@
       s.el.inert = false; s.on = false; s.clip = false; s.shifted = false;
       s.el.classList.remove("is-on", "is-current"); s.el.classList.add("is-live");
       s.el.style.transform = ""; s.inner.style.transform = ""; s.content.style.transform = ""; s.content.style.opacity = ""; s.content.style.transition = "";
+      s.dp.forEach(function (n) { n.style.transform = ""; });
       pauseSlide(i);
     });
     liveIdx = -1;
@@ -775,11 +885,10 @@
     slides[k].videos.forEach(function (v) { v.preload = "auto"; arm(v); }); // kayıtlar inmeye başlasın; oynatma provadan sonra
     // Önce kapak (logo) ekrana gelsin, prova ondan sonra başlasın: ilk çizim provanın yükünü beklemez.
     requestAnimationFrame(function () { requestAnimationFrame(function () {
-      rehearse(k, function (quick) {
+      rehearse(k, function () {
         root.classList.remove("is-booting");
-        // Prova kısa sürdüyse derlenmiş hal hazırdır: kayıtlar kapak açılırken oynar. İlk ziyarette ise bir kaydın ilk karesi de derleme ister;
-        // o an hareketin ortasına gelmesin diye kayıtlar kapak açıldıktan sonra başlar (rest içinde).
-        if (quick) playSlide(k);
+        // Kayıtlar kapak açıldıktan sonra başlar (rest içinde): bir kaydın ilk karesi derleme isteyebilir (hareketin ortasına gelmesin) ve
+        // oynayan şerit kaydı varken Chrome açılışı ekran hızının yarısında çiziyordu (ölçüldü: dönen ziyaretçide 155 kare, kayıtsız 220).
         reveal(k);
       });
     }); });
@@ -790,7 +899,7 @@
     var js = (k + 2) % (N - 1);
     var pos = lerp(M.offN, M.offP, u), th = -SKEW * Math.sin(Math.PI * u);
     show(k, true); putEdge(k, pos, th); putSlab(js, pos, th, u);
-    shift(slides[k], (1 - u) * 70, 1);
+    shift(slides[k], (1 - u) * 70, 1, 84 * Math.pow(1 - u, 1.6));
     var e2 = ease3(clamp((u - .6) / .4, 0, 1));
     if (k < N - 1) { var pn = lerp(M.offN, M.parkN, e2); putSlab(k, pn, 0, 0); if (pn < M.ext) { show(k + 1, true); putEdge(k + 1, pn, 0); } }
     if (k > 0) putSlab(k - 1, lerp(M.offP, M.parkP, e2), 0, 1);
@@ -838,6 +947,7 @@
       cover.style.display = "none"; stage.classList.remove("is-moving"); booted = true;
       fit(); measureRail(); // yazı tipi açılış sırasında yüklendiyse ölçüler değişmiştir
       rest(false);
+      warmLater(500);
       setTimeout(function () { if (!tr) armNear(cur); }, 1500);
       setTimeout(function () { // ilk ziyarette kenardaki cam bir kez kıpırdar: sürüklenebildiğini gösterir
         if (interacted || tr || cur !== 0 || !slabs[0]) return;

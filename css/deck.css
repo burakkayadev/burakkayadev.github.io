@@ -23,6 +23,12 @@
 [data-axis="y"] .slide { inset: 0 0 -40vmax 0; transform-origin: 50% 0; }
 [data-axis="y"] .slide__in { width: 100%; height: calc(100% - 40vmax); transform-origin: 50% 0; }
 .is-moving .slide, .is-moving .slide__in, .is-moving .slide__content { will-change: transform; }
+/* Isınma (bkz. site.js, warmNext): slayt geçişteki haliyle, ekrandaki (opak) slaydın ARKASINDA birkaç kare çizilir; görünmez.
+   Opaklıkla gizlemek işe yaramıyor: yarı saydam kutu cam kartların arka plan bulanıklığını başka türden çizdiriyor (ölçüldü). */
+.js .slide.is-warming { z-index: 0 !important; }
+.slide.is-warming, .is-warming .slide__in, .is-warming .slide__content { will-change: transform; }
+/* Geçişte katman katman yerine oturan öğeler (site.js, shift) */
+.is-moving .dp, .is-warming .dp { will-change: transform; }
 
 .js .slide__scroll {
   position: absolute; inset: 0; overflow: hidden auto; display: flex; flex-direction: column;
@@ -43,8 +49,14 @@
 .slide[data-tone="steel"] { --tone: var(--steel); }
 .slide[data-tone="tri"] { --tone: var(--steel); --t1: var(--tt); --t2: var(--kk); --t3: var(--tl); }
 .slide__bg { background: linear-gradient(180deg, transparent 55%, var(--bg-deep)), radial-gradient(110% 80% at 72% 8%, color-mix(in srgb, var(--tone) 12%, var(--bg)), var(--bg) 62%); }
-.js .slide__bg { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -10px), 0) scale(1.04); transition: transform 1s var(--ease); }
-.slide__bg i { position: absolute; top: -25%; height: 150%; transform: skewX(var(--lean)); opacity: var(--band); }
+/* --px/--py imleci izler; yumuşatmayı site.js yapar (her karede), bu yüzden burada geçiş yok. */
+.js .slide__bg { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -10px), 0) scale(1.04); }
+.js .slide__bg.is-follow { will-change: transform; }
+/* Işık bantları arka plandan farklı derinlikte durur: imleç gezinirken her biri kendi payı (--dz) kadar daha kayar. */
+.slide__bg i { position: absolute; top: -25%; height: 150%; transform: translate3d(calc(var(--px, 0) * var(--dz, 0px) * -1), calc(var(--py, 0) * var(--dz, 0px) * -.5), 0) skewX(var(--lean)); opacity: var(--band); }
+.slide__bg i:nth-child(1) { --dz: 26px; }
+.slide__bg i:nth-child(2) { --dz: 44px; }
+.slide__bg i:nth-child(3) { --dz: 10px; }
 .slide__bg i:nth-child(1) { left: 55%; width: 29%; background: linear-gradient(90deg, transparent, var(--t1) 26%, color-mix(in srgb, var(--t1) 50%, transparent) 64%, transparent); }
 .slide__bg i:nth-child(2) { left: 82%; width: 12%; opacity: calc(var(--band) * .85); background: linear-gradient(90deg, transparent, var(--t2) 42%, transparent); }
 .slide__bg i:nth-child(3) { left: -5%; width: 21%; opacity: calc(var(--band) * .42); background: linear-gradient(90deg, transparent, var(--t3) 55%, transparent); }
@@ -127,6 +139,9 @@ html:not(.js) .hint { display: none; }
   box-shadow: 0 34px 60px -34px color-mix(in srgb, var(--tone) 80%, #000), 0 20px 44px -26px rgba(0, 0, 0, .55);
 }
 .strip:focus-visible { outline-offset: 4px; border-radius: 1.4rem; }
+/* Basınca şerit hafifçe içe göçer, bırakınca yaylanarak döner */
+.strip { transition: transform .55s var(--spring); }
+.strip:active { transform: skewX(var(--lean)) scale(.965); transition-duration: .12s; transition-timing-function: var(--ease); }
 .strip__in { position: absolute; inset: 0 -24%; transform: skewX(calc(var(--lean) * -1)); }
 .strip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .strips li:nth-child(2) video { object-position: 38% 50%; }
@@ -146,9 +161,10 @@ html:not(.js) .hint { display: none; }
 .pp {
   position: absolute; right: .9rem; bottom: .9rem; z-index: 3; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
   border-radius: 50%; border: 1px solid rgba(255, 255, 255, .32); background: rgba(8, 13, 22, .55); color: #fff; cursor: pointer;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .2s var(--ease), background-color .2s;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .45s var(--spring), background-color .2s;
 }
 .pp:hover { transform: scale(1.08); background: rgba(8, 13, 22, .8); }
+.pp:active { transform: scale(.9); transition-duration: .1s, .2s; }
 .pp svg { width: 1.05rem; height: 1.05rem; }
 .pp .i-play, .pp[data-paused] .i-pause { display: none; }
 .pp[data-paused] .i-play { display: block; }
@@ -184,7 +200,7 @@ html:not(.js) .hint { display: none; }
   box-shadow: inset 0 1px 0 var(--rim), 0 50px 90px -50px color-mix(in srgb, var(--tone) 78%, #000), 0 30px 60px -36px var(--glass-shade);
   transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease);
 }
-.pane.is-tilting .pane__glass { transition: transform .1s linear; }
+.pane.is-tilting .pane__glass { transition: none; } /* eğimi site.js her karede yumuşatarak yazar */
 .pane__glass video { width: 100%; height: var(--pane-h, auto); aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--r) - var(--p)); background: #05080d; }
 .pane__glass::after { /* imleci izleyen cam parlaması */
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .9;
@@ -201,6 +217,13 @@ html:not(.js) .hint { display: none; }
 .about__text p + p { margin-top: .9rem; }
 .about__text .about__lead { color: var(--ink); font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.42; font-weight: 500; }
 .about__side { display: grid; gap: 1rem; }
+/* Cam kartlarda imleci izleyen ışık: imlecin altındaki kart --gx/--gy alır (site.js), ışık belirip söner. */
+.card, .step { position: relative; }
+.card::after, .step::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
+  background: radial-gradient(75% 95% at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .16), transparent 62%);
+}
+.card.is-glint::after, .step.is-glint::after { opacity: 1; transition-duration: .3s; }
 .card {
   padding: 1.35rem 1.5rem 1.2rem; border-radius: 1.6rem; background: var(--glass); border: 1px solid var(--glass-line);
   -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);

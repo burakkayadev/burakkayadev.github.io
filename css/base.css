@@ -39,6 +39,7 @@
   --ease-io: cubic-bezier(.7, 0, .2, 1);
   --spring: cubic-bezier(.3, 1.6, .5, 1); /* hedefi biraz aşıp geri oturan, yaylı dönüş */
   --gut: clamp(1.125rem, 4.6vw, 5.5rem);
+  --edge: max(var(--gut), calc((100vw - 96rem) / 2)); /* geniş ekranda üst çubuk ve ray içerik sütunuyla hizalı */
   --bar-h: 4.75rem;
   --rail-h: 4.5rem;
   --lean: -8deg;
@@ -116,7 +117,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .bar {
   position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
-  padding: env(safe-area-inset-top, 0px) max(var(--gut), env(safe-area-inset-right, 0px)) 0 max(var(--gut), env(safe-area-inset-left, 0px));
+  padding: env(safe-area-inset-top, 0px) max(var(--edge), env(safe-area-inset-right, 0px)) 0 max(var(--edge), env(safe-area-inset-left, 0px));
   background: var(--bg);
 }
 .js .bar { position: fixed; left: 0; right: 0; background: none; pointer-events: none; transition: opacity .7s .35s; }
@@ -156,7 +157,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .js .rail {
   position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 1.5rem;
   height: calc(var(--rail-h) + env(safe-area-inset-bottom, 0px));
-  padding: 0 max(var(--gut), env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(var(--gut), env(safe-area-inset-left, 0px));
+  padding: 0 max(var(--edge), env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(var(--edge), env(safe-area-inset-left, 0px));
   pointer-events: none; transition: opacity .7s .5s;
 }
 .rail::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .25s; background: var(--glass-solid); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }

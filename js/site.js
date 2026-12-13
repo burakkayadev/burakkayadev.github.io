@@ -118,25 +118,19 @@
 
   /* Chromium'da levha arkasındaki görüntüyü gerçekten kırar: kenarlara doğru artan bir yer değiştirme haritası,
      üç renk kanalına biraz farklı uygulanır (kenarlarda ince renk saçılması). Diğer tarayıcılarda buzlu cam kalır. */
+  /* Harita 128x2 piksellik hazır bir PNG: kırmızı kanal = 128 + 127*d, d = -/+ |k|^3,2 (k soldan sağa -1..1; ortada düz, kenarda içe bükülür),
+     yeşil ve mavi = 128. Sayfada tuvalle (canvas) üretilmez: ilk tuval kullanımı taze açılan sekmede ~100 ms sürüp ilk çizimi geciktiriyordu. */
+  var LENS_MAP = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAACCAIAAAAfJENPAAAAUElEQVR42u2QMQ5AIQhDqyf33Ir6B4OpKIvLX2xeGlggbZCUMjAo6gMBRIeqa91o6kxf3QOr83BcL+QdNN89TBZmZjcINcY1Fmp4dh7x9Ks+tJxbCLNNxXcAAAAASUVORK5CYII=";
   var lens = null;
   function setupLens() {
     if (lens) return;
     var ua = navigator.userAgentData;
     var chromium = !!(ua && ua.brands && ua.brands.some(function (b) { return /chromium/i.test(b.brand); }));
     if (!chromium || !mqFine.matches || mqReduce.matches) return;
-    var c = doc.createElement("canvas"), ctx = c.getContext && c.getContext("2d");
-    if (!ctx) return;
-    c.width = 128; c.height = 2;
-    var img = ctx.createImageData(128, 2);
-    for (var i = 0; i < 128; i++) {
-      var k = (i + .5) / 128 * 2 - 1, d = (k > 0 ? -1 : 1) * Math.pow(Math.abs(k), 3.2); // ortada düz, kenarda içe doğru bükülür
-      for (var r = 0; r < 2; r++) { var o = (r * 128 + i) * 4; img.data[o] = Math.round(128 + 127 * d); img.data[o + 1] = 128; img.data[o + 2] = 128; img.data[o + 3] = 255; }
-    }
-    ctx.putImageData(img, 0, 0);
     var mk = function (name, attrs, parent) { var n = doc.createElementNS(SVGNS, name); for (var a in attrs) n.setAttribute(a, attrs[a]); parent.appendChild(n); return n; };
     var svg = mk("svg", { width: "0", height: "0", "aria-hidden": "true", focusable: "false", style: "position:absolute" }, doc.body);
     var f = mk("filter", { id: "slab-lens", x: "0", y: "0", width: "100%", height: "100%", "color-interpolation-filters": "sRGB" }, svg);
-    var map = mk("feImage", { href: c.toDataURL(), x: "0", y: "0", width: "120", height: "1200", preserveAspectRatio: "none", result: "map" }, f);
+    var map = mk("feImage", { href: LENS_MAP, x: "0", y: "0", width: "120", height: "1200", preserveAspectRatio: "none", result: "map" }, f);
     [["r", 78, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"], ["g", 88, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"], ["b", 98, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"]].forEach(function (ch) {
       mk("feDisplacementMap", { "in": "SourceGraphic", in2: "map", scale: String(ch[1]), xChannelSelector: "R", yChannelSelector: "G", result: "d" + ch[0] }, f);
       mk("feColorMatrix", { "in": "d" + ch[0], type: "matrix", values: ch[2], result: ch[0] }, f);

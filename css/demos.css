@@ -57,7 +57,7 @@
 .slot.is-drag { transition: none; z-index: 2; }
 .pl {
   position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; margin: -1rem 0 0 -1rem; padding: 0; pointer-events: auto;
-  display: grid; place-items: center; border-radius: 50%; border: 2px solid #0e1a2b; background: #fff; color: #0e1a2b;
+  display: grid; place-items: center; border-radius: 50%; border: 2px solid #1a1815; background: #fff; color: #1a1815;
   font-weight: 700; font-size: .8125rem; line-height: 1; cursor: grab; touch-action: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); transition: transform .15s;
 }
 .pl::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }

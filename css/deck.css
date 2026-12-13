@@ -201,7 +201,7 @@ html:not(.js) .hint { display: none; }
   transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease);
 }
 .pane.is-tilting .pane__glass { transition: none; } /* eğimi site.js her karede yumuşatarak yazar */
-.pane__glass video { width: 100%; height: var(--pane-h, auto); aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--r) - var(--p)); background: #05080d; }
+.pane__glass video { width: 100%; height: var(--pane-h, auto); aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--r) - var(--p)); background: #0a0908; }
 .pane__glass::after { /* imleci izleyen cam parlaması */
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .9;
   background: radial-gradient(55% 70% at var(--gx, 18%) var(--gy, 0%), rgba(255, 255, 255, .2), transparent 62%);

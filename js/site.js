@@ -69,7 +69,7 @@
   function renderTheme() {
     var c = curTheme();
     themeBtn.setAttribute("aria-label", t(c === "dark" ? "theme_light" : "theme_dark"));
-    if (metaTheme) metaTheme.setAttribute("content", c === "dark" ? "#0b1320" : "#eef1f5");
+    if (metaTheme) metaTheme.setAttribute("content", c === "dark" ? "#121110" : "#f1eee7");
   }
   themeBtn.addEventListener("click", function () {
     var next = curTheme() === "dark" ? "light" : "dark";
@@ -642,12 +642,15 @@
     var a = e.target.closest ? e.target.closest("[data-go]") : null;
     if (!a) return;
     var i = indexOfId(a.getAttribute("data-go"));
-    if (i < 0 || !booted) return;
+    if (i < 0 || flow || !root.classList.contains("js")) return; // sıradan sayfa düzeninde tarayıcının kendi çapa kaydırması çalışır
     e.preventDefault();
+    if (!booted) { pendingGo = i; return; } // açılış sürerken tıklanırsa: tarayıcı çapaya atlamasın (sahne ile sayaç ayrışırdı), açılış bitince gidilir
     go(i, { focus: e.detail === 0 }); // klavyeyle gelindiyse odak slaydın başlığına taşınır
   });
   $(".skip").addEventListener("click", function (e) { if (!booted) return; e.preventDefault(); if (slides[cur].head) slides[cur].head.focus({ preventScroll: true }); });
-  win.addEventListener("hashchange", function () { var i = startIndex(); if (i !== cur) go(i); });
+  win.addEventListener("hashchange", function () { var i = startIndex(); if (flow) return; if (!booted) { pendingGo = i; return; } if (i !== cur) go(i); });
+  var pendingGo = -1;
+  function afterBoot() { if (pendingGo < 0) return; var q = pendingGo; pendingGo = -1; if (q !== cur) go(q); }
   function startIndex() {
     var h = location.hash.slice(1), i = indexOfId(h === "projects" ? "tl" : h);
     return i < 0 ? 0 : i;
@@ -880,7 +883,7 @@
     var k = cur;
     slides.forEach(function (s, i) { s.el.inert = i !== k; });
     setLive(k); markRail(k);
-    if (mqReduce.matches) { root.classList.remove("is-booting"); cover.style.display = "none"; booted = true; rest(false); return; }
+    if (mqReduce.matches) { root.classList.remove("is-booting"); cover.style.display = "none"; booted = true; rest(false); afterBoot(); return; }
     stage.classList.add("is-moving");
     slides[k].videos.forEach(function (v) { v.preload = "auto"; arm(v); }); // kayıtlar inmeye başlasın; oynatma provadan sonra
     // Önce kapak (logo) ekrana gelsin, prova ondan sonra başlasın: ilk çizim provanın yükünü beklemez.
@@ -948,6 +951,7 @@
       fit(); measureRail(); // yazı tipi açılış sırasında yüklendiyse ölçüler değişmiştir
       rest(false);
       warmLater(500);
+      afterBoot();
       setTimeout(function () { if (!tr) armNear(cur); }, 1500);
       setTimeout(function () { // ilk ziyarette kenardaki cam bir kez kıpırdar: sürüklenebildiğini gösterir
         if (interacted || tr || cur !== 0 || !slabs[0]) return;

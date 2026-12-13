@@ -165,7 +165,7 @@
 
   /* ---------- KolayKur: arama, kurma ve kaldırma ---------- */
   var APPS = [
-    { id: 1, src: "winget", mb: 112, c: "#3d6be0" },
+    { id: 1, src: "winget", mb: 112, c: "#b8862b" },
     { id: 2, src: "winget", mb: 48, c: "#d9692b" },
     { id: 3, src: "store", mb: 6, c: "#7a57c9" },
     { id: 4, src: "winget", mb: 96, c: "#1f8a70" },

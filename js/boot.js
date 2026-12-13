@@ -7,5 +7,5 @@
   if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   r.setAttribute("data-theme", t);
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute("content", t === "dark" ? "#0b1320" : "#eef1f5");
+  if (m) m.setAttribute("content", t === "dark" ? "#121110" : "#f1eee7");
 })();

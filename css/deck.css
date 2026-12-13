@@ -13,6 +13,8 @@
 .js .stage { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--bg); touch-action: pinch-zoom; }
 .js .cover { display: grid; place-items: center; position: absolute; inset: 0; z-index: 0; background: var(--bg); }
 .cover img { width: 4.5rem; height: 4.5rem; }
+/* Prova: kapak bir an için en üste çıkar ve %99 opak olur; arkasında geçiş çizdirilir (bkz. site.js, rehearse). */
+.is-rehearsing .cover { z-index: 50; opacity: .99; }
 
 /* Slayt = kırpma kutusu. Kenarı cam levhayla birlikte kayar; içi ters dönüşümle yerinde durur. */
 .js .slide { position: absolute; inset: 0 -40vmax 0 0; overflow: hidden; overflow: clip; visibility: hidden; transform-origin: 0 50%; }

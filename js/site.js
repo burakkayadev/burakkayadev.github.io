@@ -89,7 +89,7 @@
   var TONE = { signal: "var(--signal)", tl: "var(--tl)", tt: "var(--tt)", kk: "var(--kk)", steel: "var(--steel)", tri: "var(--steel)" };
   var slides = $$(".slide", stage).map(function (el, i) {
     el.style.zIndex = String(i + 1);
-    return { el: el, id: el.id, inner: $(".slide__in", el), scroll: $(".slide__scroll", el), content: $(".slide__content", el), head: $("h1, h2", el), videos: $$("video", el), tone: el.getAttribute("data-tone"), on: false, clip: false, shifted: false };
+    return { el: el, id: el.id, inner: $(".slide__in", el), scroll: $(".slide__scroll", el), content: $(".slide__content", el), head: $("h1, h2", el), videos: $$("video", el), pane: !!$(".pane video", el), tone: el.getAttribute("data-tone"), on: false, clip: false, shifted: false };
   });
   var N = slides.length;
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -259,6 +259,12 @@
     slides[i].videos.forEach(function (v) { if (v.getAttribute("data-user") !== "paused") playV(v); });
   }
   function pauseSlide(i) { slides[i].videos.forEach(function (v) { if (!v.paused) v.pause(); }); }
+  /* Çerçeve (pane) içindeki kayıtlar slayt yerine oturunca başlar (rest içinde), geçişle birlikte değil: bir kaydın ilk karesi çizilirken
+     çözücü kurulur ve ekran kartı bir kez derleme yapar (50-100 ms); bu, hareketin ortasına denk gelirse geçiş takılır. Geçiş sırasında çerçevede kapak görüntüsü durur. */
+  function armNear(k) { // komşu slaytların kayıtları hazır beklesin (yalnızca başlık bilgisi indirilir)
+    if (mqReduce.matches) return;
+    [k + 1, k - 1].forEach(function (i) { if (slides[i]) slides[i].videos.forEach(function (v) { if (!v.getAttribute("src")) { v.preload = "metadata"; arm(v); } }); });
+  }
   doc.addEventListener("visibilitychange", function () {
     if (doc.hidden) slides.forEach(function (s, i) { pauseSlide(i); });
     else if (booted && !dialogOpen()) playSlide(tr ? tr.to : cur);
@@ -318,7 +324,7 @@
     slabs.forEach(function (sl) { sl.el.classList.remove("is-nudge"); });
     if (!drag) setLive(to);
     markRail(to);
-    playSlide(to);
+    if (!slides[to].pane) playSlide(to); // giriş şeritleri geçişle birlikte, çerçeve kayıtları yerine oturunca başlar
   }
   function settle(index) {
     var changed = index !== cur;
@@ -349,9 +355,7 @@
     if (announce) {
       try { history.replaceState(null, "", k === 0 ? location.pathname + location.search : "#" + slides[k].id); } catch (e) {}
       live.textContent = t("live_pos", { name: slideName(k), n: k + 1, total: N });
-      setTimeout(function () { // komşu kayıtlar hazır beklesin
-        [k + 1, k - 1].forEach(function (i) { if (slides[i] && !mqReduce.matches) slides[i].videos.forEach(function (v) { if (!v.getAttribute("src")) { v.preload = "metadata"; arm(v); } }); });
-      }, 700);
+      setTimeout(function () { armNear(k); }, 700);
     }
   }
   function tween(target, dur, ease, done) {
@@ -764,24 +768,75 @@
     var k = cur;
     slides.forEach(function (s, i) { s.el.inert = i !== k; });
     setLive(k); markRail(k);
-    root.classList.remove("is-booting");
-    if (mqReduce.matches) { cover.style.display = "none"; booted = true; rest(false); return; }
-    var js = (k + 2) % (N - 1), D = axis === "x" ? 1300 : 1050, t0 = performance.now();
+    if (mqReduce.matches) { root.classList.remove("is-booting"); cover.style.display = "none"; booted = true; rest(false); return; }
     stage.classList.add("is-moving");
-    playSlide(k);
+    slides[k].videos.forEach(function (v) { v.preload = "auto"; arm(v); }); // kayıtlar inmeye başlasın; oynatma provadan sonra
+    // Önce kapak (logo) ekrana gelsin, prova ondan sonra başlasın: ilk çizim provanın yükünü beklemez.
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      rehearse(k, function (quick) {
+        root.classList.remove("is-booting");
+        // Prova kısa sürdüyse derlenmiş hal hazırdır: kayıtlar kapak açılırken oynar. İlk ziyarette ise bir kaydın ilk karesi de derleme ister;
+        // o an hareketin ortasına gelmesin diye kayıtlar kapak açıldıktan sonra başlar (rest içinde).
+        if (quick) playSlide(k);
+        reveal(k);
+      });
+    }); });
+  }
+
+  /* Açılışın u anındaki görüntüsü (0: yalnızca kapak, 1: slayt tam açık, sıradaki cam kenarda bekliyor). */
+  function revealAt(k, u) {
+    var js = (k + 2) % (N - 1);
+    var pos = lerp(M.offN, M.offP, u), th = -SKEW * Math.sin(Math.PI * u);
+    show(k, true); putEdge(k, pos, th); putSlab(js, pos, th, u);
+    shift(slides[k], (1 - u) * 70, 1);
+    var e2 = ease3(clamp((u - .6) / .4, 0, 1));
+    if (k < N - 1) { var pn = lerp(M.offN, M.parkN, e2); putSlab(k, pn, 0, 0); if (pn < M.ext) { show(k + 1, true); putEdge(k + 1, pn, 0); } }
+    if (k > 0) putSlab(k - 1, lerp(M.offP, M.parkP, e2), 0, 1);
+    railAt(k, k, 0);
+  }
+  function blank() { // sahneyi boşalt: bütün slaytlar ve camlar gizli, dönüşümler temiz
+    for (var j = 0; j < N - 1; j++) hideSlab(j);
+    for (var i = 0; i < N; i++) { show(i, false); putEdge(i, -1, 0); shift(slides[i], 0, 1); }
+  }
+
+  /* ---------- Prova ----------
+     Ekran kartı her yeni çizim türünü ilk kullanımda derler; ilk ziyarette bu, açılışın ve ilk geçişin ortasında 100-900 ms'lik donmalar demekti.
+     Kapak üstte dururken (%99 opak: arkası çizilir ama görünmez) önce bir geçişin ara halleri, sonra açılışın kendi halleri arkada çizdirilir;
+     derleme o sırada olur, hareket başladığında her şey hazırdır. Tarayıcı derlenmiş hali sakladığı için sonraki ziyaretlerde prova birkaç karede biter. */
+  function rehearse(k, done) {
+    var lo = k < N - 1 ? k : k - 1, hi = lo + 1;
+    var steps = [.2, .4, .6, .8, .95, -.5, -1]; // artı: lo-hi geçişinin u anı; eksi: açılışın u anı
+    var n = 0, calm = 0, t0 = performance.now(), last = t0;
+    root.classList.add("is-rehearsing");
+    setLive(k === lo ? hi : lo); // öbür slaydın başlığı kalınlaşırken de çizilsin (değişken yazı tipinin ara ağırlıkları)
+    function end() {
+      blank();
+      setLive(k); markRail(k);
+      root.classList.remove("is-rehearsing");
+      done(performance.now() - t0 < 500);
+    }
     (function frame(now) {
-      var p = clamp((now - t0) / D, 0, 1), u = easeIO(p);
-      var pos = lerp(M.offN, M.offP, u), th = -SKEW * Math.sin(Math.PI * u);
-      show(k, true); putEdge(k, pos, th); putSlab(js, pos, th, u);
-      shift(slides[k], (1 - u) * 70, 1);
-      var e2 = ease3(clamp((u - .6) / .4, 0, 1));
-      if (k < N - 1) { var pn = lerp(M.offN, M.parkN, e2); putSlab(k, pn, 0, 0); if (pn < M.ext) { show(k + 1, true); putEdge(k + 1, pn, 0); } }
-      if (k > 0) putSlab(k - 1, lerp(M.offP, M.parkP, e2), 0, 1);
-      railAt(k, k, 0);
+      var dt = now - last; last = now;
+      if (now - t0 > 1400) { end(); return; } // üst sınır: yavaş bir cihazda açılış bundan fazla beklemez
+      if (n < steps.length) {
+        var u = steps[n++];
+        if (u > 0) layout(lo, hi, u);
+        else { if (steps[n - 2] > 0) blank(); revealAt(k, -u); }
+      } else { calm = dt < 40 ? calm + 1 : 0; if (calm >= 3) { end(); return; } } // kareler yeniden akıcıysa derleme bitmiştir
+      requestAnimationFrame(frame);
+    })(t0);
+  }
+
+  function reveal(k) {
+    var D = axis === "x" ? 1300 : 1050, t0 = performance.now();
+    (function frame(now) {
+      var p = clamp((now - t0) / D, 0, 1);
+      revealAt(k, easeIO(p));
       if (p < 1) { requestAnimationFrame(frame); return; }
       cover.style.display = "none"; stage.classList.remove("is-moving"); booted = true;
       fit(); measureRail(); // yazı tipi açılış sırasında yüklendiyse ölçüler değişmiştir
       rest(false);
+      setTimeout(function () { if (!tr) armNear(cur); }, 1500);
       setTimeout(function () { // ilk ziyarette kenardaki cam bir kez kıpırdar: sürüklenebildiğini gösterir
         if (interacted || tr || cur !== 0 || !slabs[0]) return;
         var el = slabs[0].el;

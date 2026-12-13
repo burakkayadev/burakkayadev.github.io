@@ -125,6 +125,8 @@ main:focus, h1:focus, h2:focus { outline: none; }
 }
 .js .bar.is-over::before { opacity: 1; }
 .is-booting .bar, .is-booting .rail { opacity: 0; }
+/* Prova sırasında çubuk ve ray %1 opak çizilir: gözle görünmez ama ilk çizimleri (ve ekran kartının derlemesi) o anda olur. */
+.is-rehearsing .bar, .is-rehearsing .rail { opacity: .01; transition: none; }
 
 .mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em; white-space: nowrap; }
 @media (max-width: 350px) { .mark { gap: .5rem; font-size: 1rem; } } /* en dar telefonlarda ad tek satırda kalsın */

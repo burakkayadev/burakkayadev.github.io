@@ -106,6 +106,7 @@
   for (var bj = 0; bj < N - 1; bj++) {
     var sb = doc.createElement("button"), sbBody = doc.createElement("span");
     sb.type = "button"; sb.className = "slab";
+    sb.inert = true; // görevi (ileri/geri) belli olana dek yalnızca görseldir: odaklanamaz, ekran okuyucuya okunmaz
     sbBody.className = "slab__body";
     sbBody.appendChild(grip("slab__grip--next", "M2 2l5 6-5 6"));
     sbBody.appendChild(grip("slab__grip--prev", "M7 2 2 8l5 6"));
@@ -350,6 +351,7 @@
       s.role = role;
       if (role) { s.el.setAttribute("data-role", role); s.el.setAttribute("aria-label", t(role === "next" ? "slab_next" : "slab_prev", { name: slideName(role === "next" ? k + 1 : k - 1) })); }
       else s.el.removeAttribute("data-role");
+      s.el.inert = !role;
     });
     markRail(k); syncOver();
     if (announce) {
@@ -821,7 +823,7 @@
       if (n < steps.length) {
         var u = steps[n++];
         if (u > 0) layout(lo, hi, u);
-        else { if (steps[n - 2] > 0) blank(); revealAt(k, -u); }
+        else { if (n > 1 && steps[n - 2] > 0) blank(); revealAt(k, -u); }
       } else { calm = dt < 40 ? calm + 1 : 0; if (calm >= 3) { end(); return; } } // kareler yeniden akıcıysa derleme bitmiştir
       requestAnimationFrame(frame);
     })(t0);

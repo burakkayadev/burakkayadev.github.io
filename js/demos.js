@@ -228,3 +228,28 @@
   BK.onLang(renderTl); BK.onLang(renderTt); BK.onLang(renderKk);
   renderTl(); renderTt(); renderKk();
 })();
+
+/* TOUCHLINE 27 kareleri: küçük resim seçilince kayıt camında o kare açılır; "Maç kaydı" kayda döner. */
+(function () {
+  var pane = document.querySelector('[data-pane="tl"]');
+  if (!pane) return;
+  var img = pane.querySelector(".pane__shot"), btns = pane.querySelectorAll(".shot");
+  if (!img || !btns.length) return;
+  function altFor(key) {
+    var d = window.BK_I18N && window.BK_I18N[document.documentElement.lang === "en" ? "en" : "tr"];
+    return (d && d["shot_alt_" + key.replace(/^tl-/, "")]) || "";
+  }
+  var current = "";
+  function show(key) {
+    current = key;
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-shot") === key ? "true" : "false");
+    if (!key) { img.hidden = true; img.removeAttribute("src"); img.removeAttribute("srcset"); return; }
+    img.srcset = "media/" + key + "-960.webp 960w, media/" + key + "-1600.webp 1600w";
+    img.src = "media/" + key + "-960.webp";
+    img.alt = altFor(key);
+    img.hidden = false;
+  }
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function (e) { show(e.currentTarget.getAttribute("data-shot") || ""); });
+  // dil değişince açık karenin açıklaması da değişsin
+  new MutationObserver(function () { if (current) img.alt = altFor(current); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();

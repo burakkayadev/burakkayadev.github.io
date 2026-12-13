@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://burakkayadev.github.io; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f1eee7">
-<script src="js/boot.js?v=11"></script>
+<script src="js/boot.js?v=12"></script>
 <link rel="canonical" href="https://burakkayadev.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://burakkayadev.com/">
@@ -27,15 +27,15 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/base.css?v=11">
-<link rel="stylesheet" href="css/deck.css?v=11">
-<link rel="stylesheet" href="css/demos.css?v=11">
+<link rel="stylesheet" href="css/base.css?v=12">
+<link rel="stylesheet" href="css/deck.css?v=12">
+<link rel="stylesheet" href="css/demos.css?v=12">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Burak Kaya","url":"https://burakkayadev.com/","image":"https://burakkayadev.com/icon-512.png","jobTitle":"Software Developer","knowsAbout":["Python","JavaScript","C#",".NET","WPF","HTML","CSS","PowerShell","Game development"],"sameAs":["https://github.com/burakkayadev","https://x.com/burakkayadev","https://www.instagram.com/burakkayadev/"]}
 </script>
-<script src="js/i18n.js?v=11" defer></script>
-<script src="js/site.js?v=11" defer></script>
-<script src="js/demos.js?v=11" defer></script>
+<script src="js/i18n.js?v=12" defer></script>
+<script src="js/site.js?v=12" defer></script>
+<script src="js/demos.js?v=12" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -113,6 +113,7 @@
             <dl class="facts">
               <div><dt data-i18n="fact_platform">Platform</dt><dd data-i18n="tl_platform">Tarayıcıda oynanıyor; Windows, Linux ve Android için indirilebiliyor</dd></div>
               <div><dt data-i18n="fact_matches">Maçlar</dt><dd data-i18n="tl_matches">Tarayıcıda, 3D bir maç motorunda oynanıyor</dd></div>
+              <div><dt data-i18n="fact_game">Oyunda</dt><dd data-i18n="tl_scope">33 lig; kadro, taktik, antrenman, transfer, sağlık merkezi, ödüller, bilet, kombine ve sponsorlar</dd></div>
               <div><dt data-i18n="fact_state">Durum</dt><dd><span class="state state--live" data-i18n="state_live">Gelişiyor</span></dd></div>
             </dl>
             <div class="actions">
@@ -126,12 +127,21 @@
           <figure class="pane" data-pane="tl">
             <div class="pane__glass">
               <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="media/tl-poster.webp" data-src="media/tv-tl.mp4" aria-label="TOUCHLINE 27 maç motorundan gerçek kayıt" data-i18n-aria="rec_desc_tl" width="960" height="540"></video>
+              <img class="pane__shot" alt="" width="1600" height="900" sizes="(max-width: 900px) 100vw, 58vw" decoding="async" hidden>
               <button class="pp" type="button" data-playpause="tl" aria-label="Kaydı durdur">
                 <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
                 <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></svg>
               </button>
             </div>
-            <figcaption><span class="rec-dot" aria-hidden="true"></span><span data-i18n="rec_bar">Gerçek ekran kaydı</span></figcaption>
+            <figcaption class="shots-cap">
+              <div class="shots" role="group" aria-label="Oyundan kareler" data-i18n-aria="shots_label">
+                <button type="button" class="shot" data-shot="" aria-pressed="true"><img src="media/tl-night-thumb.webp" width="240" height="135" alt="" loading="lazy" decoding="async"><span data-i18n="shot_rec">Maç kaydı</span></button>
+                <button type="button" class="shot" data-shot="tl-sunset" aria-pressed="false"><img src="media/tl-sunset-thumb.webp" width="240" height="135" alt="" loading="lazy" decoding="async"><span data-i18n="shot_sunset">Gün batımı</span></button>
+                <button type="button" class="shot" data-shot="tl-tactics" aria-pressed="false"><img src="media/tl-tactics-thumb.webp" width="240" height="135" alt="" loading="lazy" decoding="async"><span data-i18n="shot_tactics">Taktik</span></button>
+                <button type="button" class="shot" data-shot="tl-commercial" aria-pressed="false"><img src="media/tl-commercial-thumb.webp" width="240" height="135" alt="" loading="lazy" decoding="async"><span data-i18n="shot_commercial">Bilet ve sponsor</span></button>
+              </div>
+              <p class="shots-note"><span class="rec-dot" aria-hidden="true"></span><span data-i18n="shot_note">Oyundan gerçek kareler; kulüp ve oyuncu adları kurgusal.</span></p>
+            </figcaption>
           </figure>
         </div>
       </div>

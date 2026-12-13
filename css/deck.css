@@ -192,7 +192,7 @@ html:not(.js) .hint { display: none; }
 @keyframes live { 50% { opacity: .25; } }
 .proj .actions { margin-top: 1.2rem; }
 
-.pane { grid-area: pane; justify-self: end; position: relative; z-index: 1; width: min(100%, calc((var(--sh, 100vh) * .79 - 13.5rem + 3vw) * 1.7778)); margin: clamp(-4.25rem, -3.6vw, -.75rem) 0 0; perspective: 1400px; }
+.pane { grid-area: pane; justify-self: end; position: relative; z-index: 1; width: min(100%, calc((var(--sh, 100vh) * .79 - 13.5rem + 3vw) * 1.7778)); margin: clamp(.6rem, 1.4vw, 1.4rem) 0 0; perspective: 1400px; }
 .pane__glass {
   --r: clamp(1.1rem, 2vw, 1.9rem); --p: clamp(.45rem, .8vw, .8rem);
   position: relative; padding: var(--p); border-radius: var(--r); background: var(--glass); border: 1px solid var(--glass-line);
@@ -208,6 +208,19 @@ html:not(.js) .hint { display: none; }
 }
 .pane .pp { right: calc(var(--p) + .7rem); bottom: calc(var(--p) + .7rem); }
 .pane figcaption { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; margin-top: .75rem; font-size: .875rem; color: var(--muted); }
+/* TOUCHLINE 27 kareleri: kayıt camının üstüne açılan görüntü ve küçük resim seçici */
+.pane__shot { position: absolute; inset: var(--p); z-index: 1; width: calc(100% - 2 * var(--p)); height: calc(100% - 2 * var(--p)); object-fit: cover; border-radius: calc(var(--r) - var(--p)); background: #0a0908; }
+.pane__shot[hidden] { display: none; }
+.pane__glass .pp { z-index: 2; }
+.pane .shots-cap { flex-direction: column; align-items: stretch; gap: .6rem; }
+.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, .7vw, .7rem); }
+.shot { position: relative; appearance: none; display: grid; gap: .3rem; min-height: 44px; padding: .3rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--glass); color: var(--muted); font: inherit; font-size: .8125rem; line-height: 1.2; text-align: left; cursor: pointer; transition: border-color .2s, color .2s, transform .25s var(--ease); }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .55rem; }
+.shot span { padding: 0 .3rem .15rem; }
+.shot:hover { color: var(--ink); transform: translateY(-1px); }
+.shot[aria-pressed="true"] { border-color: var(--tone); color: var(--ink); box-shadow: inset 0 0 0 1px var(--tone); }
+.shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.shots-note { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; margin: 0; }
 .rec-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #e5383b; box-shadow: 0 0 0 3px rgba(229, 56, 59, .25); }
 
 /* ---------- Hakkımda ---------- */
@@ -292,6 +305,11 @@ html:not(.js) .hint { display: none; }
 [data-axis="y"] .facts > div { padding: .34rem 0; grid-template-columns: 4.6rem minmax(0, 1fr); }
 [data-axis="y"] .pane { width: 100%; margin: 0; justify-self: stretch; }
 [data-axis="y"] .pane figcaption { display: none; }
+[data-axis="y"] .pane .shots-cap { display: flex; margin-top: .55rem; }
+[data-axis="y"] .shots-note { display: none; }
+[data-axis="y"] .shot { font-size: .75rem; padding: .22rem; border-radius: .65rem; }
+[data-axis="y"] .shot img { border-radius: .45rem; }
+@media (max-width: 520px) { [data-axis="y"] .shot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 [data-axis="y"] .pp { opacity: .92; }
 
 [data-axis="y"] .about { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }

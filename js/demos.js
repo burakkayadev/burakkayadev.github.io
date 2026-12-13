@@ -167,7 +167,7 @@
   var APPS = [
     { id: 1, src: "winget", mb: 112, c: "#b8862b" },
     { id: 2, src: "winget", mb: 48, c: "#d9692b" },
-    { id: 3, src: "store", mb: 6, c: "#7a57c9" },
+    { id: 3, src: "store", mb: 6, c: "#6b7d3a" },
     { id: 4, src: "winget", mb: 96, c: "#1f8a70" },
     { id: 5, src: "store", mb: 64, c: "#c2417a" }
   ];

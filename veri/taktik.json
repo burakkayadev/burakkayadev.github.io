@@ -1,0 +1,364 @@
+{
+  "surum": 1,
+  "kaynak": {
+    "commit": "fdb33e5121efd9599290f137efe795bfc8306d0d",
+    "planlar": "src/game/squad-build.js:11-16",
+    "dizilisler": "src/game/tactics.js FORMATIONS",
+    "mevkiler": "src/game/tactics.js POS_SHORT, POS_LABEL; src/i18n/index.js POS_SHORT_EN, POS_LABEL_EN",
+    "ozet": "sha256:b34a0b467ba11790a504bc6d88e62c3bff27ec521f1ed38e6b1289ed44d5a5f0"
+  },
+  "planlar": [
+    {
+      "kimlik": "balanced",
+      "tr": "Dengeli",
+      "en": "Balanced",
+      "dTr": "Her bölgede dengeli, riski az.",
+      "dEn": "Even across the pitch, low risk.",
+      "ins": {
+        "tempo": 3,
+        "press": 3,
+        "line": 3,
+        "passing": 3,
+        "width": 3,
+        "hardness": 3
+      }
+    },
+    {
+      "kimlik": "attack",
+      "tr": "Hücum",
+      "en": "All-out attack",
+      "dTr": "Yüksek tempo, geniş oyun, önde savunma.",
+      "dEn": "High tempo, wide play, defend high.",
+      "ins": {
+        "tempo": 4,
+        "press": 4,
+        "line": 4,
+        "passing": 3,
+        "width": 4,
+        "hardness": 3
+      }
+    },
+    {
+      "kimlik": "counter",
+      "tr": "Kontra atak",
+      "en": "Counter-attack",
+      "dTr": "Geride bekle, topu kazanınca hızlı ve direkt çık.",
+      "dEn": "Sit deep, break fast and direct when you win it.",
+      "ins": {
+        "tempo": 4,
+        "press": 2,
+        "line": 2,
+        "passing": 4,
+        "width": 3,
+        "hardness": 3
+      }
+    },
+    {
+      "kimlik": "press",
+      "tr": "Yüksek pres",
+      "en": "High press",
+      "dTr": "Rakibi kendi yarısında boğ; yorar, kart riski artar.",
+      "dEn": "Smother them in their half. Tiring, more card risk.",
+      "ins": {
+        "tempo": 4,
+        "press": 5,
+        "line": 4,
+        "passing": 3,
+        "width": 3,
+        "hardness": 4
+      }
+    },
+    {
+      "kimlik": "possession",
+      "tr": "Topa sahip ol",
+      "en": "Possession",
+      "dTr": "Kısa pas, sabır, sahayı genişlet.",
+      "dEn": "Short passes, patience, stretch the pitch.",
+      "ins": {
+        "tempo": 2,
+        "press": 3,
+        "line": 3,
+        "passing": 1,
+        "width": 4,
+        "hardness": 2
+      }
+    },
+    {
+      "kimlik": "park",
+      "tr": "Otobüsü çek",
+      "en": "Park the bus",
+      "dTr": "Derin ve dar blok, uzun toplarla çık.",
+      "dEn": "Deep, narrow block and long balls out.",
+      "ins": {
+        "tempo": 2,
+        "press": 2,
+        "line": 1,
+        "passing": 4,
+        "width": 2,
+        "hardness": 4
+      }
+    }
+  ],
+  "dizilisler": [
+    {
+      "ad": "4-3-3",
+      "yuvalar": [
+        [
+          "GK",
+          0.03,
+          0
+        ],
+        [
+          "DR",
+          0.22,
+          -0.72
+        ],
+        [
+          "DC",
+          0.18,
+          -0.24
+        ],
+        [
+          "DC",
+          0.18,
+          0.24
+        ],
+        [
+          "DL",
+          0.22,
+          0.72
+        ],
+        [
+          "DM",
+          0.34,
+          0
+        ],
+        [
+          "MC",
+          0.45,
+          -0.3
+        ],
+        [
+          "MC",
+          0.45,
+          0.3
+        ],
+        [
+          "AMR",
+          0.64,
+          -0.7
+        ],
+        [
+          "ST",
+          0.7,
+          0
+        ],
+        [
+          "AML",
+          0.64,
+          0.7
+        ]
+      ]
+    },
+    {
+      "ad": "4-4-2",
+      "yuvalar": [
+        [
+          "GK",
+          0.03,
+          0
+        ],
+        [
+          "DR",
+          0.22,
+          -0.72
+        ],
+        [
+          "DC",
+          0.18,
+          -0.24
+        ],
+        [
+          "DC",
+          0.18,
+          0.24
+        ],
+        [
+          "DL",
+          0.22,
+          0.72
+        ],
+        [
+          "MR",
+          0.45,
+          -0.72
+        ],
+        [
+          "MC",
+          0.42,
+          -0.2
+        ],
+        [
+          "MC",
+          0.42,
+          0.2
+        ],
+        [
+          "ML",
+          0.45,
+          0.72
+        ],
+        [
+          "ST",
+          0.66,
+          -0.15
+        ],
+        [
+          "ST",
+          0.66,
+          0.15
+        ]
+      ]
+    },
+    {
+      "ad": "3-5-2",
+      "yuvalar": [
+        [
+          "GK",
+          0.03,
+          0
+        ],
+        [
+          "DC",
+          0.18,
+          -0.4
+        ],
+        [
+          "DC",
+          0.16,
+          0
+        ],
+        [
+          "DC",
+          0.18,
+          0.4
+        ],
+        [
+          "WBR",
+          0.4,
+          -0.8
+        ],
+        [
+          "MC",
+          0.42,
+          -0.26
+        ],
+        [
+          "DM",
+          0.33,
+          0
+        ],
+        [
+          "MC",
+          0.42,
+          0.26
+        ],
+        [
+          "WBL",
+          0.4,
+          0.8
+        ],
+        [
+          "ST",
+          0.66,
+          -0.15
+        ],
+        [
+          "ST",
+          0.66,
+          0.15
+        ]
+      ]
+    }
+  ],
+  "mevkiler": {
+    "GK": {
+      "tr": "KL",
+      "en": "GK",
+      "trAd": "Kaleci",
+      "enAd": "Goalkeeper"
+    },
+    "DR": {
+      "tr": "SĞB",
+      "en": "RB",
+      "trAd": "Sağ Bek",
+      "enAd": "Right-Back"
+    },
+    "DC": {
+      "tr": "STP",
+      "en": "CB",
+      "trAd": "Stoper",
+      "enAd": "Centre-Back"
+    },
+    "DL": {
+      "tr": "SLB",
+      "en": "LB",
+      "trAd": "Sol Bek",
+      "enAd": "Left-Back"
+    },
+    "WBR": {
+      "tr": "SĞKB",
+      "en": "RWB",
+      "trAd": "Sağ Kanat Bek",
+      "enAd": "Right Wing-Back"
+    },
+    "WBL": {
+      "tr": "SLKB",
+      "en": "LWB",
+      "trAd": "Sol Kanat Bek",
+      "enAd": "Left Wing-Back"
+    },
+    "DM": {
+      "tr": "MDO",
+      "en": "CDM",
+      "trAd": "Defansif OS",
+      "enAd": "Defensive Midfielder"
+    },
+    "MC": {
+      "tr": "MO",
+      "en": "CM",
+      "trAd": "Merkez OS",
+      "enAd": "Central Midfielder"
+    },
+    "MR": {
+      "tr": "SĞO",
+      "en": "RM",
+      "trAd": "Sağ OS",
+      "enAd": "Right Midfielder"
+    },
+    "ML": {
+      "tr": "SLO",
+      "en": "LM",
+      "trAd": "Sol OS",
+      "enAd": "Left Midfielder"
+    },
+    "AMR": {
+      "tr": "SĞK",
+      "en": "RW",
+      "trAd": "Sağ Kanat",
+      "enAd": "Right Winger"
+    },
+    "AML": {
+      "tr": "SLK",
+      "en": "LW",
+      "trAd": "Sol Kanat",
+      "enAd": "Left Winger"
+    },
+    "ST": {
+      "tr": "SNT",
+      "en": "ST",
+      "trAd": "Forvet",
+      "enAd": "Striker"
+    }
+  }
+}

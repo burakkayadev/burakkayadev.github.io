@@ -123,7 +123,8 @@ export function fmKoku(arg) {
   return resolve(arg ?? process.env.FM_KOK ?? join(KOK, '..', 'FM'));
 }
 
-function git(fm, ...arg) {
+/** FM deposunda salt okunur git komutu (isteğe bağlı kilitler kapalı: dizin dosyası da yazılmaz). */
+export function fmGit(fm, ...arg) {
   return execFileSync('git', ['-C', fm, '--no-optional-locks', ...arg], {
     encoding: 'utf8',
     env: { ...process.env, GIT_OPTIONAL_LOCKS: '0' },
@@ -131,10 +132,25 @@ function git(fm, ...arg) {
     maxBuffer: 64 * 1024 * 1024,
   }).trim();
 }
+const git = fmGit;
 
 /** `git status --porcelain` çıktısı; boş metin temiz çalışma ağacıdır. */
 export function fmDurumu(fm) {
   return git(fm, 'status', '--porcelain');
+}
+
+/** Oyun modülleri dil seçimini localStorage'dan okur: bellekte duran, diske yazmayan bir yerine koyma kurar. */
+export function bellekDeposuKur() {
+  const bellek = new Map();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    writable: true,
+    value: {
+      getItem: (k) => (bellek.has(k) ? bellek.get(k) : null),
+      setItem: (k, v) => bellek.set(k, String(v)),
+      removeItem: (k) => bellek.delete(k),
+    },
+  });
 }
 
 /**
@@ -164,17 +180,7 @@ async function motoruYukle(fm) {
       return sonuc;
     },
   });
-  // Oyun modülleri dil seçimini localStorage'dan okur; bellekte, diske yazmayan bir yerine koyma.
-  const bellek = new Map();
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    writable: true,
-    value: {
-      getItem: (k) => (bellek.has(k) ? bellek.get(k) : null),
-      setItem: (k, v) => bellek.set(k, String(v)),
-      removeItem: (k) => bellek.delete(k),
-    },
-  });
+  bellekDeposuKur();
   const yukle = (yol) => import(new URL(yol, onEk).href);
   const [sim, uretec, arac, taktik, kadro] = await Promise.all([
     yukle('src/engine/sim.js'),

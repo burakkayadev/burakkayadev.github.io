@@ -1,0 +1,152 @@
+/* Tasarım belirteçleri: şartname bölüm 3 (görsel sistem) ve 4 (hareket).
+   Renk, yazı, ızgara, boşluk, hareket ve katman değerlerinin tek kaynağı bu dosyadır.
+   Diğer stil dosyaları bu değerleri yeniden tanımlamaz, yalnız kullanır. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Temadan bağımsız renkler */
+  --sari: #FFC42E;            /* yalnız düz yüzey: kapak, kapanış bandı, künye kutusu, satır vurgusu, seçim */
+  --sari-murekkep: #1A1815;   /* sarı yüzeyin üstündeki yazı, iki temada da */
+  --gece: #121110;
+  --gece-derin: #0A0908;
+  --gece-murekkep: #F3F2EE;
+  --gece-zemin: var(--gece);  /* .gece bölgesinin zemini: açık temada gece, koyu temada gece-derin */
+  --satir-ek: 0;              /* koyu yüzeyde gövde satır aralığına eklenir (+.05) */
+
+  /* Yazı */
+  --yazi: "Bricolage Site", "Bricolage Yedek", "Bricolage Yedek Roboto", sans-serif;
+  --yazi-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --h1: clamp(2.5rem, 1.25rem + 3.75vw, 5.5rem);      /* 40 / 68 / 88 */
+  --h2: clamp(1.75rem, 1.25rem + 2vw, 3.5rem);        /* 28 / 46 / 56 */
+  --h3: clamp(1.375rem, 1.2rem + .4vw, 1.75rem);      /* 22 / 24 / 28 */
+  --spot: clamp(1.25rem, 1.05rem + .75vw, 1.75rem);   /* 20 / 26 / 28 */
+  --govde: 1.0625rem;                                 /* 17 / 27 */
+  --govde-satir: 1.5882;
+  --kunye: .875rem;                                   /* 14 / 20 */
+  --kunye-satir: 1.4286;
+  --dugme: 1rem;                                      /* 16 / 20 */
+  --dugme-satir: 1.25;
+  /* Satır ölçüsü: 66ch ve 44ch, Bricolage'ın "0" genişliğiyle (.648 em) em'e çevrilmiş. ch yedek
+     yazı tipinde başka genişliğe döner ve font yüklenince satır sayısı değişir; em değişmez. */
+  --olcu-govde: 42.8em;
+  --olcu-spot: 28.4em;
+
+  /* Izgara: <768 4 sütun, 768-1279 8, >=1280 12 */
+  --sutun: 4;
+  --oluk: clamp(1rem, .6rem + 1.2vw, 2.5rem);         /* 16 / 25 / 40 */
+  --kap: 100rem;
+  --kenar: max(clamp(1.25rem, 4vw, 6rem), (100vw - 100rem) / 2);  /* 20 / 51 / 480 */
+
+  /* Boşluk: 4 px taban */
+  --b4: .25rem;
+  --b8: .5rem;
+  --b12: .75rem;
+  --b16: 1rem;
+  --b24: 1.5rem;
+  --b32: 2rem;
+  --b48: 3rem;
+  --b64: 4rem;
+  --b96: 6rem;
+  --b128: 8rem;
+  --b192: 12rem;
+  --bolum: clamp(4rem, 2rem + 6vw, 12rem);            /* 64 / 109 / 186 */
+
+  /* Biçim */
+  --kose: 4px;
+  --egim: -8deg;
+  --dokunma: 44px;
+
+  /* Hareket: eğriler ve süreler (bölüm 4 tablosu) */
+  --e-cikis: cubic-bezier(.23, 1, .32, 1);
+  --e-hareket: cubic-bezier(.77, 0, .175, 1);
+  --e-cekmece: cubic-bezier(.32, .72, 0, 1);
+  --sure-basma: 100ms;        /* birincil düğme :active */
+  --sure-renk: 120ms;         /* bağlantı alt çizgisi, düğme rengi, gol noktası */
+  --sure-kapanis: 150ms;      /* dialog kapanışı, kopyala geçişi */
+  --sure-satir: 160ms;        /* içindekiler satırı, video posteri, taktik yerine oturma */
+  --sure-acilis: 200ms;       /* dialog açılışı, Doğrula, kökte çapraz geçiş */
+  --sure-gecis: 280ms;        /* proje adının satırdan başlığa geçişi */
+  --sure-silme: 320ms;        /* dil ve tema silmesi, diziliş değişimi */
+  --sure-iz: 400ms;           /* kapak çizimi: oyuncu izi */
+  --sure-top: 1250ms;         /* kapak çizimi: top yolu */
+  --kademe-oyuncu: 12ms;
+  --kademe-hat: 15ms;
+
+  /* Katman sırası; dialog üst katmanda (top layer) */
+  --k-icerik: 0;
+  --k-baslik: 10;
+  --k-atla: 30;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sutun: 8;
+    --govde: 1.125rem;        /* 18 / 29 */
+    --govde-satir: 1.6111;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root { --sutun: 12; }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --govde: 1.25rem;         /* 20 / 32 */
+    --govde-satir: 1.6;
+  }
+}
+
+/* Tema: sistem tercihi izlenir; baş betiği kayıtlı seçimi data-tema ile ilk boyamadan önce yazar. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="acik"]) {
+    --gece-zemin: var(--gece-derin);
+    --satir-ek: .05;
+  }
+}
+
+:root[data-tema="acik"] { color-scheme: light; }
+
+:root[data-tema="koyu"] {
+  color-scheme: dark;
+  --gece-zemin: var(--gece-derin);
+  --satir-ek: .05;
+}
+
+/* Temaya göre değişen renkler. .gece bölgesi her temada koyudur; light-dark() değerleri
+   bölgenin kendi color-scheme'iyle yeniden çözülsün diye belirteçler orada da bildirilir.
+   Saydam tonlar mürekkebin yüzdesidir: ikincil %70, sınır %56, çizgi %16. Sınır şartnamede %55;
+   %55'te sarı üzerinde 3,42 çıkıyor, 3,46 eşiğini tutmak için %56. */
+:root,
+.gece {
+  --zemin: light-dark(#F6F6F3, #121110);
+  --yuzey: light-dark(#F6F6F3, #1D1C1A);
+  --murekkep: light-dark(#1A1815, #F3F2EE);
+  --ikincil: light-dark(rgb(26 24 21 / .7), rgb(243 242 238 / .7));
+  --sinir: light-dark(rgb(26 24 21 / .56), rgb(243 242 238 / .56));
+  --cizgi: light-dark(rgb(26 24 21 / .16), rgb(243 242 238 / .16));
+  --hata: light-dark(#B42318, #FF8A7A);
+  --dugme-zemin: light-dark(#1A1815, #FFC42E);
+  --dugme-yazi: light-dark(#F6F6F3, #1A1815);
+}
+
+.gece {
+  color-scheme: dark;
+  --satir-ek: .05;
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  .gece {
+    --sinir: light-dark(#1A1815, #F3F2EE);
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  .gece {
+    --sinir: CanvasText;
+    --cizgi: CanvasText;
+  }
+}

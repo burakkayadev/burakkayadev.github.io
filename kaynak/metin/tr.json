@@ -1,0 +1,44 @@
+{
+  "site": {
+    "ad": "Burak Kaya"
+  },
+  "dil": {
+    "karsiAd": "English",
+    "karsiAdUzun": "Read in English"
+  },
+  "atla": "İçeriğe geç",
+  "ana": {
+    "baslik": "Burak Kaya: futbol menajerlik oyunu ve Windows araçları",
+    "aciklama": "TOUCHLINE 27 tarayıcıda açılan bir futbol menajerlik oyunu; TekTıkla ve KolayKur Windows’ta tek indirmeyle çalışan araçlar. Sürümler, indirmeler ve nasıl yapıldıkları.",
+    "h1": "Futbol menajerlik oyunu ve Windows araçları yapıyorum.",
+    "spot": "Ben Burak. TOUCHLINE 27 tarayıcıda açılıyor; TekTıkla ve KolayKur Windows’ta tek indirmeyle çalışıyor. Kodu yapay zekâyla birlikte yazıyorum; tasarım, sınama ve yayın bende.",
+    "oyna": "Tarayıcıda oyna",
+    "oynaNot": "Kurulum gerekmez; ilk açılışta yaklaşık {mb} MB iner.",
+    "indirmeler": "Bütün indirmeler"
+  },
+  "bolum": {
+    "isler": "İşler",
+    "indir": "İndirmeler ve sürümler",
+    "hakkimda": "Hakkımda",
+    "iletisim": "İletişim"
+  },
+  "og": {
+    "alt": "Koyu zeminde “Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.” yazısı; yanında TOUCHLINE 27 maç ekranı ve TekTıkla kareleri."
+  },
+  "nf": {
+    "baslik": "Sayfa bulunamadı",
+    "aciklama": "Aradığın sayfa burada yok. TOUCHLINE 27, TekTıkla ve KolayKur ana sayfada.",
+    "h1": "Bu sayfa yok.",
+    "oneri": "Şunu mu arıyordun: {proje}",
+    "ana": "Ana sayfa"
+  },
+  "ada": {
+    "yukleniyor": "Yükleniyor",
+    "hata": "Şekil açılamadı. Sayfayı yenile ya da oyunu tarayıcıda aç.",
+    "hataBag": "Oyunu tarayıcıda aç"
+  },
+  "kunye": {
+    "telif": "© {yil} Burak Kaya.",
+    "derleme": "Derleme"
+  }
+}

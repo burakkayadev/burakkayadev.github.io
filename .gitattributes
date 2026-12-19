@@ -1,0 +1,16 @@
+# Metin dosyaları depoda ve çalışma ağacında LF satır sonuyla tutulur.
+# eol=lf, Windows'taki core.autocrlf ayarını ezer. Depodaki bloblar zaten LF olduğu için
+# mevcut dosyaların içeriği değişmez (.well-known/assetlinks.json dahil).
+* text=auto eol=lf
+
+# İkili dosyalar: satır sonu dönüşümü ve metin farkı yok.
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary

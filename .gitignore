@@ -1,0 +1,16 @@
+# Bağımlılıklar ve derleme çıktısı depoya girmez (dist/ her derlemede yeniden yazılır).
+node_modules/
+dist/
+
+# Yerel önbellek: yazi-tipi.py'nin indirdiği kaynak font vb.
+.onbellek/
+
+# Python ve sınama artıkları
+__pycache__/
+*.pyc
+sinama/sonuc/
+
+# İşletim sistemi ve düzenleyici dosyaları
+.DS_Store
+Thumbs.db
+*.log

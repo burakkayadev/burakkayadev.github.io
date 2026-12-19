@@ -1,0 +1,416 @@
+// Altyapı birim sınamaları: node --test "sinama/*.test.mjs" (npm test).
+
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, join, relative } from 'node:path';
+import { after, describe, mock, test } from 'node:test';
+import vm from 'node:vm';
+
+import {
+  cspMetni, etkinBasliklar, headersCoz, headersMetni, KALICI_YOLLAR, ONBELLEK, ozet,
+} from '../betikler/basliklar.mjs';
+import {
+  adalariKur, basBetigiDerle, ciktiyiDogrula, derle, KOK, modulGirisi, SAYFALAR, spekKurallari,
+} from '../betikler/derle.mjs';
+import {
+  kontrast, kontrastlariOlc, satirIciBetikler, ustDuzeyBol,
+} from '../betikler/dogrula.mjs';
+import { esc, ham, html } from '../kaynak/sablon/esc.mjs';
+import { bicimleyici, sozluk } from '../kaynak/sablon/yerlesim.mjs';
+
+const okuJson = async (yol) => JSON.parse(await readFile(join(KOK, yol), 'utf8'));
+
+describe('esc() ve html``', () => {
+  test('beş özel karakteri varlığa çevirir', () => {
+    assert.equal(esc(`<a href="x">'&`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;');
+  });
+
+  test('null, undefined ve false boş; sayılar metin olur', () => {
+    assert.equal(esc(null), '');
+    assert.equal(esc(undefined), '');
+    assert.equal(esc(false), '');
+    assert.equal(esc(0), '0');
+    assert.equal(esc(12.5), '12.5');
+  });
+
+  test('html`` her ara değeri kaçışlar; öznitelikten taşma olmaz', () => {
+    const kotu = '" onmouseover="alert(1)';
+    const cikti = html`<p title="${kotu}">${'<script>x</script>'}</p>`.toString();
+    assert.equal(cikti, '<p title="&quot; onmouseover=&quot;alert(1)">&lt;script&gt;x&lt;/script&gt;</p>');
+    assert.doesNotMatch(cikti, /"\s+onmouseover="/);
+  });
+
+  test('iç içe html`` ve diziler bir kez kaçışlanır', () => {
+    const liste = html`<ul>${['a', '<b>'].map((x) => html`<li>${x}</li>`)}</ul>`;
+    assert.equal(liste.toString(), '<ul><li>a</li><li>&lt;b&gt;</li></ul>');
+  });
+
+  test('ham() olduğu gibi geçer; düz nesne hata verir', () => {
+    assert.equal(html`${ham('<svg></svg>')}`.toString(), '<svg></svg>');
+    assert.throws(() => html`${{ a: 1 }}`, TypeError);
+  });
+});
+
+describe('metin kaynağı ve biçimleyiciler', () => {
+  test('sözlük anahtarı ve yer tutucuyu çözer; eksikte derlemeyi durdurur', async () => {
+    const t = sozluk('tr', await okuJson('kaynak/metin/tr.json'));
+    assert.equal(t('ana.h1'), 'Futbol menajerlik oyunu ve Windows araçları yapıyorum.');
+    assert.equal(t('ana.oynaNot', { mb: 12 }), 'Kurulum gerekmez; ilk açılışta yaklaşık 12 MB iner.');
+    assert.throws(() => t('ana.yok'), /Metin yok: tr\.ana\.yok/);
+    assert.throws(() => t('ana.oynaNot'), /Yer tutucu değeri yok/);
+  });
+
+  test('TR ve EN aynı anahtarları taşır', async () => {
+    const duz = (o, on = '') => Object.entries(o).flatMap(([a, d]) => (typeof d === 'object' ? duz(d, `${on}${a}.`) : [`${on}${a}`]));
+    const tr = duz(await okuJson('kaynak/metin/tr.json')).sort();
+    const en = duz(await okuJson('kaynak/metin/en.json')).sort();
+    assert.deepEqual(tr, en);
+  });
+
+  test('tarih, sayı ve boyut dilin biçiminde; saat dilimi sabit', () => {
+    const tr = bicimleyici('tr');
+    const en = bicimleyici('en');
+    assert.equal(tr.tarih('2026-12-15T12:00:00+03:00'), '15.12.2026');
+    assert.equal(en.tarih('2026-12-15T12:00:00+03:00'), '15 Dec 2026');
+    assert.equal(tr.tarih('2026-12-15T23:30:00Z'), '16.12.2026');
+    assert.equal(tr.isoTarih('2026-12-15T23:30:00Z'), '2026-12-16');
+    assert.equal(tr.sayi(0.31), '0,31');
+    assert.equal(en.sayi(0.31), '0.31');
+    assert.equal(tr.boyut(505_413_632), '482 MB');
+    assert.equal(tr.boyut(74_479_222), '71 MB');
+    assert.equal(tr.boyut(4.5 * 1024 * 1024), '4,5 MB');
+    assert.equal(en.boyut(4.5 * 1024 * 1024), '4.5 MB');
+    assert.equal(en.boyut(185 * 1024), '185 KB');
+  });
+});
+
+describe('güvenlik başlıkları (basliklar.mjs)', () => {
+  const SARTNAME = "default-src 'none'; script-src 'self' 'sha256-A' https://static.cloudflareinsights.com; "
+    + "style-src 'self'; img-src 'self' data:; media-src https://burakkayadev.github.io; font-src 'self'; "
+    + "connect-src 'self' https://cloudflareinsights.com; frame-src https://burakkayadev.github.io; "
+    + "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+  test('özet bilinen SHA-256 değerini verir', () => {
+    assert.equal(ozet(''), "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='");
+    const icerik = 'console.log("ı")';
+    assert.equal(ozet(icerik), `'sha256-${createHash('sha256').update(Buffer.from(icerik, 'utf8')).digest('base64')}'`);
+  });
+
+  test('CSP şartname bölüm 8 ile birebir; meta sürümünde frame-ancestors yok', () => {
+    assert.equal(cspMetni(["'sha256-A'"]), SARTNAME);
+    assert.equal(cspMetni(["'sha256-A'"], { meta: true }), SARTNAME.replace("; frame-ancestors 'none'", ''));
+    assert.doesNotMatch(cspMetni(["'sha256-A'"]), /unsafe/);
+  });
+
+  test('özetler sıralanır ve tekilleşir', () => {
+    assert.match(cspMetni(["'sha256-B'", "'sha256-A'", "'sha256-B'"]), /script-src 'self' 'sha256-A' 'sha256-B' https:/);
+  });
+
+  test('Cloudflare birleştirme kuralıyla HTML ve özetli dosyalarda tek Cache-Control', () => {
+    const kurallar = headersCoz(headersMetni(["'sha256-A'"]));
+    assert.equal(etkinBasliklar(kurallar, '/').get('cache-control'), ONBELLEK.html);
+    assert.equal(etkinBasliklar(kurallar, '/en/').get('cache-control'), ONBELLEK.html);
+    for (const desen of KALICI_YOLLAR) {
+      const yol = desen.replace('*', 'site.0123456789.dosya');
+      const b = etkinBasliklar(kurallar, yol);
+      assert.equal(b.get('cache-control'), ONBELLEK.kalici, yol);
+      assert.match(b.get('content-security-policy'), /^default-src 'none'/);
+    }
+    assert.ok(headersMetni([]).split('\n').every((s) => s.length <= 2000));
+  });
+
+  test('benzetim: ayrılmayan başlık virgülle birleşir, ! ile ayrılan yeniden yazılır', () => {
+    const kurallar = headersCoz('/*\n  X-A: 1\n  X-B: 1\n/a/*\n  X-A: 2\n  ! X-B\n  X-B: 2\n');
+    const b = etkinBasliklar(kurallar, '/a/x');
+    assert.equal(b.get('x-a'), '1, 2');
+    assert.equal(b.get('x-b'), '2');
+  });
+});
+
+describe('baş betiği (kaynak/ada/bas.js)', async () => {
+  const kod = await basBetigiDerle();
+
+  function calistir({ lang = 'tr', karsi = '/en/', search = '', hash = '', depo = {}, depoHatasi = false } = {}) {
+    const yonlendirme = [];
+    const siniflar = new Set();
+    const kok = { lang, dataset: karsi ? { karsi } : {}, classList: { add: (s) => siniflar.add(s) } };
+    const pencere = {};
+    Object.defineProperty(pencere, 'localStorage', {
+      get() {
+        if (depoHatasi) throw new Error('SecurityError');
+        return { getItem: (a) => depo[a] ?? null };
+      },
+    });
+    vm.runInNewContext(kod, {
+      document: { documentElement: kok },
+      location: { search, hash, replace: (u) => yonlendirme.push(u) },
+      navigator: { language: 'en-US' },
+      URLSearchParams,
+      window: pencere,
+    });
+    return { kok, siniflar, yonlendirme };
+  }
+
+  test('küçültülmüş hali 600 bayt bütçesinde ve satır içi yazılabilir', () => {
+    assert.ok(Buffer.byteLength(kod) <= 600, `${Buffer.byteLength(kod)} B`);
+    assert.doesNotMatch(kod, /<\/script|<!--/i);
+  });
+
+  test('kayıtlı tema ilk boyamadan önce yazılır; geçersiz değer yok sayılır', () => {
+    assert.equal(calistir({ depo: { tema: 'koyu' } }).kok.dataset.tema, 'koyu');
+    assert.equal(calistir({ depo: { tema: 'acik' } }).kok.dataset.tema, 'acik');
+    assert.equal(calistir({ depo: { tema: 'mavi' } }).kok.dataset.tema, undefined);
+    assert.ok(calistir().siniflar.has('js'));
+  });
+
+  test('localStorage erişimi hata verirse sessiz geçer', () => {
+    const s = calistir({ depoHatasi: true });
+    assert.equal(s.kok.dataset.tema, undefined);
+    assert.deepEqual(s.yonlendirme, []);
+  });
+
+  test('?lang=en TR sayfasından /en/ karşılığına, çapa korunarak', () => {
+    assert.deepEqual(calistir({ search: '?lang=en', hash: '#tl' }).yonlendirme, ['/en/#tl']);
+  });
+
+  test('daha önce EN seçen ziyaretçi kökten /en/e; tarayıcı dili okunmaz', () => {
+    assert.deepEqual(calistir({ depo: { dil: 'en' }, hash: '#contact' }).yonlendirme, ['/en/#contact']);
+    assert.deepEqual(calistir().yonlendirme, []);
+  });
+
+  test('açık ?lang=tr kayıtlı tercihi ezer; EN sayfası TR tercihine göre yönlenmez', () => {
+    assert.deepEqual(calistir({ search: '?lang=tr', depo: { dil: 'en' } }).yonlendirme, []);
+    assert.deepEqual(calistir({ lang: 'en', karsi: '/', depo: { dil: 'tr' } }).yonlendirme, []);
+    assert.deepEqual(calistir({ lang: 'en', karsi: '/', search: '?lang=tr' }).yonlendirme, ['/']);
+    assert.deepEqual(calistir({ lang: 'en', karsi: '/', search: '?lang=en' }).yonlendirme, []);
+  });
+
+  test('karşılığı olmayan sayfa (404) yönlendirmez', () => {
+    assert.deepEqual(calistir({ karsi: null, depo: { dil: 'en' }, search: '?lang=en' }).yonlendirme, []);
+  });
+});
+
+describe('ada yükleyici (adalariKur)', () => {
+  const METIN = {
+    adres: 'https://touchline27.com/oyna/',
+    tr: { yukleniyor: 'Yükleniyor', hata: 'Şekil açılamadı.', hataBag: 'Oyunu tarayıcıda aç' },
+    en: { yukleniyor: 'Loading', hata: 'The figure couldn’t open.', hataBag: 'Open the game' },
+  };
+
+  function oge(etiket, ada) {
+    return {
+      etiket,
+      dataset: ada ? { ada } : {},
+      oz: new Map(),
+      cocuklar: [],
+      textContent: '',
+      href: '',
+      setAttribute(a, d) { this.oz.set(a, d); },
+      removeAttribute(a) { this.oz.delete(a); },
+      append(c) { this.cocuklar.push(c); c.ust = this; },
+      remove() { this.ust.cocuklar = this.ust.cocuklar.filter((c) => c !== this); },
+      replaceChildren(...c) { this.cocuklar = c; },
+      querySelector(secici) {
+        assert.equal(secici, ':scope > [data-ada-durum]');
+        return this.cocuklar.find((c) => c?.oz?.has('data-ada-durum')) ?? null;
+      },
+    };
+  }
+
+  function ortam({ lang = 'tr', koklar, gozcu = false }) {
+    const gozculer = [];
+    globalThis.document = {
+      documentElement: { lang },
+      querySelectorAll: () => koklar,
+      createElement: (e) => oge(e),
+    };
+    globalThis.window = {};
+    delete globalThis.IntersectionObserver;
+    if (gozcu) {
+      globalThis.window.IntersectionObserver = class {
+        constructor(geri, secenek) {
+          this.geri = geri;
+          this.secenek = secenek;
+          this.izlenen = new Set();
+          gozculer.push(this);
+        }
+
+        observe(h) { this.izlenen.add(h); }
+
+        unobserve(h) { this.izlenen.delete(h); }
+      };
+      globalThis.IntersectionObserver = globalThis.window.IntersectionObserver;
+    }
+    return gozculer;
+  }
+
+  const bekle = async () => {
+    for (let i = 0; i < 10; i += 1) await Promise.resolve();
+  };
+
+  after(() => {
+    delete globalThis.document;
+    delete globalThis.window;
+    delete globalThis.IntersectionObserver;
+  });
+
+  test('başarılı ada öğesiyle kurulur, durum satırı kalmaz', async () => {
+    const kok = oge('div', 'taktik');
+    ortam({ koklar: [kok] });
+    adalariKur({ taktik: async () => ({ default: (k) => { k.kuruldu = true; } }) }, METIN);
+    await bekle();
+    assert.equal(kok.kuruldu, true);
+    assert.equal(kok.oz.has('aria-busy'), false);
+    assert.equal(kok.cocuklar.length, 0);
+  });
+
+  test('yükleme hatasında şartname mesajı ve oyun bağlantısı', async () => {
+    const kok = oge('div', 'taktik');
+    ortam({ koklar: [kok] });
+    adalariKur({ taktik: async () => { throw new Error('ağ'); } }, METIN);
+    await bekle();
+    const [durum] = kok.cocuklar;
+    assert.equal(durum.oz.get('role'), 'status');
+    assert.equal(durum.cocuklar[0], 'Şekil açılamadı. ');
+    assert.equal(durum.cocuklar[1].href, METIN.adres);
+    assert.equal(durum.cocuklar[1].textContent, METIN.tr.hataBag);
+  });
+
+  test('bilinmeyen ada da hata durumuna düşer', async () => {
+    const kok = oge('div', 'yok');
+    ortam({ koklar: [kok], lang: 'en' });
+    adalariKur({}, METIN);
+    await bekle();
+    assert.equal(kok.cocuklar[0].cocuklar[1].textContent, METIN.en.hataBag);
+  });
+
+  test('300 ms aşılırsa "Yükleniyor" ve aria-busy; bitince kalkar', async () => {
+    mock.timers.enable({ apis: ['setTimeout'] });
+    try {
+      const kok = oge('div', 'tekrar');
+      ortam({ koklar: [kok] });
+      let bitir;
+      adalariKur({ tekrar: () => new Promise((r) => { bitir = r; }) }, METIN);
+      mock.timers.tick(299);
+      assert.equal(kok.oz.has('aria-busy'), false);
+      mock.timers.tick(2);
+      assert.equal(kok.oz.get('aria-busy'), 'true');
+      assert.equal(kok.cocuklar[0].textContent, 'Yükleniyor');
+      bitir({ default: () => {} });
+      await bekle();
+      assert.equal(kok.oz.has('aria-busy'), false);
+      assert.equal(kok.cocuklar.length, 0);
+    } finally {
+      mock.timers.reset();
+    }
+  });
+
+  test('IntersectionObserver varsa yalnız görünür alana yaklaşınca yükler', async () => {
+    const kok = oge('div', 'taktik');
+    const gozculer = ortam({ koklar: [kok], gozcu: true });
+    let cagri = 0;
+    adalariKur({ taktik: async () => { cagri += 1; return { default: () => {} }; } }, METIN);
+    const [g] = gozculer;
+    assert.equal(g.secenek.rootMargin, '200px 0px');
+    assert.equal(cagri, 0);
+    g.geri([{ isIntersecting: false, target: kok }]);
+    assert.equal(cagri, 0);
+    g.geri([{ isIntersecting: true, target: kok }]);
+    await bekle();
+    assert.equal(cagri, 1);
+    assert.equal(g.izlenen.has(kok), false);
+  });
+
+  test('sayfada ada yoksa hiçbir şey yapmaz', () => {
+    ortam({ koklar: [] });
+    assert.doesNotThrow(() => adalariKur({}, METIN));
+  });
+});
+
+describe('derleme (derle.mjs)', () => {
+  const geciciler = [];
+  // Yalnız bu sınamanın mkdtemp ile açtığı derle-* klasörleri silinir.
+  after(async () => {
+    for (const d of geciciler) {
+      const yol = relative(tmpdir(), d);
+      if (basename(d).startsWith('derle-') && !yol.startsWith('..') && !yol.includes(':')) await rm(d, { recursive: true });
+    }
+  });
+
+  async function liste(dizin, alt = '') {
+    const sonuc = {};
+    for (const ad of await readdir(join(dizin, alt))) {
+      const yol = join(alt, ad);
+      if ((await stat(join(dizin, yol))).isDirectory()) Object.assign(sonuc, await liste(dizin, yol));
+      else sonuc[yol.split('\\').join('/')] = createHash('sha256').update(await readFile(join(dizin, yol))).digest('hex');
+    }
+    return sonuc;
+  }
+
+  test('modül girişi: hemen adalar gömülür, öbürleri ayrı parça', () => {
+    const giris = modulGirisi(['tema', 'taktik'], { adres: 'x', tr: {}, en: {} });
+    assert.match(giris, /import hemen0 from '\.\/tema\.js';/);
+    assert.match(giris, /"taktik": \(\) => import\('\.\/taktik\.js'\)/);
+    assert.match(giris, /hemen0\(document\);/);
+  });
+
+  test('Speculation Rules yalnız önceden yüklenecek sayfa varsa üretilir ve CSP özetine girer', () => {
+    assert.equal(spekKurallari(SAYFALAR), null);
+    const kural = spekKurallari([{ onYukle: true, yollar: { tr: '/kolaykur/', en: '/en/kolaykur/' } }]);
+    assert.deepEqual(JSON.parse(kural), { prerender: [{ where: { href_matches: ['/kolaykur/', '/en/kolaykur/'] }, eagerness: 'moderate' }] });
+    assert.ok(cspMetni([ozet(kural)]).includes(ozet(kural)));
+  });
+
+  test('çıktı klasörü koruması: depo kökü ve kaynak reddedilir, dist/ ve geçici klasör kabul', () => {
+    assert.throws(() => ciktiyiDogrula(KOK), /Çıktı klasörü/);
+    assert.throws(() => ciktiyiDogrula(join(KOK, 'kaynak')), /Çıktı klasörü/);
+    assert.throws(() => ciktiyiDogrula(tmpdir()), /Çıktı klasörü/);
+    assert.doesNotThrow(() => ciktiyiDogrula(join(KOK, 'dist')));
+    assert.doesNotThrow(() => ciktiyiDogrula(join(tmpdir(), 'derle-x')));
+  });
+
+  test('aynı girdi aynı çıktıyı verir; gerekli dosyalar ve CSP özeti tutarlı', async () => {
+    const a = await mkdtemp(join(tmpdir(), 'derle-a-'));
+    const b = await mkdtemp(join(tmpdir(), 'derle-b-'));
+    geciciler.push(a, b);
+    const s = await derle({ cikti: a, sessiz: true });
+    await derle({ cikti: b, sessiz: true });
+    const la = await liste(a);
+    assert.deepEqual(la, await liste(b));
+    for (const d of ['index.html', 'en/index.html', '404.html', '_headers', s.cssYol.slice(1), s.jsYol.slice(1), s.fontYol.slice(1)]) {
+      assert.ok(d in la, d);
+    }
+    const ana = await readFile(join(a, 'index.html'), 'utf8');
+    const betikler = satirIciBetikler(ana);
+    assert.equal(betikler.length, 1);
+    assert.equal(betikler[0].icerik, s.bas);
+    assert.ok(ana.includes(ozet(s.bas).replace(/'/g, '&#39;')));
+    assert.doesNotMatch(ana, /frame-ancestors|\?v=|unsafe-inline/);
+    assert.match(ana, /<html lang="tr" data-karsi="\/en\/">/);
+    assert.match(ana, /hreflang="x-default" href="https:\/\/burakkayadev\.com\/en\/"/);
+    const en = await readFile(join(a, 'en/index.html'), 'utf8');
+    assert.match(en, /<html lang="en" data-karsi="\/">/);
+    const nf = await readFile(join(a, '404.html'), 'utf8');
+    assert.match(nf, /<meta name="robots" content="noindex">/);
+    assert.doesNotMatch(nf, /rel="canonical"|data-karsi/);
+    const basliklar = await readFile(join(a, '_headers'), 'utf8');
+    assert.ok(basliklar.includes(`script-src 'self' ${ozet(s.bas)} https://static.cloudflareinsights.com`));
+  });
+});
+
+describe('belirteçler ve kontrast', () => {
+  test('WCAG formülü: siyah / beyaz 21', () => {
+    assert.equal(Math.round(kontrast([0, 0, 0], [255, 255, 255]) * 100) / 100, 21);
+  });
+
+  test('bölüm 3 kontrastlarının hiçbiri eşiğin altına düşmez', async () => {
+    const css = await readFile(join(KOK, 'kaynak/stil/belirtecler.css'), 'utf8');
+    for (const o of kontrastlariOlc(css)) assert.ok(o.tamam, `${o.ad}: ${o.deger.toFixed(3)} < ${o.hedef}`);
+  });
+
+  test('geçiş listesi parantez içindeki virgülden bölünmez', () => {
+    assert.deepEqual(ustDuzeyBol('transform .1s cubic-bezier(.2, 1, .3, 1),color .12s ease').map((p) => p.trim().split(' ')[0]), ['transform', 'color']);
+  });
+});

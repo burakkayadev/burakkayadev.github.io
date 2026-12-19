@@ -1,0 +1,424 @@
+/* Temel stil: yazı yüzü, öğe varsayılanları, odak, atlama bağlantısı, düğmeler, ızgara,
+   gece bölgesi, hareket ve erişilebilirlik tercihleri. Değerler belirtecler.css'ten gelir.
+   Yalnız transform, opacity, clip-path ve stroke-dashoffset canlanır; renk geçişleri ease. */
+
+/* Tek dosya değişken yazı tipi: wght 400-800, opsz 14-96 (betikler/yazi-tipi.py).
+   derle.mjs adresi içerik özetli dosya adıyla değiştirir. */
+@font-face {
+  font-family: "Bricolage Site";
+  src: url("/fonts/bricolage-site.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Yedek yazı tipi: Bricolage'ın genişliğine ve satır ölçülerine uydurulmuş; font yüklenirken
+   metin kaymaz. Başlangıç değeri python betikler/yazi-tipi.py --yedek; son değer gerçek sayfada
+   17 genişlik x TR/EN için H1 ve spot satır sayısı web fontuyla eşleşecek biçimde seçildi.
+   ascent = .93 / size-adjust, descent = .27 / size-adjust (Bricolage hhea 930 / -270).
+   Liberation Sans ve Helvetica, Arial ile aynı genişliklerdedir. */
+@font-face {
+  font-family: "Bricolage Yedek";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans");
+  font-weight: 100 599;
+  size-adjust: 102.75%;
+  ascent-override: 90.51%;
+  descent-override: 26.28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Yedek";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
+  font-weight: 600 1000;
+  size-adjust: 100.2%;
+  ascent-override: 92.81%;
+  descent-override: 26.95%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Yedek Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 599;
+  size-adjust: 103.5%;
+  ascent-override: 89.86%;
+  descent-override: 26.09%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Yedek Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 1000;
+  size-adjust: 105.8%;
+  ascent-override: 87.9%;
+  descent-override: 25.52%;
+  line-gap-override: 0%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--zemin);
+  color: var(--murekkep);
+  font-family: var(--yazi);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first last;
+}
+
+body {
+  margin: 0;
+  font-size: var(--govde);
+  font-weight: 400;
+  line-height: calc(var(--govde-satir) + var(--satir-ek));
+  font-optical-sizing: auto;
+  font-kerning: normal;
+}
+
+/* Yazı rolleri (bölüm 3 ölçeği) */
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--h1);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+h2 {
+  font-size: var(--h2);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.015em;
+}
+
+h3 {
+  font-size: var(--h3);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  max-inline-size: var(--olcu-govde);
+  text-wrap: pretty;
+}
+
+.spot {
+  max-inline-size: var(--olcu-spot);
+  font-size: var(--spot);
+  font-weight: 430;
+  line-height: 1.35;
+}
+
+caption,
+figcaption,
+.kunye-yazi {
+  font-size: var(--kunye);
+  font-weight: 450;
+  line-height: var(--kunye-satir);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+table,
+time,
+data {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+caption,
+th {
+  text-align: start;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--yazi-mono);
+  font-size: .9em;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+svg {
+  max-inline-size: 100%;
+}
+
+hr {
+  margin: 0;
+  border: 0;
+  border-block-start: 1px solid var(--cizgi);
+}
+
+[id] {
+  scroll-margin-block-start: var(--b24);
+}
+
+::selection {
+  background-color: var(--sari);
+  color: var(--sari-murekkep);
+}
+
+/* Bağlantı: alt çizgi mürekkebin %56'sı; fareyle üstüne gelince tam renk ve 2 px. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--sinir);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: text-decoration-color var(--sure-renk) ease, text-decoration-thickness var(--sure-renk) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Odak: 2 px düz çizgi, 3 px boşluk; zorlanmış renklerde de görünür. */
+:focus-visible {
+  outline: 2px solid var(--murekkep);
+  outline-offset: 3px;
+}
+
+/* Atlama bağlantısı: odaklanınca görünür, hareket etmez (klavye eylemi). Başlığın üstüne bindiği
+   için odak boşluğu zemin rengi kenarla doldurulur; alttaki imza boşluktan görünmez. */
+.atla {
+  position: absolute;
+  inset-block-start: var(--b12);
+  inset-inline-start: calc(var(--kenar) - 3px);
+  z-index: var(--k-atla);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: calc(var(--dokunma) + 6px);
+  padding: 11px 20px;
+  border: 3px solid var(--zemin);
+  border-radius: calc(var(--kose) + 3px);
+  outline-offset: 0;
+  background-clip: padding-box;
+  background-color: var(--dugme-zemin);
+  color: var(--dugme-yazi);
+  font-size: var(--dugme);
+  font-weight: 600;
+  line-height: var(--dugme-satir);
+  text-decoration: none;
+}
+
+.atla:not(:focus) {
+  clip-path: inset(50%);
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.gizli {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* İmza: "Burak Kaya" ve önünde -8° eğik 3x16 px çubuk. */
+.imza {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: var(--dokunma);
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+
+.imza::before {
+  content: "";
+  inline-size: 3px;
+  block-size: 16px;
+  background-color: currentColor;
+  transform: skewX(var(--egim));
+}
+
+/* Düğmeler: yükseklik >= 44 px, köşe 4 px; ok ya da ikon yok. */
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--b8);
+  min-block-size: var(--dokunma);
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--kose);
+  font: 600 var(--dugme) / var(--dugme-satir) var(--yazi);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--sure-basma) var(--e-cikis), background-color var(--sure-renk) ease, color var(--sure-renk) ease, border-color var(--sure-renk) ease;
+}
+
+.dugme:active {
+  transform: scale(.98);
+}
+
+.dugme-birincil {
+  background-color: var(--dugme-zemin);
+  color: var(--dugme-yazi);
+}
+
+.dugme-birincil:active {
+  background-color: color-mix(in srgb, var(--dugme-zemin) 86%, #fff);
+}
+
+.dugme-ikincil {
+  background-color: transparent;
+  border-color: var(--sinir);
+  color: var(--murekkep);
+}
+
+.dugme-ikincil:active {
+  border-color: var(--murekkep);
+}
+
+.dugme:disabled,
+.dugme[aria-disabled="true"] {
+  cursor: not-allowed;
+  transform: none;
+  background-color: transparent;
+  border-color: var(--sinir);
+  color: var(--ikincil);
+}
+
+/* Yerleşim: kap, 4/8/12 sütunlu ızgara, bölüm aralığı. Metin her zaman sola yaslı. */
+.kap {
+  padding-inline: var(--kenar);
+}
+
+.izgara {
+  display: grid;
+  grid-template-columns: repeat(var(--sutun), minmax(0, 1fr));
+  column-gap: var(--oluk);
+}
+
+.bolum {
+  padding-block: var(--bolum);
+}
+
+.yigin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--b24);
+}
+
+.sira {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--b12) var(--b16);
+}
+
+.sira-uc {
+  justify-content: space-between;
+}
+
+.ust {
+  position: relative;
+  z-index: var(--k-baslik);
+  padding-block: var(--b16);
+}
+
+.alt {
+  padding-block: var(--b24) var(--b48);
+  color: var(--ikincil);
+}
+
+/* Gece bölgesi: her temada koyu zemin, açık mürekkep (bölüm 3). */
+.gece {
+  background-color: var(--gece-zemin);
+  color: var(--murekkep);
+  line-height: calc(var(--govde-satir) + var(--satir-ek));
+}
+
+/* Sayfa geçişi: kökte 200 ms çapraz geçiş; hareket azaltmada geçiş yok. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--sure-acilis);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dugme:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .imza::before {
+    background-color: CanvasText;
+  }
+}
+
+@media print {
+  :root,
+  .gece {
+    color-scheme: light;
+  }
+
+  .atla,
+  .dugme,
+  button {
+    display: none !important;
+  }
+
+  .gece {
+    background-color: transparent;
+  }
+}

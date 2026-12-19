@@ -1,0 +1,44 @@
+{
+  "site": {
+    "ad": "Burak Kaya"
+  },
+  "dil": {
+    "karsiAd": "Türkçe",
+    "karsiAdUzun": "Türkçe"
+  },
+  "atla": "Skip to content",
+  "ana": {
+    "baslik": "Burak Kaya: a football management game and tools for Windows",
+    "aciklama": "TOUCHLINE 27 is a football management game that runs in the browser; TekTıkla and KolayKur are Windows tools that run from a single download. Releases, downloads and how they’re built.",
+    "h1": "I make a football management game and tools for Windows.",
+    "spot": "I’m Burak. TOUCHLINE 27 runs in the browser; TekTıkla and KolayKur run on Windows from a single download. I write the code together with AI; design, testing and releases are on me.",
+    "oyna": "Play in your browser",
+    "oynaNot": "No install; the first load is about {mb} MB.",
+    "indirmeler": "All downloads"
+  },
+  "bolum": {
+    "isler": "Work",
+    "indir": "Downloads and releases",
+    "hakkimda": "About",
+    "iletisim": "Contact"
+  },
+  "og": {
+    "alt": "A dark card with the Turkish line “Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.” beside a TOUCHLINE 27 match frame and TekTıkla screens."
+  },
+  "nf": {
+    "baslik": "Page not found",
+    "aciklama": "The page you’re looking for isn’t here. TOUCHLINE 27, TekTıkla and KolayKur are on the home page.",
+    "h1": "This page doesn’t exist.",
+    "oneri": "Were you looking for {proje}?",
+    "ana": "Home page"
+  },
+  "ada": {
+    "yukleniyor": "Loading",
+    "hata": "The figure couldn’t open. Reload the page or open the game in your browser.",
+    "hataBag": "Open the game in your browser"
+  },
+  "kunye": {
+    "telif": "© {yil} Burak Kaya.",
+    "derleme": "Built"
+  }
+}

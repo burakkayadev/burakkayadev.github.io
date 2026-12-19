@@ -19,9 +19,10 @@ import {
 } from '../betikler/derle.mjs';
 import {
   belirtecleriOku, kontrast, kontrastlariOlc, mp4Denetimi, SAYDAMLIK, satirIciBetikler, ustDuzeyBol, yaziTipiYukleme,
+  yedekAstari,
 } from '../betikler/dogrula.mjs';
 import { esc, ham, html } from '../kaynak/sablon/esc.mjs';
-import { bicimleyici, sozluk } from '../kaynak/sablon/yerlesim.mjs';
+import { ASTAR, bicimleyici, sozluk } from '../kaynak/sablon/yerlesim.mjs';
 
 const okuJson = async (yol) => JSON.parse(await readFile(join(KOK, yol), 'utf8'));
 
@@ -528,6 +529,53 @@ describe('derleme (derle.mjs)', () => {
     assert.match(bozuk(css, preloadsuz), /index\.html: font preload 0/);
     const stildenSonra = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(onYukleme(p.metin), '').replace('</head>', `${onYukleme(p.metin)}</head>`) }));
     assert.match(bozuk(css, stildenSonra), /index\.html: font preload stil dosyasından önce değil/);
+  });
+
+  test('yedek yüz astarı (L-2): her yerel yüze sınıf, her sayfada gövdenin ilk öğesi; bozulunca yakalanır', async () => {
+    // Firefox ilk yüz yüklenirken sonraki yerel yedekleri yüklemez; CI Firefox koşmadığı için
+    // gerilemeyi bu statik bekçi yakalar.
+    const d = await mkdtemp(join(tmpdir(), 'derle-astar-'));
+    geciciler.push(d);
+    const s = await derle({ cikti: d, sessiz: true });
+    const css = await readFile(join(d, s.cssYol.slice(1)), 'utf8');
+    const sayfalar = await Promise.all(['index.html', 'en/index.html', '404.html']
+      .map(async (yol) => ({ d: yol, metin: await readFile(join(d, yol), 'utf8') })));
+    assert.deepEqual(yedekAstari({ css, sayfalar }), []);
+    const yerelYuzler = [...css.matchAll(/@font-face\{[^}]*\}/g)].filter(([y]) => y.includes('src:local(') && !y.includes('url('));
+    assert.equal(yerelYuzler.length, 8);
+    assert.equal(ASTAR.length, yerelYuzler.length);
+    for (const { metin } of sayfalar) {
+      assert.match(metin, /<body>\n<div class="gizli astar" aria-hidden="true">(<span class="astar-[\w-]+"><\/span>){8}<\/div>\n<a class="atla" /);
+    }
+    assert.match(css, /\.astar\{pointer-events:none;-webkit-user-select:none;user-select:none\}/);
+    // Kalın yedek yüzlerin sonunda WebKit için aile adı; kalın Roboto'da yok (Android değişken Roboto).
+    assert.match(css, /font-family:Bricolage Yedek;src:local\(Arial Bold\),local\(Arial-BoldMT\),local\(Helvetica Bold\),local\(Helvetica-Bold\),local\(Liberation Sans Bold\),local\(LiberationSans-Bold\),local\(Arial\);font-weight:600 1000/);
+    assert.match(css, /font-family:Bricolage Yedek Roboto;src:local\(Roboto Bold\),local\(Roboto-Bold\);font-weight:600 1000/);
+
+    const bozuk = (yeniCss, yeniSayfalar = sayfalar) => yedekAstari({ css: yeniCss, sayfalar: yeniSayfalar }).join(' | ');
+    assert.match(bozuk(css.replace(/\.astar-kalin\{[^}]*\}/, '')), /yedek yüzün astar sınıfı yok: Bricolage Yedek 600-1000/);
+    assert.match(bozuk(css.replace('.astar-spot{font-family:Bricolage Yedek;font-weight:430}', '.astar-spot{font-family:Bricolage Yedek;font-weight:400}')),
+      /yedek yüzün astar sınıfı yok: Bricolage Yedek 421-599/);
+    assert.match(bozuk(css.replace('.astar-h1en-r{font-family:Bricolage Yedek H1 EN Roboto;', '.astar-h1en-r{font-family:Bricolage Yedek Roboto;')),
+      /yedek yüzün astar sınıfı yok: Bricolage Yedek H1 EN Roboto 600-1000/);
+    assert.match(bozuk(`${css}@font-face{font-family:Yeni Yedek;src:local(Arial);size-adjust:100%;ascent-override:90%;descent-override:26%}`),
+      /yedek yüzün astar sınıfı yok: Yeni Yedek 400-400/);
+    assert.match(bozuk(css.replace('.astar>span:before{content:"a"}', '')), /astar karakteri yok/);
+    assert.match(bozuk(css.replace(/(\.gizli\{[^}]*)clip-path:inset\(50%\)/, '$1')), /\.gizli görünmez değil/);
+
+    const kap = (metin) => /<div class="gizli astar"[^>]*>.*?<\/div>\n/.exec(metin)[0];
+    const astarsiz = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(kap(p.metin), '') }));
+    assert.match(bozuk(css, astarsiz), /index\.html: astar gövdenin ilk öğesi değil/);
+    const sonda = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(kap(p.metin), '').replace('</main>', `</main>\n${kap(p.metin)}`) }));
+    assert.match(bozuk(css, sonda), /en\/index\.html: astar gövdenin ilk öğesi değil/);
+    const acik = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(' aria-hidden="true"', '') }));
+    assert.match(bozuk(css, acik), /404\.html: astar aria-hidden="true" değil/);
+    const gorunur = sayfalar.map((p) => ({ ...p, metin: p.metin.replace('class="gizli astar"', 'class="astar"') }));
+    assert.match(bozuk(css, gorunur), /index\.html: astar \.gizli değil/);
+    const eksik = sayfalar.map((p) => ({ ...p, metin: p.metin.replace('<span class="astar-h1en"></span>', '') }));
+    assert.match(bozuk(css, eksik), /en\/index\.html: astarda yüz yok: Bricolage Yedek H1 EN 600-1000/);
+    const metinli = sayfalar.map((p) => ({ ...p, metin: p.metin.replace('<span class="astar-govde"></span>', '<span class="astar-govde">a</span>') }));
+    assert.match(bozuk(css, metinli), /index\.html: astarda boş <span class="astar-\*"> dışında içerik var/);
   });
 });
 

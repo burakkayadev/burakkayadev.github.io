@@ -9,6 +9,11 @@ export const SITE = Object.freeze({
   twitter: '@burakkayadev',
 });
 
+// Yedek yüz astarı (lider kararı L-2, temel.css '.astar'): her yerel yedek @font-face yüzü için
+// bir sınıf; gövdenin ilk öğesi olarak her sayfaya basılır. Yüz eklenirse buraya ve temel.css'e
+// sınıfı eklenir; eksiğini dogrula.mjs ('yedek yüz astarı (L-2)') hata sayar.
+export const ASTAR = Object.freeze(['govde', 'spot', 'kalin', 'h1en', 'govde-r', 'spot-r', 'kalin-r', 'h1en-r']);
+
 const YEREL = Object.freeze({ tr: 'tr-TR', en: 'en-GB' });
 const OG_YEREL = Object.freeze({ tr: 'tr_TR', en: 'en_GB' });
 // Tarih her makinede aynı günü göstersin diye sabit saat dilimi (CI UTC'de çalışır).
@@ -119,6 +124,7 @@ ${(s.jsonld ?? []).map((nesne) => html`<script type="application/ld+json">${ham(
 `)}${s.satirIci.spek ? html`<script type="speculationrules">${ham(s.satirIci.spek)}</script>
 ` : ''}</head>
 <body>
+<div class="gizli astar" aria-hidden="true">${ASTAR.map((a) => html`<span class="astar-${a}"></span>`)}</div>
 <a class="atla" href="#icerik">${s.atla}</a>
 ${s.govde}
 </body>

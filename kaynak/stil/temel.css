@@ -27,7 +27,12 @@
    gövde ölçeği metin genişliği oranıyla seçildi. Kalan ayrışmalar 680 px altında, 1-7 px'lik
    dar aralıklarda. Roboto değerleri Roboto 3 durağan kesimleriyle ölçüldü.
    ascent = .93 / size-adjust, descent = .27 / size-adjust (Bricolage hhea 930 / -270).
-   Liberation Sans ve Helvetica, Arial ile aynı genişliklerdedir. */
+   Liberation Sans ve Helvetica, Arial ile aynı genişliklerdedir.
+   local() adları motora göre farklı çözülür: Chrome ve Firefox tam adı ya da PostScript adını
+   eşler ("Arial Bold", "Arial-BoldMT"); Safari aile adını, bulamazsa PostScript adını; Windows'taki
+   WebKit yalnız aile adını, istenen ağırlıkla. Bu yüzden kalın yüzlerin sonunda local("Arial")
+   vardır: WebKit'te Arial ailesinin kalın kesimine çözülür; Chrome ve Firefox'ta öndeki kalın
+   adlardan biri hep bulunduğu için oraya inilmez (Arial olan her sistemde Arial Bold da var). */
 @font-face {
   font-family: "Bricolage Yedek";
   src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans");
@@ -50,7 +55,8 @@
 
 @font-face {
   font-family: "Bricolage Yedek";
-  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"),
+    local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arial");
   font-weight: 600 1000;
   size-adjust: 100.4%;
   ascent-override: 92.63%;
@@ -78,6 +84,9 @@
   line-gap-override: 0%;
 }
 
+/* Kalın Roboto yüzlerinin sonunda aile adı (local("Roboto")) yoktur: Android 12 ve sonrasında
+   Roboto değişken tek dosyadır; aile adı Chrome'da normal kesime eşlenir ve kalın metin ince
+   çizilirdi. Bu adlar bulunmazsa kalın metin sistemin kalın Roboto'suna düşer. */
 @font-face {
   font-family: "Bricolage Yedek Roboto";
   src: local("Roboto Bold"), local("Roboto-Bold");
@@ -91,7 +100,8 @@
 /* İngilizce H1 (760): Türkçe metinden ayrı ölçek; yalnız --yazi-h1 kullanır. */
 @font-face {
   font-family: "Bricolage Yedek H1 EN";
-  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"),
+    local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arial");
   font-weight: 600 1000;
   size-adjust: 100.1%;
   ascent-override: 92.91%;
@@ -314,6 +324,63 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Yedek yüz astarı (L-2). Firefox, yığındaki ilk yüz (web fontu) yüklenirken sonraki yerel
+   yedek yüzleri yüklemez ve genel yazı tipiyle çizer (760'ta Arial Black); web fontu gelince
+   yedekleri yükler ve yerleşim değişir. Astar her yerel yedek yüzü ilk yerleşimde bir karakterle
+   ister, yedekler web fontu beklenirken hazır olur. Gövdenin ilk öğesidir (yerlesim.mjs):
+   görünmez (.gizli), ekran okuyucuya kapalı (aria-hidden), odak ve fare almaz, seçilmez.
+   Karakter CSS içeriğidir; sayfa metnine, sayfada aramaya ve kopyaya girmez. Her yerel yedek
+   yüze, ağırlık aralığının içinde bir sınıf düşer; dogrula.mjs ve altyapi.test.mjs eksiğini
+   hata sayar. Sınıflar yalnız font-family ve font-weight taşır. */
+.astar {
+  pointer-events: none;
+  user-select: none;
+}
+
+.astar > span::before {
+  content: "a";
+}
+
+.astar-govde {
+  font-family: "Bricolage Yedek";
+  font-weight: 400;
+}
+
+.astar-spot {
+  font-family: "Bricolage Yedek";
+  font-weight: 430;
+}
+
+.astar-kalin {
+  font-family: "Bricolage Yedek";
+  font-weight: 760;
+}
+
+.astar-h1en {
+  font-family: "Bricolage Yedek H1 EN";
+  font-weight: 760;
+}
+
+.astar-govde-r {
+  font-family: "Bricolage Yedek Roboto";
+  font-weight: 400;
+}
+
+.astar-spot-r {
+  font-family: "Bricolage Yedek Roboto";
+  font-weight: 430;
+}
+
+.astar-kalin-r {
+  font-family: "Bricolage Yedek Roboto";
+  font-weight: 760;
+}
+
+.astar-h1en-r {
+  font-family: "Bricolage Yedek H1 EN Roboto";
+  font-weight: 760;
 }
 
 /* İmza: "Burak Kaya" ve önünde -8° eğik 3x16 px çubuk. */

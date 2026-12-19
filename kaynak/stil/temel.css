@@ -335,14 +335,20 @@ a {
 }
 
 /* Yedek yüz astarı (L-2). Firefox, yığındaki ilk yüz (web fontu) yüklenirken sonraki yerel
-   yedek yüzleri yüklemez ve genel yazı tipiyle çizer (Windows'ta 760'ta Arial Black); web
-   fontu gelince yedekleri yükler ve yerleşim değişir. Astar her yerel yedek yüzü ilk yerleşimde bir karakterle
-   ister, yedekler web fontu beklenirken hazır olur. Gövdenin ilk öğesidir (yerlesim.mjs):
-   görünmez (.gizli), ekran okuyucuya kapalı (aria-hidden), odak ve fare almaz, seçilmez.
-   Karakter CSS içeriğidir; sayfa metnine, sayfada aramaya ve kopyaya girmez. Her yerel yedek
-   yüze, ağırlık aralığının içinde bir sınıf düşer; dogrula.mjs ve altyapi.test.mjs eksiğini
-   hata sayar. Sınıflar yalnız font-family ve font-weight taşır. */
+   yedek yüzleri yüklemez ve genel yazı tipiyle çizer (Windows'ta 760'ta Arial Black); yedekler
+   sonra yüklenince yerleşim değişir. Astar her yerel yedek yüzü bir karakterle ister.
+   Gövdenin ilk öğesidir ve akış içindedir (yerlesim.mjs): Firefox ilk yerleşimde akıştaki
+   öğeleri belge sırasıyla, mutlak konumluları akıştan sonra dizer. Astar mutlak konumlu
+   olsaydı başlık ve metin ilk yerleşimde yine genel yazı tipiyle dizilirdi (ölçüldü: ilk
+   yerleşimde 36/36 bileşim, en çok 120,5 px). Yüksekliği 0, taşanı kırpılır; görünmez,
+   ekran okuyucuya kapalı (aria-hidden), odak ve fare almaz, seçilmez. Karakter CSS içeriğidir;
+   sayfa metnine, sayfada aramaya ve kopyaya girmez. Her yerel yedek yüze ağırlık aralığının
+   içinde bir sınıf düşer; sınıflar yalnız font-family ve font-weight taşır. dogrula.mjs ve
+   altyapi.test.mjs eksik sınıfı, mutlak konumu ve görünür astarı hata sayar. */
 .astar {
+  block-size: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   pointer-events: none;
   user-select: none;
 }

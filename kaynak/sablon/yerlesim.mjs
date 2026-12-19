@@ -10,8 +10,9 @@ export const SITE = Object.freeze({
 });
 
 // Yedek yüz astarı (lider kararı L-2, temel.css '.astar'): her yerel yedek @font-face yüzü için
-// bir sınıf; gövdenin ilk öğesi olarak her sayfaya basılır. Yüz eklenirse buraya ve temel.css'e
-// sınıfı eklenir; eksiğini dogrula.mjs ('yedek yüz astarı (L-2)') hata sayar.
+// bir sınıf; gövdenin ilk öğesi olarak, akış içinde (mutlak konumsuz) her sayfaya basılır. Yüz
+// eklenirse buraya ve temel.css'e sınıfı eklenir; eksiğini dogrula.mjs ('yedek yüz astarı (L-2)')
+// hata sayar.
 export const ASTAR = Object.freeze(['govde', 'spot', 'kalin', 'h1en', 'govde-r', 'spot-r', 'kalin-r', 'h1en-r']);
 
 const YEREL = Object.freeze({ tr: 'tr-TR', en: 'en-GB' });
@@ -124,7 +125,7 @@ ${(s.jsonld ?? []).map((nesne) => html`<script type="application/ld+json">${ham(
 `)}${s.satirIci.spek ? html`<script type="speculationrules">${ham(s.satirIci.spek)}</script>
 ` : ''}</head>
 <body>
-<div class="gizli astar" aria-hidden="true">${ASTAR.map((a) => html`<span class="astar-${a}"></span>`)}</div>
+<div class="astar" aria-hidden="true">${ASTAR.map((a) => html`<span class="astar-${a}"></span>`)}</div>
 <a class="atla" href="#icerik">${s.atla}</a>
 ${s.govde}
 </body>

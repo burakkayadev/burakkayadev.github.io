@@ -14,13 +14,15 @@
 //        Yedek yazı tipinin metrik eşlemesi (size-adjust, ascent-override, descent-override)
 //        korunur; swap ile geç değişim yoktur. Denetim: 'yazı tipi yükleme (L-2)'.
 //        Firefox, yığındaki ilk yüz (web fontu) yüklenirken sonraki yerel yedek yüzleri yüklemez
-//        ve genel yazı tipiyle çizer; font gelince yedeklere geçer ve yerleşim değişir. Bu yüzden
-//        her sayfada gövdenin ilk öğesi görünmez bir astardır: her yerel yedek yüzü ilk
-//        yerleşimde ister (temel.css '.astar', yerlesim.mjs ASTAR). Denetim: 'yedek yüz astarı
-//        (L-2)'. WebKit local() adını aile adı olarak çözdüğü için kalın yedek yüzlerin sonunda
-//        local("Arial") vardır (temel.css notu). Ölçüm: woff2 1,5 s geciktirilmişken 320-2560 px
-//        18 genişlikte, TR ve EN'de Chrome CLS 0; Firefox ve WebKit'te font gelmeden önce ve
-//        geldikten sonra bütün öğe kutuları aynı (fark 0 px).
+//        ve genel yazı tipiyle çizer; yedekler sonra yüklenince yerleşim değişir. Bu yüzden her
+//        sayfada gövdenin ilk öğesi, akış içinde, görünmez bir astardır: her yerel yedek yüzü ilk
+//        yerleşimde ister (temel.css '.astar', yerlesim.mjs ASTAR). Mutlak konumlu astar yetmez:
+//        Firefox onu akıştan sonra dizer, ilk yerleşim yine genel yazı tipiyle olur. Denetim:
+//        'yedek yüz astarı (L-2)'. Windows'taki WebKit local() adını aile adı olarak çözdüğü için
+//        kalın yedek yüzlerin sonunda local("Arial") vardır (temel.css notu). Ölçüm: woff2 1,5 s
+//        geciktirilmişken 320-2560 px 18 genişlikte, TR ve EN'de Chrome CLS 0; Firefox ve
+//        WebKit'te ilk yerleşimdeki (DOMContentLoaded) ve 650 ms'deki öğe kutuları, font geldikten
+//        sonrakilerle aynı (fark 0 px).
 //   L-3a --sinir mürekkebin %56'sı. Şartnamedeki %55 kendi eşiğiyle çelişiyor: bu betiğin
 //        ölçümüyle %55'te sınır / sarı 3,42 (< 3,46). Denetim: 'belirteç hex değerleri' tam %56
 //        ister; eşikler 'kontrast (kabul: 9 eşik)' denetiminde.
@@ -265,11 +267,13 @@ function agirlikAraligi(deger) {
 /**
  * Yedek yüz astarı (lider kararı L-2, Firefox). css: derlenmiş CSS; sayfalar: [{ d, metin }].
  * Firefox yığındaki ilk yüz (web fontu) yüklenirken sonraki yerel yedek yüzleri yüklemez; astar
- * her yerel yüzü ilk yerleşimde ister (temel.css '.astar'). Hata listesi döner (boşsa tamam):
- * her yerel yedek @font-face yüzü için font-family'si o aile, font-weight'i yüzün aralığında bir
- * .astar-* sınıfı; '.astar > span::before' içeriği; .gizli görünmez (absolute, clip-path);
- * her sayfada gövdenin ilk öğesi aria-hidden="true", .gizli ve .astar taşıyan kap ve içinde
- * yalnız boş <span class="astar-*">, her yerel yüz için en az biri.
+ * her yerel yüzü ilk yerleşimde ister (temel.css '.astar'). Firefox mutlak konumlu öğeleri akıştan
+ * sonra dizdiği için astar akış içinde olmalıdır. Hata listesi döner (boşsa tamam): her yerel
+ * yedek @font-face yüzü için font-family'si o aile, font-weight'i yüzün aralığında bir .astar-*
+ * sınıfı; '.astar > span::before' içeriği; .astar görünmez ve akışta (block-size 0, overflow
+ * hidden ya da clip; position absolute/fixed, display none, visibility hidden, content-visibility
+ * yok); her sayfada gövdenin ilk öğesi aria-hidden="true" ve .astar taşıyan kap (sınıflarından
+ * hiçbiri mutlak konum vermez), içinde yalnız boş <span class="astar-*">, her yerel yüz için biri.
  */
 export function yedekAstari({ css, sayfalar }) {
   const hatalar = [];
@@ -280,12 +284,15 @@ export function yedekAstari({ css, sayfalar }) {
   if (!yuzler.length) hatalar.push('yerel yedek @font-face yok');
 
   const siniflar = new Map();
+  const konum = new Map();
   let karakter = false;
-  let gizli = false;
+  let kapBlok = null;
   for (const [, seciciler, blok] of css.replace(/@font-face\s*\{[^}]*\}/g, '').matchAll(/([^{}@;]+)\{([^{}]*)\}/g)) {
     for (const secici of ustDuzeyBol(seciciler).map((s) => s.replace(/\s+/g, '').replace('::', ':'))) {
       if (secici === '.astar>span:before' && /^(["'])[^"']+\1$/.test(bildirimDegeri(blok, 'content') ?? '')) karakter = true;
-      if (secici === '.gizli' && bildirimDegeri(blok, 'position') === 'absolute' && bildirimDegeri(blok, 'clip-path') === 'inset(50%)') gizli = true;
+      if (secici === '.astar') kapBlok = `${kapBlok ?? ''};${blok}`;
+      const basit = /^\.([\w-]+)$/.exec(secici)?.[1];
+      if (basit && bildirimDegeri(blok, 'position') !== null) konum.set(basit, bildirimDegeri(blok, 'position'));
       const sinif = /^\.(astar-[\w-]+)$/.exec(secici)?.[1];
       if (sinif) {
         const onceki = siniflar.get(sinif) ?? {};
@@ -296,7 +303,14 @@ export function yedekAstari({ css, sayfalar }) {
     }
   }
   if (!karakter) hatalar.push('astar karakteri yok (.astar > span::before content)');
-  if (!gizli) hatalar.push('.gizli görünmez değil (position: absolute ve clip-path: inset(50%) bekleniyor)');
+  const kapDegeri = (ozellik) => (kapBlok === null ? null : bildirimDegeri(kapBlok, ozellik));
+  if (!/^0(px)?$/.test(kapDegeri('block-size') ?? kapDegeri('height') ?? '') || !/^(hidden|clip)$/.test(kapDegeri('overflow') ?? '')) {
+    hatalar.push('.astar görünmez değil (block-size: 0 ve overflow: hidden bekleniyor)');
+  }
+  if (/^(absolute|fixed)$/.test(kapDegeri('position') ?? '')) hatalar.push(`.astar akışta değil (position: ${kapDegeri('position')})`);
+  if (kapDegeri('display') === 'none' || kapDegeri('visibility') === 'hidden' || kapDegeri('content-visibility') !== null) {
+    hatalar.push('.astar dizilmiyor (display: none, visibility: hidden ya da content-visibility)');
+  }
   const karsilayan = new Map(yuzler.map((y) => [y, [...siniflar].filter(([, s]) => s.aile === y.aile && y.aralik
     && Number.isFinite(s.agirlik) && s.agirlik >= y.aralik[0] && s.agirlik <= y.aralik[1]).map(([sinif]) => sinif)]));
   for (const [y, liste] of karsilayan) if (!liste.length) hatalar.push(`yedek yüzün astar sınıfı yok: ${ad(y)}`);
@@ -310,7 +324,8 @@ export function yedekAstari({ css, sayfalar }) {
       continue;
     }
     if (oz['aria-hidden'] !== 'true') hatalar.push(`${d}: astar aria-hidden="true" değil`);
-    if (!sinifListesi.includes('gizli')) hatalar.push(`${d}: astar .gizli değil`);
+    const mutlak = sinifListesi.filter((c) => /^(absolute|fixed)$/.test(konum.get(c) ?? ''));
+    if (mutlak.length) hatalar.push(`${d}: astar akışta değil (.${mutlak.join(', .')} mutlak konum veriyor)`);
     const ogeler = [...kap[2].matchAll(/<span class="(astar-[\w-]+)"><\/span>/g)].map((m) => m[1]);
     if (kap[2].replace(/<span class="astar-[\w-]+"><\/span>/g, '').trim()) hatalar.push(`${d}: astarda boş <span class="astar-*"> dışında içerik var`);
     for (const [y, liste] of karsilayan) {
@@ -681,7 +696,7 @@ export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
   const astar = yedekAstari({ css: cssMetin, sayfalar: sayfaBetikleri });
   const yerelYuz = [...cssMetin.matchAll(/@font-face\s*\{([^}]*)\}/g)].filter((m) => /src:\s*local\(/.test(m[1]) && !/url\(/.test(m[1])).length;
   kaydet('yedek yüz astarı (L-2)', astar.length === 0, astar.join('; ')
-    || `${yerelYuz} yerel yedek yüzün her biri için .astar-* sınıfı (aile ve ağırlık aralığı eşleşiyor); ${htmller.length} sayfada gövdenin ilk öğesi aria-hidden, .gizli astar`);
+    || `${yerelYuz} yerel yedek yüzün her biri için .astar-* sınıfı (aile ve ağırlık aralığı eşleşiyor); ${htmller.length} sayfada gövdenin ilk öğesi aria-hidden, akış içinde, görünmez astar`);
 
   return sonuclar;
 }

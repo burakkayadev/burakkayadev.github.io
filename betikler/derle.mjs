@@ -23,7 +23,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
@@ -39,6 +39,39 @@ import { cspMetni, headersMetni, ozet } from './basliklar.mjs';
 
 export const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const KAYNAK = join(KOK, 'kaynak');
+
+/**
+ * Sürüm aralığı denetimi: "26.15.1" gibi bir sürüm, ">=26.13.0 <27" gibi boşlukla ayrılmış
+ * koşulların hepsini sağlıyor mu? Eksik alt sürüm 0 sayılır; okunamayan aralık hata verir.
+ */
+export function surumAraligindaMi(surum, aralik) {
+  const sayilar = (metin) => {
+    const m = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[-+].*)?$/.exec(metin);
+    if (!m) throw new Error(`Sürüm okunamadı: "${metin}"`);
+    return [Number(m[1]), Number(m[2] ?? 0), Number(m[3] ?? 0)];
+  };
+  const fark = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+  const surumSayilari = sayilar(surum);
+  const kosullar = String(aralik ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!kosullar.length) throw new Error(`Sürüm aralığı okunamadı: "${aralik}"`);
+  return kosullar.every((kosul) => {
+    const m = /^(>=|<=|>|<|=)?(.+)$/.exec(kosul);
+    const d = fark(surumSayilari, sayilar(m[2]));
+    if (m[1] === '>=') return d >= 0;
+    if (m[1] === '>') return d > 0;
+    if (m[1] === '<=') return d <= 0;
+    if (m[1] === '<') return d < 0;
+    return d === 0;
+  });
+}
+
+// Node.js sürümü: package.json engines.node tek kaynaktır; npm bu alanı zorlamaz. Bu modülü içe
+// aktaran her betik (derle, dogrula, sınamalar) desteklenmeyen sürümde burada açık hatayla durur;
+// eski Node'da import.meta.main tanımsız olduğu için betik sessizce 0 ile çıkmaz.
+export const NODE_ARALIGI = JSON.parse(readFileSync(join(KOK, 'package.json'), 'utf8')).engines?.node;
+if (!surumAraligindaMi(process.versions.node, NODE_ARALIGI)) {
+  throw new Error(`Node.js ${process.versions.node} desteklenmiyor: package.json engines.node "${NODE_ARALIGI}" istiyor. .nvmrc'deki sürümü kurun (nvm install, nvm use).`);
+}
 
 // Hedef tarayıcılar, CSS ve JS için aynı: Chrome/Edge 111, Firefox 113, Safari 16.4.
 export const HEDEF_CSS = Object.freeze({ chrome: 111 << 16, firefox: 113 << 16, safari: (16 << 16) | (4 << 8) });
@@ -146,7 +179,7 @@ const ISKELET = {
       baslik: t('ana.baslik'),
       aciklama: t('ana.aciklama'),
       govde: html`<header class="ust kap">
-<div class="sira sira-uc"><a class="imza" href="${karsi[dil]}">${t('site.ad')}</a><a href="${karsi[obur]}" hreflang="${obur}" lang="${obur}">${t('dil.karsiAd')}</a></div>
+<div class="sira sira-uc"><a class="imza" href="${karsi[dil]}">${t('site.ad')}</a><a class="dokunma" href="${karsi[obur]}" hreflang="${obur}" lang="${obur}">${t('dil.karsiAd')}</a></div>
 </header>
 <main id="icerik" class="kap bolum yigin">
 <h1>${t('ana.h1')}</h1>
@@ -177,19 +210,41 @@ ${kunye(ctx)}`,
 // --- Derleme adımları --------------------------------------------------------------------
 
 /**
+ * Karşılaştırma için kanonik yol: var olan en derin üst klasör gerçek yoluna çevrilir, kalan
+ * parçalar eklenir. Windows'ta 8.3 kısa adlar (C:\Users\BURAKK~1, os.tmpdir() böyle dönebilir),
+ * bağlantılar ve harf farkı karşılaştırmayı bozmaz.
+ */
+function gercekYol(yol) {
+  const kalan = [];
+  let ust = resolve(yol);
+  while (!existsSync(ust) && dirname(ust) !== ust) {
+    kalan.unshift(basename(ust));
+    ust = dirname(ust);
+  }
+  let tam;
+  try {
+    tam = join(realpathSync.native(ust), ...kalan);
+  } catch {
+    tam = resolve(yol);
+  }
+  return process.platform === 'win32' ? tam.toLowerCase() : tam;
+}
+
+/**
  * Çıktı klasörü derlemede silinir; bu yüzden yalnız dist/ ya da işletim sisteminin geçici klasörü
  * altında, depoyla kesişmeyen bir klasör olabilir. Depo geçici klasördeyse (CI, WSL) depo kökü ve
- * onu içeren klasörler de reddedilir.
+ * onu içeren klasörler de reddedilir. Yollar gerçek yollarıyla karşılaştırılır.
  */
 export function ciktiyiDogrula(cikti) {
-  const hedef = resolve(cikti);
+  const hedef = gercekYol(cikti);
+  const kok = gercekYol(KOK);
   const icinde = (ust, alt) => {
-    const yol = relative(resolve(ust), resolve(alt));
+    const yol = relative(ust, alt);
     return yol !== '' && !yol.startsWith('..') && !isAbsolute(yol);
   };
-  if (hedef === join(KOK, 'dist')) return;
-  const uygun = icinde(tmpdir(), hedef) && hedef !== KOK && !icinde(hedef, KOK) && !icinde(KOK, hedef);
-  if (!uygun) throw new Error(`Çıktı klasörü yalnız dist/ ya da depo dışında, geçici klasör altında olabilir: ${hedef}`);
+  if (hedef === join(kok, 'dist')) return;
+  const uygun = icinde(gercekYol(tmpdir()), hedef) && hedef !== kok && !icinde(hedef, kok) && !icinde(kok, hedef);
+  if (!uygun) throw new Error(`Çıktı klasörü yalnız dist/ ya da depo dışında, geçici klasör altında olabilir: ${resolve(cikti)}`);
 }
 
 async function yaz(cikti, yol, icerik) {

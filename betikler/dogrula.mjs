@@ -15,6 +15,8 @@ import { brotliCompressSync, constants as zlibSabit } from 'node:zlib';
 import { HtmlValidate } from 'html-validate';
 
 import { cspMetni, EK_BASLIKLAR, etkinBasliklar, headersCoz, ONBELLEK, ozet } from './basliklar.mjs';
+// derle.mjs içe aktarılırken Node sürümü package.json engines.node'a göre denetlenir;
+// desteklenmeyen sürümde bu betik de açık hatayla 1 döner (aşağıdaki import.meta.main'e varmadan).
 import { KOK } from './derle.mjs';
 
 const SITE = 'https://burakkayadev.com';
@@ -160,6 +162,20 @@ function anaRef() {
     if (spawnSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: KOK }).status === 0) return ref;
   }
   throw new Error('main ya da origin/main bulunamadı (CI: actions/checkout fetch-depth: 0)');
+}
+
+/**
+ * media/*.mp4 korunuyor mu: HEAD'deki adlar ve sayı ana daldakiyle aynı, hepsi diskte var.
+ * ana, head: depo yolları (media/...); eksik: HEAD'de olup diskte bulunmayanlar.
+ */
+export function mp4Denetimi({ ref, ana, head, eksik }) {
+  const ad = (d) => posix.basename(d);
+  const ayni = JSON.stringify([...ana].sort()) === JSON.stringify([...head].sort());
+  const fark = ayni ? '' : ` (yalnız ${ref}: ${ana.filter((d) => !head.includes(d)).map(ad).join(', ') || '-'}; yalnız HEAD: ${head.filter((d) => !ana.includes(d)).map(ad).join(', ') || '-'})`;
+  return {
+    tamam: ayni && eksik.length === 0,
+    ayrinti: `${head.length} dosya (${head.map(ad).join(', ')}); ${ref} ile ad ve sayı ${ayni ? 'aynı' : `FARKLI${fark}`}; diskte ${eksik.length ? `EKSİK: ${eksik.map(ad).join(', ')}` : 'hepsi var'}`,
+  };
 }
 
 // --- Renk ve kontrast ------------------------------------------------------------------------
@@ -472,11 +488,9 @@ export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
     kaydet('.well-known/assetlinks.json', anaOzet === headOzet && agacTemiz,
       `sha256 HEAD ${headOzet.slice(0, 16)}… ${anaOzet === headOzet ? '=' : '≠'} ${ref} ${anaOzet.slice(0, 16)}…; çalışma ağacı ${agacTemiz ? 'değişmemiş' : 'DEĞİŞMİŞ'}`);
     const mp4 = (r) => git('ls-tree', '-r', '--name-only', r, '--', 'media').toString('utf8').split('\n').filter((d) => d.endsWith('.mp4'));
-    const anaMp4 = mp4(ref);
     const headMp4 = mp4('HEAD');
-    const diskteVar = headMp4.every((d) => existsSync(join(KOK, d)));
-    kaydet('media/*.mp4', JSON.stringify(anaMp4) === JSON.stringify(headMp4) && diskteVar,
-      `${headMp4.length} dosya (${headMp4.map((d) => posix.basename(d)).join(', ')}), ${ref} ile ad ve sayı ${JSON.stringify(anaMp4) === JSON.stringify(headMp4) ? 'aynı' : 'FARKLI'}`);
+    const m = mp4Denetimi({ ref, ana: mp4(ref), head: headMp4, eksik: headMp4.filter((d) => !existsSync(join(KOK, d))) });
+    kaydet('media/*.mp4', m.tamam, m.ayrinti);
     const eskiVar = ESKI_YAYIN.every((d) => existsSync(join(KOK, d)));
     const eskiAyni = spawnSync('git', ['diff', '--quiet', ref, 'HEAD', '--', ...ESKI_YAYIN], { cwd: KOK }).status === 0
       && git('status', '--porcelain', '--', ...ESKI_YAYIN).length === 0;

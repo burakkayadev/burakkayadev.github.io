@@ -16,6 +16,7 @@
 
   /* Yazı */
   --yazi: "Bricolage Site", "Bricolage Yedek", "Bricolage Yedek Roboto", sans-serif;
+  --yazi-h1: var(--yazi);                             /* İngilizcede ayrı yedek ölçeği, aşağıda */
   --yazi-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --h1: clamp(2.5rem, 1.25rem + 3.75vw, 5.5rem);      /* 40 / 68 / 88 */
   --h2: clamp(1.75rem, 1.25rem + 2vw, 3.5rem);        /* 28 / 46 / 56 */
@@ -27,10 +28,14 @@
   --kunye-satir: 1.4286;
   --dugme: 1rem;                                      /* 16 / 20 */
   --dugme-satir: 1.25;
-  /* Satır ölçüsü: 66ch ve 44ch, Bricolage'ın "0" genişliğiyle (.648 em) em'e çevrilmiş. ch yedek
-     yazı tipinde başka genişliğe döner ve font yüklenince satır sayısı değişir; em değişmez. */
-  --olcu-govde: 42.8em;
-  --olcu-spot: 28.4em;
+  /* Satır ölçüsü: en çok 66ch ve 44ch, em'e çevrilmiş. ch yedek yazı tipinde başka genişliğe
+     döner ve font yüklenince satır sayısı değişir; em değişmez. Bricolage'da ch opsz ile
+     daralır (Chrome ölçümü): gövde 400, 17-20 px'te 66ch = 42.83-42.70em; spot 430, 20-28 px'te
+     44ch = 28.51-28.25em. Spot 27.8em: EN spot web fontunda 3 satıra ancak 28.24-28.47em ile
+     sığıyor (opsz'ye göre); ölçü bu aralıkta kalırsa satır sayısı boyutla değişir ve yedek
+     yazı tipi bunu izleyemez. 27.8em'de TR 3, EN 4 satır her boyutta sabit (pay en az %1,3). */
+  --olcu-govde: 42.6em;
+  --olcu-spot: 27.8em;
 
   /* Izgara: <768 4 sütun, 768-1279 8, >=1280 12 */
   --sutun: 4;
@@ -96,6 +101,11 @@
     --govde: 1.25rem;         /* 20 / 32 */
     --govde-satir: 1.6;
   }
+}
+
+/* İngilizce H1'in yedek yazı tipi ölçeği Türkçeden ayrıdır (temel.css, "Bricolage Yedek H1 EN"). */
+:where(:lang(en)) {
+  --yazi-h1: "Bricolage Site", "Bricolage Yedek H1 EN", "Bricolage Yedek H1 EN Roboto", sans-serif;
 }
 
 /* Tema: sistem tercihi izlenir; baş betiği kayıtlı seçimi data-tema ile ilk boyamadan önce yazar. */

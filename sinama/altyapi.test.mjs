@@ -1,7 +1,9 @@
 // Altyapı birim sınamaları: node --test "sinama/*.test.mjs" (npm test).
 
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { readFileSync, realpathSync } from 'node:fs';
 import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
@@ -12,10 +14,11 @@ import {
   cspMetni, etkinBasliklar, headersCoz, headersMetni, KALICI_YOLLAR, ONBELLEK, ozet,
 } from '../betikler/basliklar.mjs';
 import {
-  adalariKur, basBetigiDerle, ciktiyiDogrula, derle, KOK, modulGirisi, SAYFALAR, spekKurallari,
+  adalariKur, basBetigiDerle, ciktiyiDogrula, derle, KOK, modulGirisi, NODE_ARALIGI, SAYFALAR, spekKurallari,
+  surumAraligindaMi,
 } from '../betikler/derle.mjs';
 import {
-  kontrast, kontrastlariOlc, satirIciBetikler, ustDuzeyBol,
+  kontrast, kontrastlariOlc, mp4Denetimi, satirIciBetikler, ustDuzeyBol,
 } from '../betikler/dogrula.mjs';
 import { esc, ham, html } from '../kaynak/sablon/esc.mjs';
 import { bicimleyici, sozluk } from '../kaynak/sablon/yerlesim.mjs';
@@ -132,7 +135,9 @@ describe('güvenlik başlıkları (basliklar.mjs)', () => {
 describe('baş betiği (kaynak/ada/bas.js)', async () => {
   const kod = await basBetigiDerle();
 
-  function calistir({ lang = 'tr', karsi = '/en/', search = '', hash = '', depo = {}, depoHatasi = false } = {}) {
+  const KOKEN = 'https://burakkayadev.com';
+
+  function calistir({ lang = 'tr', karsi = '/en/', search = '', hash = '', depo = {}, depoHatasi = false, referrer = '' } = {}) {
     const yonlendirme = [];
     const siniflar = new Set();
     const kok = { lang, dataset: karsi ? { karsi } : {}, classList: { add: (s) => siniflar.add(s) } };
@@ -144,13 +149,32 @@ describe('baş betiği (kaynak/ada/bas.js)', async () => {
       },
     });
     vm.runInNewContext(kod, {
-      document: { documentElement: kok },
-      location: { search, hash, replace: (u) => yonlendirme.push(u) },
+      document: { documentElement: kok, referrer },
+      location: { origin: KOKEN, search, hash, replace: (u) => yonlendirme.push(u) },
       navigator: { language: 'en-US' },
       URLSearchParams,
       window: pencere,
     });
     return { kok, siniflar, yonlendirme };
+  }
+
+  // Tarayıcı benzetimi: adresi açar, baş betiğinin yönlendirmelerini (location.replace) izler.
+  // Yönlendirmeden sonra referrer, yönlendiren sayfanın adresidir (aynı kök).
+  const SAYFA = { '/': { lang: 'tr', karsi: '/en/' }, '/en/': { lang: 'en', karsi: '/' } };
+  function gezin(adres, { depo = {}, referrer = '' } = {}) {
+    const adresler = [adres];
+    let simdiki = new URL(adres, KOKEN);
+    let onceki = referrer;
+    for (let adim = 0; adim < 4; adim++) {
+      const sayfa = SAYFA[simdiki.pathname];
+      const { yonlendirme } = calistir({ ...sayfa, search: simdiki.search, hash: simdiki.hash, depo, referrer: onceki });
+      assert.ok(yonlendirme.length <= 1, `tek sayfada birden çok yönlendirme: ${yonlendirme}`);
+      if (!yonlendirme.length) return { adresler, yonlendirmeSayisi: adresler.length - 1, dil: sayfa.lang, son: simdiki };
+      onceki = simdiki.href;
+      simdiki = new URL(yonlendirme[0], simdiki);
+      adresler.push(`${simdiki.pathname}${simdiki.search}${simdiki.hash}`);
+    }
+    assert.fail(`yönlendirme döngüsü: ${adresler.join(' -> ')}`);
   }
 
   test('küçültülmüş hali 600 bayt bütçesinde ve satır içi yazılabilir', () => {
@@ -171,20 +195,57 @@ describe('baş betiği (kaynak/ada/bas.js)', async () => {
     assert.deepEqual(s.yonlendirme, []);
   });
 
-  test('?lang=en TR sayfasından /en/ karşılığına, çapa korunarak', () => {
-    assert.deepEqual(calistir({ search: '?lang=en', hash: '#tl' }).yonlendirme, ['/en/#tl']);
+  test('?lang=en TR sayfasından /en/ karşılığına; sorgu ve çapa taşınır', () => {
+    assert.deepEqual(calistir({ search: '?lang=en', hash: '#tl' }).yonlendirme, ['/en/?lang=en#tl']);
+    assert.deepEqual(calistir({ search: '?utm_source=x&lang=en' }).yonlendirme, ['/en/?utm_source=x&lang=en']);
   });
 
-  test('daha önce EN seçen ziyaretçi kökten /en/e; tarayıcı dili okunmaz', () => {
+  test('daha önce EN seçen ziyaretçi dışarıdan girişte kökten /en/e; tarayıcı dili okunmaz', () => {
     assert.deepEqual(calistir({ depo: { dil: 'en' }, hash: '#contact' }).yonlendirme, ['/en/#contact']);
+    assert.deepEqual(calistir({ depo: { dil: 'en' }, referrer: 'https://www.google.com/' }).yonlendirme, ['/en/']);
     assert.deepEqual(calistir().yonlendirme, []);
   });
 
   test('açık ?lang=tr kayıtlı tercihi ezer; EN sayfası TR tercihine göre yönlenmez', () => {
     assert.deepEqual(calistir({ search: '?lang=tr', depo: { dil: 'en' } }).yonlendirme, []);
     assert.deepEqual(calistir({ lang: 'en', karsi: '/', depo: { dil: 'tr' } }).yonlendirme, []);
-    assert.deepEqual(calistir({ lang: 'en', karsi: '/', search: '?lang=tr' }).yonlendirme, ['/']);
+    assert.deepEqual(calistir({ lang: 'en', karsi: '/', search: '?lang=tr' }).yonlendirme, ['/?lang=tr']);
     assert.deepEqual(calistir({ lang: 'en', karsi: '/', search: '?lang=en' }).yonlendirme, []);
+  });
+
+  test('/en/?lang=tr + kayıtlı en: tek yönlendirmeyle TR sayfasında biter', () => {
+    const g = gezin('/en/?lang=tr#tl', { depo: { dil: 'en' } });
+    assert.deepEqual(g.adresler, ['/en/?lang=tr#tl', '/?lang=tr#tl']);
+    assert.equal(g.yonlendirmeSayisi, 1);
+    assert.equal(g.dil, 'tr');
+    // Dışarıdan gelen bağlantıda da (referrer başka kök) aynı sonuç.
+    const d = gezin('/en/?lang=tr#tl', { depo: { dil: 'en' }, referrer: 'https://github.com/burakkayadev' });
+    assert.equal(d.yonlendirmeSayisi, 1);
+    assert.equal(d.dil, 'tr');
+  });
+
+  test('/?lang=en + kayıtlı tr: tek yönlendirmeyle EN sayfasında biter', () => {
+    const g = gezin('/?lang=en#kk', { depo: { dil: 'tr' } });
+    assert.deepEqual(g.adresler, ['/?lang=en#kk', '/en/?lang=en#kk']);
+    assert.equal(g.yonlendirmeSayisi, 1);
+    assert.equal(g.dil, 'en');
+    // Açık seçim olmadan dil zaten doğruysa yönlendirme yok.
+    assert.equal(gezin('/?lang=tr', { depo: { dil: 'en' } }).yonlendirmeSayisi, 0);
+    assert.equal(gezin('/en/?lang=en', { depo: { dil: 'tr' } }).yonlendirmeSayisi, 0);
+  });
+
+  test('site içi gezinme kayıtlı EN tercihine geri yönlendirilmez (dil bağlantısıyla Türkçeye geçiş)', () => {
+    const icten = gezin('/#about', { depo: { dil: 'en' }, referrer: `${KOKEN}/en/#about` });
+    assert.equal(icten.yonlendirmeSayisi, 0);
+    assert.equal(icten.dil, 'tr');
+    // Kökü taklit eden başka alan adı site içi sayılmaz.
+    assert.equal(gezin('/', { depo: { dil: 'en' }, referrer: 'https://burakkayadev.com.example.net/' }).dil, 'en');
+    assert.equal(gezin('/', { depo: { dil: 'en' }, referrer: 'https://burakkayadev.github.io/' }).dil, 'en');
+  });
+
+  test('localStorage hiç okunamazken ?lang yine tek yönlendirmeyle çalışır', () => {
+    const { yonlendirme } = calistir({ lang: 'en', karsi: '/', search: '?lang=tr', depoHatasi: true });
+    assert.deepEqual(yonlendirme, ['/?lang=tr']);
   });
 
   test('karşılığı olmayan sayfa (404) yönlendirmez', () => {
@@ -373,6 +434,43 @@ describe('derleme (derle.mjs)', () => {
     assert.doesNotThrow(() => ciktiyiDogrula(join(tmpdir(), 'derle-x')));
   });
 
+  test('çıktı koruması gerçek yolla karşılaştırır: kısa (8.3) ya da uzun geçici yol, harf farkı', () => {
+    // Windows'ta os.tmpdir() kısa ad dönebilir (C:\Users\BURAKK~1\...); uzun hali de kabul.
+    assert.doesNotThrow(() => ciktiyiDogrula(join(realpathSync.native(tmpdir()), 'derle-x')));
+    if (process.platform === 'win32') {
+      assert.doesNotThrow(() => ciktiyiDogrula(join(tmpdir().toUpperCase(), 'derle-x')));
+      assert.throws(() => ciktiyiDogrula(KOK.toUpperCase()), /Çıktı klasörü/);
+      assert.throws(() => ciktiyiDogrula(join(KOK.toLowerCase(), 'kaynak')), /Çıktı klasörü/);
+    }
+  });
+
+  test('Node sürüm aralığı: package.json engines.node tek kaynak, .nvmrc aralıkta', () => {
+    const paket = JSON.parse(readFileSync(join(KOK, 'package.json'), 'utf8'));
+    assert.equal(NODE_ARALIGI, paket.engines.node);
+    assert.equal(surumAraligindaMi(readFileSync(join(KOK, '.nvmrc'), 'utf8').trim(), NODE_ARALIGI), true);
+    assert.equal(surumAraligindaMi(process.versions.node, NODE_ARALIGI), true);
+    assert.equal(surumAraligindaMi('26.13.0', '>=26.13.0 <27'), true);
+    assert.equal(surumAraligindaMi('v26.15.1', '>=26.13.0 <27'), true);
+    assert.equal(surumAraligindaMi('26.12.9', '>=26.13.0 <27'), false);
+    assert.equal(surumAraligindaMi('27.0.0', '>=26.13.0 <27'), false);
+    assert.equal(surumAraligindaMi('27.0.0-pre', '>=26.13.0 <27'), false);
+    assert.equal(surumAraligindaMi('22.17.1', '>=26.13.0 <27'), false);
+    assert.throws(() => surumAraligindaMi('26.1.0', ''), /aralığı okunamadı/);
+    assert.throws(() => surumAraligindaMi('x', '>=1'), /Sürüm okunamadı/);
+  });
+
+  test('desteklenmeyen Node sürümünde derle ve dogrula açık hatayla 1 döner (sessizce 0 değil)', async () => {
+    const gecici = await mkdtemp(join(tmpdir(), 'derle-surum-'));
+    geciciler.push(gecici);
+    // import.meta.main 24.2'den eski Node'da tanımsızdır; eski sürüm process.versions ile taklit edilir.
+    const eski = `data:text/javascript,${encodeURIComponent("Object.defineProperty(process, 'versions', { value: { ...process.versions, node: '22.17.1' } });")}`;
+    for (const [betik, arg] of [['derle.mjs', '--cikti'], ['dogrula.mjs', '--dist']]) {
+      const r = spawnSync(process.execPath, ['--import', eski, join(KOK, 'betikler', betik), arg, gecici], { cwd: KOK, encoding: 'utf8' });
+      assert.equal(r.status, 1, `${betik}: ${r.stdout}${r.stderr}`);
+      assert.match(r.stderr, /Node\.js 22\.17\.1 desteklenmiyor: package\.json engines\.node/);
+    }
+  });
+
   test('aynı girdi aynı çıktıyı verir; gerekli dosyalar ve CSP özeti tutarlı', async () => {
     const a = await mkdtemp(join(tmpdir(), 'derle-a-'));
     const b = await mkdtemp(join(tmpdir(), 'derle-b-'));
@@ -392,6 +490,11 @@ describe('derleme (derle.mjs)', () => {
     assert.doesNotMatch(ana, /frame-ancestors|\?v=|unsafe-inline/);
     assert.match(ana, /<html lang="tr" data-karsi="\/en\/">/);
     assert.match(ana, /hreflang="x-default" href="https:\/\/burakkayadev\.com\/en\/"/);
+    // İskelet başlığındaki dil bağlantısı 44x44 dokunma hedefi sınıfını taşır (bölüm 8).
+    assert.match(ana, /<a class="dokunma" href="\/en\/" hreflang="en" lang="en">/);
+    const css = await readFile(join(a, s.cssYol.slice(1)), 'utf8');
+    assert.match(css, /\.dokunma\{[^}]*min-block-size:var\(--dokunma\)[^}]*min-inline-size:var\(--dokunma\)/);
+    assert.match(css, /--dokunma:44px/);
     const en = await readFile(join(a, 'en/index.html'), 'utf8');
     assert.match(en, /<html lang="en" data-karsi="\/">/);
     const nf = await readFile(join(a, '404.html'), 'utf8');
@@ -399,6 +502,24 @@ describe('derleme (derle.mjs)', () => {
     assert.doesNotMatch(nf, /rel="canonical"|data-karsi/);
     const basliklar = await readFile(join(a, '_headers'), 'utf8');
     assert.ok(basliklar.includes(`script-src 'self' ${ozet(s.bas)} https://static.cloudflareinsights.com`));
+  });
+});
+
+describe('korunan yollar (dogrula.mjs)', () => {
+  test('mp4 denetimi: git adı/sayısı ve diskte varlık ayrı ayrı ve doğru raporlanır', () => {
+    const l = ['media/tv-kk.mp4', 'media/tv-tl.mp4', 'media/tv-tt.mp4'];
+    const tam = mp4Denetimi({ ref: 'main', ana: l, head: l, eksik: [] });
+    assert.equal(tam.tamam, true);
+    assert.match(tam.ayrinti, /3 dosya \(tv-kk\.mp4, tv-tl\.mp4, tv-tt\.mp4\); main ile ad ve sayı aynı; diskte hepsi var/);
+    const silinen = mp4Denetimi({ ref: 'main', ana: l, head: l, eksik: ['media/tv-tl.mp4'] });
+    assert.equal(silinen.tamam, false);
+    assert.match(silinen.ayrinti, /diskte EKSİK: tv-tl\.mp4/);
+    const yeniAd = mp4Denetimi({ ref: 'main', ana: l, head: ['media/tv-kk.mp4', 'media/tv-tl2.mp4', 'media/tv-tt.mp4'], eksik: [] });
+    assert.equal(yeniAd.tamam, false);
+    assert.match(yeniAd.ayrinti, /FARKLI \(yalnız main: tv-tl\.mp4; yalnız HEAD: tv-tl2\.mp4\)/);
+    const eksilen = mp4Denetimi({ ref: 'origin/main', ana: l, head: l.slice(0, 2), eksik: [] });
+    assert.equal(eksilen.tamam, false);
+    assert.match(eksilen.ayrinti, /2 dosya .*FARKLI \(yalnız origin\/main: tv-tt\.mp4; yalnız HEAD: -\)/);
   });
 });
 

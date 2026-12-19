@@ -5,9 +5,13 @@
 // 1. Tema: localStorage 'tema' = 'acik' | 'koyu' ise <html data-tema> yazılır; yoksa sistem
 //    tercihi izlenir (CSS color-scheme). Anahtarı tema.js de kullanır.
 // 2. JS açık işareti: <html class="js">.
-// 3. Dil: <html data-karsi> sayfanın öbür dildeki karşılığıdır. ?lang=en|tr öbür dile götürür;
-//    parametre yoksa yalnız TR sayfasındaki, daha önce EN seçmiş ziyaretçi ('dil' = 'en')
-//    /en/ karşılığına alınır. Tarayıcı dili okunmaz. Çapa (hash) korunur.
+// 3. Dil: <html data-karsi> sayfanın öbür dildeki karşılığıdır.
+//    - Açık seçim: ?lang=en|tr kayıtlı tercihi ezer; sayfa öbür dildeyse karşılığına gidilir.
+//      Sorgu dizgisi (lang dahil) ve çapa taşınır: varılan sayfa aynı isteği görür, ikinci
+//      yönlendirme olmaz. Kayıtlı tercih değişmez (eski sitedeki ?lang= gibi).
+//    - Kayıtlı tercih ('dil' = 'en', dil.js yazar) yalnız siteye dışarıdan girişte uygulanır:
+//      TR sayfası, yönlendiren aynı kökten değilse /en/ karşılığına alınır. Site içi gezinme
+//      (ör. dil bağlantısıyla Türkçeye geçiş) geri yönlendirilmez. Tarayıcı dili okunmaz.
 (() => {
   const kok = document.documentElement;
   const oku = (anahtar) => {
@@ -26,8 +30,9 @@
   if (!karsi) return;
   const ingilizce = kok.lang === 'en';
   const istenen = new URLSearchParams(location.search).get('lang');
+  const siteIci = document.referrer.startsWith(`${location.origin}/`);
   const gec = istenen === 'en' || istenen === 'tr'
     ? (istenen === 'en') !== ingilizce
-    : !ingilizce && oku('dil') === 'en';
-  if (gec) location.replace(karsi + location.hash);
+    : !ingilizce && !siteIci && oku('dil') === 'en';
+  if (gec) location.replace(karsi + location.search + location.hash);
 })();

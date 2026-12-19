@@ -22,7 +22,11 @@
 //        kalın yedek yüzlerin sonunda local("Arial") vardır (temel.css notu). Ölçüm: woff2 1,5 s
 //        geciktirilmişken 320-2560 px 18 genişlikte, TR ve EN'de Chrome CLS 0; Firefox ve
 //        WebKit'te ilk yerleşimdeki (DOMContentLoaded) ve 650 ms'deki öğe kutuları, font geldikten
-//        sonrakilerle aynı (fark 0 px).
+//        sonrakilerle aynı (fark 0 px). Yani "görünüm içinde kayma yok" yalnız geç gelen font için
+//        doğrudur. Kalıntı (L-5): Firefox ve WebKit'te font ~100 ms'lik blok süresi içinde gelirse
+//        yerleşim görünüm içinde değişebilir; ölçülen genişlikler TR 358 / 395 / 402 ve EN 320 /
+//        358 px, giriş bölümünde dikey kayma TR 358 ve 395'te 40 px, TR 402'de 27 px. Kök çözüm
+//        4. pakette (ana sayfa metni orada değişiyor); hiçbir paket bu kalıntıyı büyütemez.
 //   L-3a --sinir mürekkebin %56'sı. Şartnamedeki %55 kendi eşiğiyle çelişiyor: bu betiğin
 //        ölçümüyle %55'te sınır / sarı 3,42 (< 3,46). Denetim: 'belirteç hex değerleri' tam %56
 //        ister; eşikler 'kontrast (kabul: 9 eşik)' denetiminde.

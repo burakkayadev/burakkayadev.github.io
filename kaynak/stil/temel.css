@@ -29,9 +29,14 @@
    daha. Tek ölçekle kapanmıyorlar, çünkü sözcük genişliklerinin oranı sabit değil (19.12
    taraması: kalın 100,2-101, H1 EN 99,6-100,3, spot 103,3-104). TR spot 398-403 ve EN H1 320
    bu aralığın her değerinde kalıyor; biri kapanınca başka genişlikte yenisi açılıyor (kalın
-   100,6'da 358-359 kapanıp 637-639 açılıyor; 101'de 395 kapanıp 359-360 açılıyor). Ayrışma
-   yalnız yedekli ilk görünümle web fontlu sonraki görünüm arasındadır; görünüm içinde kayma
-   yoktur (L-2). Roboto değerleri Roboto 3 durağan kesimleriyle ölçüldü.
+   100,6'da 358-359 kapanıp 637-639 açılıyor; 101'de 395 kapanıp 359-360 açılıyor). Font geç
+   gelirse (blok süresinden sonra) ayrışma yalnız yedekli ilk görünümle web fontlu sonraki
+   görünüm arasındadır; o görünüm içinde kayma olmaz (L-2). Kalıntı (L-5): Firefox ve WebKit'te
+   font ~100 ms'lik blok süresi içinde gelirse yerleşim görünüm içinde değişebilir. Ölçülen
+   genişlikler: TR 358 / 395 / 402 ve EN 320 / 358 px; giriş bölümünde dikey kayma TR 358 ve
+   395'te 40 px, TR 402'de 27 px. Chrome'da CLS 0. Kök çözüm 4. pakette (ana sayfa metni orada
+   değişiyor); o güne kadar hiçbir paket bu kalıntıyı büyütmez. Roboto değerleri Roboto 3
+   durağan kesimleriyle ölçüldü.
    ascent = .93 / size-adjust, descent = .27 / size-adjust (Bricolage hhea 930 / -270).
    Liberation Sans ve Helvetica, Arial ile aynı genişliklerdedir.
    local() adları motora göre farklı çözülür. Chrome ve Firefox tam adı ya da PostScript adını

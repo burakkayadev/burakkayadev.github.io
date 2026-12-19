@@ -1,0 +1,274 @@
+{
+  "surum": 1,
+  "kaynak": "GitHub Releases API",
+  "sonDogrulama": "2026-12-19T19:59:20Z",
+  "projeler": {
+    "tl": {
+      "ad": "TOUCHLINE 27",
+      "depo": "burakkayadev/touchline27-releases",
+      "son": {
+        "tag_name": "v2026.1215.6",
+        "published_at": "2026-12-15T19:21:37Z",
+        "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.6",
+        "assets": [
+          {
+            "name": "latest.yml",
+            "size": 345,
+            "digest": "sha256:1c27b97a03bbdbec1c57ca359c7e455e0052ff4c0b4a7057f32394eac542c621",
+            "browser_download_url": "https://github.com/burakkayadev/touchline27-releases/releases/download/v2026.1215.6/latest.yml"
+          },
+          {
+            "name": "TOUCHLINE27-linux-x64.tar.gz",
+            "size": 517240373,
+            "digest": "sha256:917597ad20acd825486337e04b12c673455c7f9ca77b5fd3e302912d03998572",
+            "browser_download_url": "https://github.com/burakkayadev/touchline27-releases/releases/download/v2026.1215.6/TOUCHLINE27-linux-x64.tar.gz"
+          },
+          {
+            "name": "TOUCHLINE27-match-demo-android.apk",
+            "size": 16806503,
+            "digest": "sha256:004b45a25ceb10ba6e84ce3839e938f00873400bd709e29067a6dff943a1ecd3",
+            "browser_download_url": "https://github.com/burakkayadev/touchline27-releases/releases/download/v2026.1215.6/TOUCHLINE27-match-demo-android.apk"
+          },
+          {
+            "name": "TOUCHLINE27-Setup.exe",
+            "size": 505673662,
+            "digest": "sha256:e3f67518dcaa61b59c06b0716691cab74a810dc32b4e205426efd7c222efcc60",
+            "browser_download_url": "https://github.com/burakkayadev/touchline27-releases/releases/download/v2026.1215.6/TOUCHLINE27-Setup.exe"
+          },
+          {
+            "name": "TOUCHLINE27-Setup.exe.blockmap",
+            "size": 526708,
+            "digest": "sha256:2ac5de14de4b85a949373be6cd2e456141eeecfa9fa59a72f27fab9d5909d808",
+            "browser_download_url": "https://github.com/burakkayadev/touchline27-releases/releases/download/v2026.1215.6/TOUCHLINE27-Setup.exe.blockmap"
+          }
+        ]
+      },
+      "yayinlar": [
+        {
+          "tag_name": "v2026.1215.6",
+          "name": "TOUCHLINE 27 2026.1215.6",
+          "published_at": "2026-12-15T19:21:37Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.6",
+          "body": "## TR\n\n- Düzeltme: geniş ekranlarda ana menü listesi ekranın altına düşüyor, menü boş ve koyu görünüyordu. Menü yeniden yerinde.\n\n## EN\n\n- Fix: on wide screens the main menu list was pushed below the screen, leaving the menu dark and empty. The menu is back in place.\n"
+        },
+        {
+          "tag_name": "v2026.1215.5",
+          "name": "TOUCHLINE 27 2026.1215.5",
+          "published_at": "2026-12-15T18:57:13Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.5",
+          "body": "## TR\n\n- Yeni menü ve düğme dili: eğik plakalar, numaralı seçim listesi, basınca yerine oturan düğmeler. Ana menü, genel bakış, ayarlar, kariyer ekranları, mod ekranları ve maç menüleri bu dile geçti.\n- Genel bakış artık maç günü düzeninde: ortada sıradaki maç, tek ana eylem, solda hafta, sağda sezon durumu.\n- Bölümler arasında Q ve E (oyun kolunda LB ve RB) ile geçiş. Ekranın altında o an geçerli tuşları gösteren çubuk.\n- Geri alınamaz işlemler (kayıt silme, fesih, satışı kabul etme, anında sonuç) düğmeyi basılı tutarak onaylanır.\n- Kadroda bir oyuncuya tıklayınca ayrıntılar sağdan açılan panelde görünür.\n- Kariyer başlangıcı, draft kadrosu ve şampiyonluk için kısa, geçilebilir tam ekran sunum.\n- Draft'ta yedek kulübesi artık kesilmiyor; uzun ekranlar aşağı kaydırılabiliyor. Dar ekranlarda taşan tablolar ve düğmeler düzeltildi.\n- Maç: orta sahalar ceza sahasına geç koşuyla geliyor ve daha çok şut atıyor; iki forvetli dizilişte bir forvet oyun kurmaya iniyor.\n- Yapay zeka, yorgun yedeği ancak dinç bir seçenek yoksa oyuna alıyor.\n\n## EN\n\n- New menu and button language: slanted plates, a numbered selection list, buttons that settle when pressed. The main menu, overview, settings, career screens, mode screens and match menus all use it.\n- The overview is now laid out as a match day: the next match in the centre, one main action, the week on the left, season status on the right.\n- Switch sections with Q and E (LB and RB on a gamepad). A bar at the bottom shows the keys that apply on the current screen.\n- Irreversible actions (deleting a save, releasing a player, accepting a sale, instant result) are confirmed by holding the button.\n- Clicking a player in the squad list opens the details in a panel from the right.\n- A short, skippable full-screen moment for career start, draft squad and winning a trophy.\n- The bench in Draft is no longer cut off; long screens scroll. Overflowing tables and buttons on narrow screens are fixed.\n- Match: midfielders arrive late in the box and take more shots; in two-striker shapes one striker drops to link play.\n- The AI only brings on a tired substitute when no fresh option exists.\n"
+        },
+        {
+          "tag_name": "v2026.1215.4",
+          "name": "TOUCHLINE 27 2026.1215.4",
+          "published_at": "2026-12-15T13:28:17Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.4",
+          "body": "## TR\n\n- Oyuncu kartları: büyük portre, fotoğrafı olmayan oyuncular için silüet, uzun adlar sığıyor, klavyeyle gezilebiliyor. Üzerinde bekleyerek ya da `i` tuşuyla hızlı bakış; kadroda iki oyuncuyu yan yana kıyaslama.\n- Menüler: daha ince düğmeler, kısa ekran geçişleri, Esc ile adım adım geri dönüş, isteğe bağlı arayüz sesleri.\n- Maç içi kadro paneli: sürükle bırak ya da tıklayarak oyuncu değiştir, 10 hazır diziliş, Geri Al / Onayla / İptal. Değişiklik hakkı, değişiklik penceresi, kırmızı kart ve kaleci kuralları uygulanır; çevrimiçi maçta da çalışır.\n- Yeni skor tabelası: her lig için özgün temalı, kırmızı kart işaretleri, uzatma dakikası ve toplam skor.\n- Animasyon: koşu adımları hıza uyuyor, ayak kayması azaldı, pozlar arası sıçramalar giderildi.\n- Çalım: oyuncunun niteliklerine göre farklı çalımlar (vücut çalımı, makas, içe kat, yakın kontrol dönüşü, hızla geçme); savunmacı dengesini kaybedebiliyor.\n- Havadan vuruşlar: vole, yarım vole ve rövaşata; temas kalitesi ve tehlikeli oyun kuralıyla.\n- Oyuncu güçleri yeniden ölçeklendi: en tepedeki oyuncular daha seyrek, en yüksek güç 90. Eski kayıtlar otomatik dönüştürülür.\n- Oyun tam ekran açılır; Ayarlar'dan tam ekran, kenarlıksız ya da pencere seçilebilir (F11 ya da Alt+Enter). Açılış ekranı, yükleme ekranı, özel imleç, çıkış onayı.\n- Gamepad ve yalnız klavye ile menülerde ve maçta tam gezinme.\n- İngilizce dilde kalan Türkçe metinler çevrildi.\n\n## EN\n\n- Player cards: large portrait, a silhouette for players without a photo, long names fit, full keyboard navigation. Hover or press `i` for a quick look; compare two players side by side in your squad.\n- Menus: slimmer buttons, short screen transitions, step-by-step back navigation with Esc, optional interface sounds.\n- In-match squad panel: drag and drop or click to swap players, 10 preset formations, Undo / Confirm / Cancel. Substitution limits, substitution windows, red cards and goalkeeper rules apply; works in online matches too.\n- New scoreboard: an original theme for each league, red card markers, stoppage time and aggregate score.\n- Animation: running strides match speed, less foot sliding, pose pops between animations removed.\n- Dribbling: different moves based on player attributes (body feint, step-over, cut inside, close-control turn, burst of pace); defenders can lose their balance.\n- Aerial strikes: volleys, half-volleys and bicycle kicks, with contact quality and dangerous play rules.\n- Player ratings rescaled: top-rated players are rarer, the highest rating is 90. Older saves are converted automatically.\n- The game opens full screen; choose full screen, borderless or windowed in Settings (F11 or Alt+Enter). Title screen, loading screen, custom cursor and exit confirmation.\n- Full navigation in menus and matches with a gamepad or keyboard alone.\n- Remaining Turkish text in the English language option has been translated.\n"
+        },
+        {
+          "tag_name": "v2026.1215.3",
+          "name": "TOUCHLINE 27 2026.1215.3",
+          "published_at": "2026-12-15T02:37:02Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.3"
+        },
+        {
+          "tag_name": "v2026.1215.2",
+          "name": "TOUCHLINE 27 2026.1215.2",
+          "published_at": "2026-12-15T00:42:12Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.2"
+        },
+        {
+          "tag_name": "v2026.1215.1",
+          "name": "TOUCHLINE 27 2026.1215.1",
+          "published_at": "2026-12-14T22:43:59Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1215.1"
+        },
+        {
+          "tag_name": "v2026.1214.3",
+          "name": "TOUCHLINE 27 2026.1214.3",
+          "published_at": "2026-12-14T19:32:53Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1214.3"
+        },
+        {
+          "tag_name": "v2026.1214.2",
+          "name": "TOUCHLINE 27 2026.1214.2",
+          "published_at": "2026-12-14T17:26:29Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1214.2"
+        },
+        {
+          "tag_name": "v2026.1214.1",
+          "name": "TOUCHLINE 27 2026.1214.1",
+          "published_at": "2026-12-14T03:55:03Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1214.1"
+        },
+        {
+          "tag_name": "v2026.1213.2",
+          "name": "TOUCHLINE 27 2026.1213.2",
+          "published_at": "2026-12-13T10:36:02Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1213.2"
+        },
+        {
+          "tag_name": "v2026.1213.1",
+          "name": "TOUCHLINE 27 2026.1213.1",
+          "published_at": "2026-12-13T10:04:23Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.1213.1"
+        },
+        {
+          "tag_name": "v2026.12.10.1",
+          "name": "TOUCHLINE 27 — 2026.12.10.1 (Birleşik FC 27 Kalkan Kartları Tüm Ekranlarda)",
+          "published_at": "2026-12-10T17:26:27Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.12.10.1"
+        },
+        {
+          "tag_name": "v2026.12.09.4",
+          "name": "TOUCHLINE 27 — 2026.12.09.4 (Tam Kurulum, Çevrimiçi Maç & FC İkon/Kahraman Portreleri)",
+          "published_at": "2026-12-09T19:53:15Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.12.09.4"
+        },
+        {
+          "tag_name": "v2026.12.09.3",
+          "name": "TOUCHLINE 27 — v2026.12.09.3 (Slayt Hikaye Sitesi, Şeffaf Portreler & Unity MOO)",
+          "published_at": "2026-12-09T18:16:07Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.12.09.3"
+        },
+        {
+          "tag_name": "v2026.12.09.2",
+          "name": "TOUCHLINE 27 — 9 Aralık 2026 (33 Lig · Setup)",
+          "published_at": "2026-12-09T17:28:11Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.12.09.2"
+        },
+        {
+          "tag_name": "v2026.12.09",
+          "name": "TOUCHLINE 27 — 9 Aralık 2026",
+          "published_at": "2026-12-09T06:16:27Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/touchline27-releases/releases/tag/v2026.12.09"
+        }
+      ]
+    },
+    "tt": {
+      "ad": "TekTıkla",
+      "depo": "burakkayadev/TekTikla",
+      "son": {
+        "tag_name": "v3.0.0",
+        "published_at": "2026-11-02T05:39:27Z",
+        "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v3.0.0",
+        "assets": [
+          {
+            "name": "TekTikla-3.0.0-win64.zip",
+            "size": 56647441,
+            "digest": "sha256:0fc2a75a8f87162024f7d1072a27191380d044d20938b25792a225cb96bf62a1",
+            "browser_download_url": "https://github.com/burakkayadev/TekTikla/releases/download/v3.0.0/TekTikla-3.0.0-win64.zip"
+          },
+          {
+            "name": "TekTikla-Android.apk",
+            "size": 462537,
+            "digest": "sha256:3e23f9d18f250fc0bb428baba74fec07b8ca5ffca6597b0a8ae399a21f69edc3",
+            "browser_download_url": "https://github.com/burakkayadev/TekTikla/releases/download/v3.0.0/TekTikla-Android.apk"
+          },
+          {
+            "name": "TekTikla-Setup-3.0.0.exe",
+            "size": 69755722,
+            "digest": "sha256:1f2eb92019c287587f59fba854f001141370b5cbdc9c36079e492df99dee0f27",
+            "browser_download_url": "https://github.com/burakkayadev/TekTikla/releases/download/v3.0.0/TekTikla-Setup-3.0.0.exe"
+          }
+        ]
+      },
+      "yayinlar": [
+        {
+          "tag_name": "v3.0.0",
+          "name": "TekTıkla v3.0.0 — Medya ve Yapay Zekâ Stüdyosu",
+          "published_at": "2026-11-02T05:39:27Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v3.0.0",
+          "body": "## TekTıkla v3.0.0 — Medya ve Yapay Zekâ Stüdyosu\n\n### Yeni\n- **Reels:** uzun videodan en çok izlenecek anları bulur, dikey klip yapar (yüz takibiyle kırpma, kelime kelime altyazı, kanca başlığı, sessizlik kesme). Fikirden seslendirmeli Reels de üretir.\n- **Görsel:** fikirden kapak ve görsel üretir. **Görseli düzenle:** kırp, döndür, eğikliği düzelt; ışık ve renk ayarları, 12 filtre, yazı, şekil, emoji, kalem, yüz ve plaka sansürü, katmanlar. JPG, PNG, WEBP ya da AVIF olarak kaydeder.\n- **Dublaj:** videoyu başka dile çevirip seslendirir (ücretsiz Edge sesleri).\n- **Dönüştür:** resim, video ve ses dosyalarını başka biçime çevirir: hazır ayarlar, 2K/4K, kesme, sesi kaldırma, resimleri tek PDF'te birleştirme. Dosyaları pencereye sürükleyip bırakman yeter.\n- **Telefondan kullan:** QR kodu okut, TekTıkla'yı telefonundan kullan. İşi bilgisayar yapar, sonuç telefona iner. İstersen Android uygulamasıyla: Paylaş ile link gönder, sonuçlar Galeri'ye kaydedilsin.\n- **İzleme listesi:** sonra izleyeceğin videolar sırayla durur; YouTube'daki *Daha sonra izle* listeni de çeker.\n- Oynatma listesinden seçerek indirme, 13 dil, isteğe bağlı hesap, daraltılabilir kenar çubuğu (Ctrl+B), yeni yazı tipleri ve kurulum ekranı.\n\n### İndirme\n- **İlk kurulum:** `TekTikla-Setup-3.0.0.exe`\n- **Kurulumsuz / taşınabilir:** `TekTikla-3.0.0-win64.zip`\n- **Android (isteğe bağlı):** `TekTikla-Android.apk` — bilgisayardaki TekTıkla'yı telefondan kullanmak için (Android 10+, aynı Wi-Fi). Kurarken telefon \"bilinmeyen uygulamalar\" için izin isteyebilir.\n\nv2.2.x ve sonrası kullananlar bu güncellemeyi uygulamanın içinden otomatik alır.\n"
+        },
+        {
+          "tag_name": "v2.4.0",
+          "name": "TekTıkla v2.4.0 — AI Stüdyo",
+          "published_at": "2026-10-31T23:07:07Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v2.4.0",
+          "body": "## TekTıkla v2.4.0 — AI Stüdyo\r\n\r\n### Yeni\r\n- **Kapağı indir:** videonun kapak fotoğrafını en yüksek çözünürlükte JPG olarak kaydeder.\r\n- **Benzer videolar:** analiz edilen videoya benzer 12 videoyu listeler; tıklayınca o video analiz edilir.\r\n- **AI yorum özeti:** en çok beğenilen 300 yorumdan genel hava, beğenilenler, eleştiriler, bildirilen sorunlar ve yorumlardaki çözümleri, sık sorulan sorular. (En iyi YouTube'da çalışır.)\r\n- **AI video fikirleri:** bir link ver ya da konu yaz; başlık, açılış cümlesi, format ve akışıyla 6 özgün içerik fikri.\r\n- AI Özet sekmesi artık **AI Stüdyo**: Video özeti / Yorum özeti / Video fikirleri.\r\n\r\n### Düzeltildi\r\n- X/Twitter gibi altyazısız videolarda özet yalnızca başlık ve açıklamadan çıkıyordu. Artık konuşma bilgisayarda yazıya dökülüp tamamı özetleniyor.\r\n\r\n### İndirme\r\n- **İlk kurulum:** `TekTikla-Setup-2.4.0.exe`\r\n- **Kurulumsuz / taşınabilir:** `TekTikla-2.4.0-win64.zip`\r\n\r\nv2.2.x ve sonrası kullananlar bu güncellemeyi uygulamanın içinden otomatik alır."
+        },
+        {
+          "tag_name": "v2.3.0",
+          "name": "TekTıkla v2.3.0 — Yeni tasarım",
+          "published_at": "2026-10-31T22:35:22Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v2.3.0",
+          "body": "## TekTıkla v2.3.0 — Yeni tasarım\r\n\r\n### Yeni\r\n- **Temalar:** Ayarlar > Görünüm'den seçilir — **Siyah** (varsayılan, siyah-beyaz), **Kâğıt** (açık), **Mor**, **Okyanus**. Pencerenin üst çubuğu da temaya uyar.\r\n- **Logo temayla değişir:** uygulamadaki logo ve pencere/görev çubuğu simgesi seçilen temanın renklerine geçer.\r\n- **Yeni yazı tipleri:** başlıklarda Bricolage Grotesque (istenirse Ayarlar'dan Serif seçilebilir), arayüzde Geist.\r\n- **Sade ve simetrik düzen:** indir sayfası ortalandı, ayarlar eşit kartlarla yeniden düzenlendi, gereksiz yazılar kaldırıldı.\r\n\r\n### Düzeltildi\r\n- Hızlı MP3 düğmesi tema stilini almıyordu.\r\n\r\n### İndirme\r\n- **İlk kurulum:** `TekTikla-Setup-2.3.0.exe`\r\n- **Kurulumsuz / taşınabilir:** `TekTikla-2.3.0-win64.zip`\r\n\r\nv2.2.x kullananlar bu güncellemeyi uygulamanın içinden otomatik alır."
+        },
+        {
+          "tag_name": "v2.2.1",
+          "name": "TekTıkla v2.2.1 — Defender dostu güncelleme",
+          "published_at": "2026-10-31T21:35:38Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v2.2.1"
+        },
+        {
+          "tag_name": "v2.2.0",
+          "name": "TekTıkla v2.2.0 — Yapay zekâ ile altyazı",
+          "published_at": "2026-10-31T21:23:03Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v2.2.0"
+        },
+        {
+          "tag_name": "v2.1.0",
+          "name": "TekTıkla v2.1.0",
+          "published_at": "2026-10-31T18:50:25Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/TekTikla/releases/tag/v2.1.0"
+        }
+      ]
+    },
+    "kk": {
+      "ad": "KolayKur",
+      "depo": "burakkayadev/KolayKur",
+      "son": {
+        "tag_name": "v1.0.0",
+        "published_at": "2026-11-09T18:21:36Z",
+        "html_url": "https://github.com/burakkayadev/KolayKur/releases/tag/v1.0.0",
+        "assets": [
+          {
+            "name": "KolayKur.exe",
+            "size": 74479222,
+            "digest": "sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca",
+            "browser_download_url": "https://github.com/burakkayadev/KolayKur/releases/download/v1.0.0/KolayKur.exe"
+          },
+          {
+            "name": "KolayKur.exe.sha256",
+            "size": 79,
+            "digest": "sha256:52e615f43b7af61a24551a63f97a648e3ee56daa6c2bae4d83af26ae7e9d312a",
+            "browser_download_url": "https://github.com/burakkayadev/KolayKur/releases/download/v1.0.0/KolayKur.exe.sha256"
+          }
+        ]
+      },
+      "yayinlar": [
+        {
+          "tag_name": "v1.0.0",
+          "name": "KolayKur v1.0.0 — Windows için tek tıkla uygulama kurucu",
+          "published_at": "2026-11-09T18:21:36Z",
+          "prerelease": false,
+          "html_url": "https://github.com/burakkayadev/KolayKur/releases/tag/v1.0.0",
+          "body": "## KolayKur v1.0.0 — Windows için tek tıkla uygulama kurucu\n\nAra · Kur · Güncelle · Kaldır. Terminal açmadan, komut yazmadan.\n\n### Yeni\n- **Ara ve kur:** winget ve **Microsoft Store** uygulamalarını arar (örneğin Netflix). Tek tıkla ya da birkaçını seçip toplu kurar. Store kartlarında \"Microsoft Store\" etiketi görünür.\n- **Uygulama simgeleri:** kartlarda uygulamaların gerçek simgeleri. Simgeler kurulu programın kendisinden, winget kataloğundan ya da uygulamanın kendi sitesinden alınır; bulunamazsa ilk harf görünür.\n- **Güncellemeler:** güncellenebilecek uygulamaları listeler; tek tek ya da hepsini birden günceller.\n- **Yüklü uygulamalar:** listeler, kaldırmadan önce onay sorar. Listeyi dosyaya kaydedip başka bilgisayarda o listeden kurabilirsiniz.\n- **İşlemler paneli:** sıradaki ve biten işler, ilerleme ve başarısız işlerin nedeni.\n- **Windows 11 görünümü:** açık, koyu ya da Windows'a uyan tema; Türkçe ve İngilizce arayüz.\n- **Winget onarımı:** winget yoksa ya da bozuksa algılar, kurar ve onarır.\n\n### İndirme\n- **`KolayKur.exe`** — kurulum gerekmez. Masaüstü gibi yazılabilir bir klasöre koyup çift tıklayın. .NET içine gömülüdür.\n- **`KolayKur.exe.sha256`** — dosyanın SHA-256 özeti: `D57B5ADD2B72E98EBEF90CB70C16367B55F24108A02551EDEB0C6CF10A776CCA`\n\nProgram imzasızdır; ilk açılışta \"Windows bilgisayarınızı korudu\" uyarısı çıkarsa **Ek bilgi** → **Yine de çalıştır**'a basın. Gereksinim: 64 bit Windows 11 (Windows 10'da çalışması beklenir, denenmedi).\n\nNeyin denendiği ve neyin denenmediği README'deki \"Denenenler ve denenmeyenler\" bölümündedir.\n"
+        }
+      ]
+    }
+  }
+}

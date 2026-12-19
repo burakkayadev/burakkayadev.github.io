@@ -45,12 +45,16 @@ KAYNAK_DOSYA = ONBELLEK / "BricolageGrotesque-opsz-wdth-wght.ttf"
 # Şartname bölüm 3: wdth 100 sabit, wght 400-800, opsz 14-96.
 EKSENLER = {"wdth": 100, "wght": (400, 800), "opsz": (14, 96)}
 
-# Şartname bölüm 3'teki OpenType özellikleri. Kaynak fontta liga ve calt yok; lnum, ccmp, mark
-# ve mkmk bu karakter kümesinde etkisiz kaldığı için alt kümede boş düşer (rapor: --denetle).
+# Şartname bölüm 3'teki OpenType özellikleri (alt kümeye istenenler). Kaynak fontta liga ve calt
+# yok; lnum, ccmp, mark ve mkmk bu karakter kümesinde etkisiz kaldığı için alt kümede boş düşer.
 OZELLIKLER = [
     "kern", "liga", "calt", "case", "tnum", "lnum", "locl",
     "ccmp", "mark", "mkmk", "pnum", "frac", "sups",
 ]
+
+# Lider kararı L-3b (19.12.2026): dosyada bulunması gereken özellikler bu yedisidir (7/13). Kalan
+# altısı yukarıdaki nedenlerle karşılanamaz ve kusur sayılmaz. --denetle eksik olanı hata sayar.
+BEKLENEN_OZELLIKLER = ("case", "frac", "kern", "locl", "pnum", "sups", "tnum")
 
 # Karakterler: Latin (ASCII), Latin-1, Türkçe ve genel noktalama. ₺, ↗ ve № bilerek dışarıda.
 KARAKTERLER = (
@@ -140,6 +144,10 @@ def denetle(yol: Path) -> int:
     yasak = {c: ord(c) in cmap for c in YASAK}
     hatalar += [f"cmap'te yok: {c}" for c, var in turkce.items() if not var]
     hatalar += [f"dosyada olmaması gereken karakter var: {c}" for c, var in yasak.items() if var]
+    mevcut = {etiket for etiketler in ozellik.values() for etiket in etiketler}
+    eksik_ozellik = [o for o in BEKLENEN_OZELLIKLER if o not in mevcut]
+    if eksik_ozellik:
+        hatalar.append(f"OpenType özelliği eksik (L-3b): {', '.join(eksik_ozellik)}")
     sonuc = {
         "dosya": yol.as_posix(),
         "bayt": len(veri),
@@ -151,6 +159,7 @@ def denetle(yol: Path) -> int:
         "turkce": turkce,
         "yasak": yasak,
         "ozellikler": ozellik,
+        "beklenenOzellikler": list(BEKLENEN_OZELLIKLER),
         "cmap": sorted(cmap),
         "hatalar": hatalar,
     }

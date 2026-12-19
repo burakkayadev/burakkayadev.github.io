@@ -126,8 +126,8 @@
 
 /* Temaya göre değişen renkler. .gece bölgesi her temada koyudur; light-dark() değerleri
    bölgenin kendi color-scheme'iyle yeniden çözülsün diye belirteçler orada da bildirilir.
-   Saydam tonlar mürekkebin yüzdesidir: ikincil %70, sınır %56, çizgi %16. Sınır şartnamede %55;
-   %55'te sarı üzerinde 3,42 çıkıyor, 3,46 eşiğini tutmak için %56. */
+   Saydam tonlar mürekkebin yüzdesidir: ikincil %70, sınır %56, çizgi %16. Sınır %56 lider kararı
+   L-3a'dır (şartnamede %55; %55'te sarı üzerinde 3,42 çıkıyor ve 3,46 eşiği tutmuyor). */
 :root,
 .gece {
   --zemin: light-dark(#F6F6F3, #121110);

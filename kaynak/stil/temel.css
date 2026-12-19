@@ -3,19 +3,25 @@
    Yalnız transform, opacity, clip-path ve stroke-dashoffset canlanır; renk geçişleri ease. */
 
 /* Tek dosya değişken yazı tipi: wght 400-800, opsz 14-96 (betikler/yazi-tipi.py).
-   derle.mjs adresi içerik özetli dosya adıyla değiştirir. */
+   derle.mjs adresi içerik özetli dosya adıyla değiştirir.
+   Lider kararı L-2: geç gelen web fontu yerleşimi hiç değiştirmez. Dosya <link rel="preload">
+   ile istenir (yerlesim.mjs) ve font-display: optional'dır: ilk boyamaya yetişirse kullanılır,
+   yetişmezse o sayfa görünümünde yedek yazı tipi kalır, sonraki görünümde önbellekten gelir.
+   swap ile geç değişim yoktur; dogrula.mjs ve altyapi.test.mjs bunu denetler. */
 @font-face {
   font-family: "Bricolage Site";
   src: url("/fonts/bricolage-site.woff2") format("woff2");
   font-weight: 400 800;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
-/* Yedek yazı tipi: Bricolage'ın genişliğine ve satır ölçülerine uydurulmuş; font yüklenince
-   satır sayısı değişip metin kaymasın. Bricolage'ın opsz ekseni genişliği boyutla değiştirir,
-   yedek bunu izleyemez; bu yüzden ölçek rol başına ağırlık bandıyla verilir: gövde (400), spot
-   ve künye (430, 450), kalın (düğme, başlıklar). İngilizce H1'in ölçeği ayrıdır (--yazi-h1).
+/* Yedek yazı tipi: Bricolage'ın genişliğine ve satır ölçülerine uydurulmuş (L-2: metrik eşleme
+   korunur). Web fontu bir görünüme yetişmezse sayfa baştan sona yedekle kalır; o görünüm
+   sonraki görünümün web fontlu sayfasıyla aynı satır sayısında ve aynı ritimde olsun diye.
+   Bricolage'ın opsz ekseni genişliği boyutla değiştirir, yedek bunu izleyemez; bu yüzden ölçek
+   rol başına ağırlık bandıyla verilir: gövde (400), spot ve künye (430, 450), kalın (düğme,
+   başlıklar). İngilizce H1'in ölçeği ayrıdır (--yazi-h1).
    H1, spot ve künye ölçekleri gerçek sayfada 320-2560 px, 1 px adımlı taramayla satır sayısı
    web fontuyla en çok eşleşecek ve 360/375/390/393/412/414/430 px'te hiç ayrışmayacak biçimde;
    gövde ölçeği metin genişliği oranıyla seçildi. Kalan ayrışmalar 680 px altında, 1-7 px'lik

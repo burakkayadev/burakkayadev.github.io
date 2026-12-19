@@ -18,7 +18,7 @@ import {
   surumAraligindaMi,
 } from '../betikler/derle.mjs';
 import {
-  kontrast, kontrastlariOlc, mp4Denetimi, satirIciBetikler, ustDuzeyBol,
+  belirtecleriOku, kontrast, kontrastlariOlc, mp4Denetimi, SAYDAMLIK, satirIciBetikler, ustDuzeyBol, yaziTipiYukleme,
 } from '../betikler/dogrula.mjs';
 import { esc, ham, html } from '../kaynak/sablon/esc.mjs';
 import { bicimleyici, sozluk } from '../kaynak/sablon/yerlesim.mjs';
@@ -503,6 +503,32 @@ describe('derleme (derle.mjs)', () => {
     const basliklar = await readFile(join(a, '_headers'), 'utf8');
     assert.ok(basliklar.includes(`script-src 'self' ${ozet(s.bas)} https://static.cloudflareinsights.com`));
   });
+
+  test('yazı tipi yükleme (L-2): optional, metrik eşlemeli yedek, stilden önce tek preload; bozulunca yakalanır', async () => {
+    const d = await mkdtemp(join(tmpdir(), 'derle-font-'));
+    geciciler.push(d);
+    const s = await derle({ cikti: d, sessiz: true });
+    const css = await readFile(join(d, s.cssYol.slice(1)), 'utf8');
+    const sayfalar = await Promise.all(['index.html', 'en/index.html', '404.html']
+      .map(async (yol) => ({ d: yol, metin: await readFile(join(d, yol), 'utf8') })));
+    const fontlar = [s.fontYol.slice(1)];
+    assert.deepEqual(yaziTipiYukleme({ css, sayfalar, fontlar }), []);
+    assert.match(css, /@font-face\{font-family:Bricolage Site;[^}]*font-display:optional\}/);
+    assert.doesNotMatch(css, /font-display:(swap|block|fallback|auto)/);
+    for (const { metin } of sayfalar) {
+      assert.ok(metin.includes(`<link rel="preload" href="${s.fontYol}" as="font" type="font/woff2" crossorigin>`));
+    }
+    const bozuk = (yeniCss, yeniSayfalar = sayfalar) => yaziTipiYukleme({ css: yeniCss, sayfalar: yeniSayfalar, fontlar }).join(' | ');
+    assert.match(bozuk(css.replace('font-display:optional', 'font-display:swap')), /font-display: swap \(beklenen optional\)/);
+    assert.match(bozuk(css.replace('font-display:optional', '')), /font-display: yok/);
+    assert.match(bozuk(css.replace('size-adjust:103%;', '')), /metrik eşleme eksik \(size-adjust\)/);
+    assert.match(bozuk(`${css}@font-face{font-family:X;src:url(/fonts/x.woff2);font-display:optional}`), /url\(\) kaynaklı @font-face 2/);
+    const onYukleme = (metin) => /<link rel="preload"[^>]*>\n/.exec(metin)[0];
+    const preloadsuz = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(onYukleme(p.metin), '') }));
+    assert.match(bozuk(css, preloadsuz), /index\.html: font preload 0/);
+    const stildenSonra = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(onYukleme(p.metin), '').replace('</head>', `${onYukleme(p.metin)}</head>`) }));
+    assert.match(bozuk(css, stildenSonra), /index\.html: font preload stil dosyasından önce değil/);
+  });
 });
 
 describe('korunan yollar (dogrula.mjs)', () => {
@@ -531,6 +557,16 @@ describe('belirteçler ve kontrast', () => {
   test('bölüm 3 kontrastlarının hiçbiri eşiğin altına düşmez', async () => {
     const css = await readFile(join(KOK, 'kaynak/stil/belirtecler.css'), 'utf8');
     for (const o of kontrastlariOlc(css)) assert.ok(o.tamam, `${o.ad}: ${o.deger.toFixed(3)} < ${o.hedef}`);
+  });
+
+  test('sınır %56 (lider kararı L-3a): şartnamedeki %55 sarı üstünde 3,46 eşiğini tutmaz', async () => {
+    const css = await readFile(join(KOK, 'kaynak/stil/belirtecler.css'), 'utf8');
+    assert.equal(SAYDAMLIK['--sinir'], 0.56);
+    assert.deepEqual(belirtecleriOku(css)['--sinir'].map((r) => r.alfa), [0.56, 0.56]);
+    const yuzde55 = css.replace(/(--sinir: light-dark\(rgb\(26 24 21 \/ )\.56(\), rgb\(243 242 238 \/ )\.56\)/, '$1.55$2.55)');
+    assert.notEqual(yuzde55, css);
+    const sari = kontrastlariOlc(yuzde55).find((o) => o.ad === 'sınır / sarı');
+    assert.equal(sari.tamam, false, `%55'te sınır / sarı ${sari.deger.toFixed(3)}`);
   });
 
   test('geçiş listesi parantez içindeki virgülden bölünmez', () => {

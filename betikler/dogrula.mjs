@@ -5,6 +5,21 @@
 //   node betikler/dogrula.mjs --dist <yol>
 //
 // Her denetim TAMAM ya da HATA satırı yazar; bir HATA bile varsa çıkış kodu 1.
+//
+// Lider kararları (19.12.2026). Şartnameyle çelişirse bunlar geçerlidir; şartname dosyası
+// değişmez, kararlar burada kayıtlıdır ve aşağıdaki denetimlerle zorlanır. Kusur sayılmazlar.
+//   L-2  Font kayması: geç gelen web fontu yerleşimi hiç değiştirmez. Tek font dosyası
+//        <link rel="preload"> ile istenir ve font-display: optional'dır (ilk boyamaya yetişirse
+//        kullanılır, yetişmezse o görünümde yedek kalır, sonraki görünümde önbellekten gelir).
+//        Yedek yazı tipinin metrik eşlemesi (size-adjust, ascent-override, descent-override)
+//        korunur; swap ile geç değişim yoktur. Denetim: 'yazı tipi yükleme (L-2)'. Ölçüm:
+//        woff2 1,5 s geciktirilmişken 320-2560 px 18 genişlikte, TR ve EN'de CLS 0.
+//   L-3a --sinir mürekkebin %56'sı. Şartnamedeki %55 kendi eşiğiyle çelişiyor: bu betiğin
+//        ölçümüyle %55'te sınır / sarı 3,42 (< 3,46). Denetim: 'belirteç hex değerleri' tam %56
+//        ister; eşikler 'kontrast (kabul: 9 eşik)' denetiminde.
+//   L-3b OpenType özellikleri 13 değil 7: kern, case, frac, locl, pnum, sups, tnum. liga ve calt
+//        kaynak fontta yok; lnum, ccmp, mark ve mkmk bu karakter kümesinde boş kaldığı için alt
+//        kümede düşer. Denetim: yazi-tipi.py --denetle bu yediyi ister ('yazı tipi (fontTools)').
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -51,6 +66,8 @@ export const ESIKLER = Object.freeze([
   ['hata / zemin (koyu)', ['--hata', 1], ['--zemin', 1], 8.23, false],
   ['birincil düğme sarısı / zemin (koyu)', ['--dugme-zemin', 1], ['--zemin', 1], 11.84, false],
 ]);
+// Saydam tonlar mürekkebin yüzdesidir: ikincil %70, çizgi %16 (bölüm 3), sınır %56 (lider kararı L-3a).
+export const SAYDAMLIK = Object.freeze({ '--ikincil': 0.7, '--sinir': 0.56, '--cizgi': 0.16 });
 
 // Şartname paleti: derlenmiş CSS'teki her renk bunlardan biri (saydamlık serbest). #fff yalnız
 // birincil düğmenin basılı rengini açmak için karışımda; #000 yalnız saydam (#0000).
@@ -176,6 +193,48 @@ export function mp4Denetimi({ ref, ana, head, eksik }) {
     tamam: ayni && eksik.length === 0,
     ayrinti: `${head.length} dosya (${head.map(ad).join(', ')}); ${ref} ile ad ve sayı ${ayni ? 'aynı' : `FARKLI${fark}`}; diskte ${eksik.length ? `EKSİK: ${eksik.map(ad).join(', ')}` : 'hepsi var'}`,
   };
+}
+
+/**
+ * Yazı tipi yükleme kuralı (lider kararı L-2). css: derlenmiş CSS metni; sayfalar: [{ d, metin }]
+ * HTML'ler; fontlar: dist'teki özetli woff2 yolları (fonts/...). Hata listesi döner (boşsa tamam):
+ * url() kaynaklı tek @font-face ve onda font-display: optional; her yerel yedek yüzde size-adjust,
+ * ascent-override ve descent-override; her sayfada stil dosyasından önce o fonta tek preload
+ * (as=font, type=font/woff2, crossorigin).
+ */
+export function yaziTipiYukleme({ css, sayfalar, fontlar }) {
+  const hatalar = [];
+  const yuzler = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
+  const web = yuzler.filter((y) => /src:\s*url\(/.test(y));
+  const yedek = yuzler.filter((y) => /src:\s*local\(/.test(y) && !/url\(/.test(y));
+  if (web.length !== 1) hatalar.push(`url() kaynaklı @font-face ${web.length} (beklenen 1)`);
+  const adresler = [];
+  for (const y of web) {
+    const gosterim = /font-display:\s*([a-z-]+)/.exec(y)?.[1] ?? 'yok';
+    if (gosterim !== 'optional') hatalar.push(`web fontunda font-display: ${gosterim} (beklenen optional)`);
+    const adres = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(y)?.[1] ?? '';
+    adresler.push(adres);
+    if (!fontlar.includes(adres.replace(/^\//, ''))) hatalar.push(`web fontunun adresi dist'te yok: ${adres || '-'}`);
+  }
+  if (!yedek.length) hatalar.push('yerel yedek @font-face yok');
+  for (const y of yedek) {
+    const eksik = ['size-adjust', 'ascent-override', 'descent-override'].filter((o) => !new RegExp(`(^|;)\\s*${o}:`).test(y));
+    if (eksik.length) hatalar.push(`yedek yüzde metrik eşleme eksik (${eksik.join(', ')}): ${/font-family:\s*([^;]+)/.exec(y)?.[1] ?? '?'}`);
+  }
+  for (const { d, metin } of sayfalar) {
+    const onYukleme = etiketler(metin).filter((e) => e.ad === 'link' && e.oz.rel === 'preload' && e.oz.as === 'font');
+    if (onYukleme.length !== 1) {
+      hatalar.push(`${d}: font preload ${onYukleme.length} (beklenen 1)`);
+      continue;
+    }
+    const { oz } = onYukleme[0];
+    if (!adresler.includes(oz.href) || oz.type !== 'font/woff2' || !('crossorigin' in oz)) {
+      hatalar.push(`${d}: preload href/type/crossorigin web fontuyla eşleşmiyor (${oz.href})`);
+    }
+    const stil = metin.search(/<link\b[^>]*rel="stylesheet"/);
+    if (stil < 0 || metin.search(/<link\b[^>]*rel="preload"[^>]*as="font"/) > stil) hatalar.push(`${d}: font preload stil dosyasından önce değil`);
+  }
+  return hatalar;
 }
 
 // --- Renk ve kontrast ------------------------------------------------------------------------
@@ -414,8 +473,9 @@ export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
   } else {
     const j = denetim.sonuc;
     const eksen = j.eksenler.map((e) => `${e.etiket} ${e.min}-${e.max}`).join(', ');
+    const opentype = [...new Set(Object.values(j.ozellikler).flat())].sort();
     kaydet('yazı tipi (fontTools)', j.hatalar.length === 0 && fontBayt <= BUTCE.font,
-      `${fontBayt} B <= ${BUTCE.font}; fvar: ${eksen}; wdth: ${typeof j.wdth === 'string' ? j.wdth : JSON.stringify(j.wdth)}; Türkçe ${Object.entries(j.turkce).filter(([, v]) => v).map(([c]) => c).join(' ')}${j.hatalar.length ? `; ${j.hatalar.join('; ')}` : ''}`);
+      `${fontBayt} B <= ${BUTCE.font}; fvar: ${eksen}; wdth: ${typeof j.wdth === 'string' ? j.wdth : JSON.stringify(j.wdth)}; Türkçe ${Object.entries(j.turkce).filter(([, v]) => v).map(([c]) => c).join(' ')}; OpenType ${opentype.join(' ')} (${opentype.length}/13, L-3b)${j.hatalar.length ? `; ${j.hatalar.join('; ')}` : ''}`);
     const cmap = new Set(j.cmap);
     const metinKaynagi = [...sayfaBetikleri.map(({ metin }) => gorunurMetin(metin)), ...[...anahtar.tr.values(), ...anahtar.en.values()].map(String)].join('');
     const disarida = [...new Set([...metinKaynagi].filter((c) => !/\s/.test(c) && !cmap.has(c.codePointAt(0))))];
@@ -432,11 +492,10 @@ export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
     const [acik, koyu] = Array.isArray(beklenen) ? beklenen : [beklenen, beklenen];
     if (!okunan[ad] || hex(okunan[ad][0]) !== acik || hex(okunan[ad][1]) !== koyu) hexHatalari.push(`${ad} ${okunan[ad] ? `${hex(okunan[ad][0])}/${hex(okunan[ad][1])}` : 'yok'} ≠ ${acik}/${koyu}`);
   }
-  for (const [ad, alfa] of [['--ikincil', 0.7], ['--cizgi', 0.16]]) {
-    if (!okunan[ad] || okunan[ad].some((r) => r.alfa !== alfa)) hexHatalari.push(`${ad} saydamlığı ${alfa} değil`);
+  for (const [ad, alfa] of Object.entries(SAYDAMLIK)) {
+    if (!okunan[ad] || okunan[ad].some((r) => r.alfa !== alfa)) hexHatalari.push(`${ad} saydamlığı ${alfa} değil${ad === '--sinir' ? ' (lider kararı L-3a)' : ''}`);
   }
-  if (!okunan['--sinir'] || okunan['--sinir'].some((r) => r.alfa < 0.55)) hexHatalari.push('--sinir saydamlığı 0,55 altında');
-  kaydet('belirteç hex değerleri (bölüm 3)', hexHatalari.length === 0, hexHatalari.join('; ') || `${Object.keys(BEKLENEN_HEX).length} renk belirteci şartnamedeki hex değerinde; ikincil %70, sınır %${Math.round(okunan['--sinir'][0].alfa * 100)}, çizgi %16`);
+  kaydet('belirteç hex değerleri (bölüm 3)', hexHatalari.length === 0, hexHatalari.join('; ') || `${Object.keys(BEKLENEN_HEX).length} renk belirteci şartnamedeki hex değerinde; ikincil %70, sınır %56 (L-3a), çizgi %16`);
   const olcumler = kontrastlariOlc(belirtecCss);
   const yaz = (o) => `${o.ad} ${o.deger.toFixed(2)}${o.tamam ? '' : ` < ${o.hedef}`}`;
   kaydet('kontrast (kabul: 9 eşik)', olcumler.filter((o) => o.kabul).every((o) => o.tamam), olcumler.filter((o) => o.kabul).map(yaz).join(' | '));
@@ -529,6 +588,11 @@ export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
   const pyHata = py ? pyler.filter((d) => spawnSync(py, ['-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())', d]).status !== 0) : pyler;
   kaydet('sözdizimi (node --check)', sozdizimi.length === 0 && pyHata.length === 0,
     sozdizimi.length || pyHata.length ? `geçmeyen: ${[...sozdizimi, ...pyHata.map((d) => relative(KOK, d))].join(', ')}` : `${betikler.length} JS/MJS dosyası node --check, ${pyler.length} Python dosyası ast ile geçti`);
+
+  // 16. Yazı tipi yükleme (lider kararı L-2): geç gelen font yerleşimi değiştirmez
+  const yukleme = yaziTipiYukleme({ css: cssMetin, sayfalar: sayfaBetikleri, fontlar });
+  kaydet('yazı tipi yükleme (L-2)', yukleme.length === 0, yukleme.join('; ')
+    || `tek web fontu font-display: optional; yedek yüzlerde metrik eşleme; ${htmller.length} sayfada stil dosyasından önce tek preload (${fontlar.join(', ')})`);
 
   return sonuclar;
 }

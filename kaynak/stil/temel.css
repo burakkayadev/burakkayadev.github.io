@@ -32,10 +32,13 @@
    100,6'da 358-359 kapanıp 637-639 açılıyor; 101'de 395 kapanıp 359-360 açılıyor). Font geç
    gelirse (blok süresinden sonra) ayrışma yalnız yedekli ilk görünümle web fontlu sonraki
    görünüm arasındadır; o görünüm içinde kayma olmaz (L-2). Kalıntı (L-5): Firefox ve WebKit'te
-   font ~100 ms'lik blok süresi içinde gelirse yerleşim görünüm içinde değişebilir. Ölçülen
-   genişlikler: TR 358 / 395 / 402 ve EN 320 / 358 px; giriş bölümünde dikey kayma TR 358 ve
-   395'te 40 px, TR 402'de 27 px. Chrome'da CLS 0. Kök çözüm 4. pakette (ana sayfa metni orada
-   değişiyor); o güne kadar hiçbir paket bu kalıntıyı büyütmez. Roboto değerleri Roboto 3
+   font ~100 ms'lik blok süresi içinde gelirse yerleşim görünüm içinde değişebilir. Firefox'ta
+   ölçülen genişlikler: TR 358 / 395 / 402 ve EN 320 / 358 px; giriş bölümünde dikey kayma TR 358
+   ve 395'te 40 px, TR 402'de 27 px. WebKit'te (Playwright WebKit 27.2) kalıntı daha geniş: font
+   40 ms gecikmeliyken 36 bileşimin (18 genişlik, TR ve EN) 36'sında yerleşim değişiyor; h1,
+   p.spot ve main.kap dikeyde en çok ~107 px kayıyor. Chrome'da CLS 0. Kök çözüm 4. pakette (ana
+   sayfa metni orada değişiyor; kabul ölçümü WebKit'i 18 genişliğin hepsinde kapsar); o güne
+   kadar hiçbir paket bu kalıntıyı büyütmez. Roboto değerleri Roboto 3
    durağan kesimleriyle ölçüldü.
    ascent = .93 / size-adjust, descent = .27 / size-adjust (Bricolage hhea 930 / -270).
    Liberation Sans ve Helvetica, Arial ile aynı genişliklerdedir.

@@ -36,6 +36,7 @@ import vm from 'node:vm';
 // derle.mjs içe aktarılırken Node sürümü package.json engines.node'a göre denetlenir (desteklenmeyen sürümde hata).
 import { KOK } from './derle.mjs';
 import { bellekDeposuKur, fmDurumu, fmGit, fmKoku } from './motor-kaydi.mjs';
+import { yerelSaat } from './surumleri-cek.mjs';
 
 export const VERI_SURUMU = 1;
 export const DIZILISLER = Object.freeze(['4-3-3', '4-4-2', '3-5-2']);
@@ -88,7 +89,7 @@ async function siteDenetle({ fetch: getir, simdi, onceki, zamanAsimi = 20_000 })
     const { lig, degerler, tutarli } = siteLigSayisi(await yanit.text());
     return { canli: true, site: { adres: SITE_ADRESI, lig, denetim: simdi().toISOString().replace(/\.\d{3}Z$/, 'Z') }, not: tutarli ? null : `touchline27.com'da birden çok lig sayısı: ${degerler.join(', ')}` };
   } catch (hata) {
-    const not = `touchline27.com'a ulaşılamadı (${hata?.cause?.code ?? hata?.message ?? 'ağ hatası'})${onceki ? `; önceki denetim (${onceki.denetim}) korunuyor` : '; önceki denetim yok'}`;
+    const not = `touchline27.com'a ulaşılamadı (${hata?.cause?.code ?? hata?.message ?? 'ağ hatası'})${onceki ? `; önceki denetim (${yerelSaat(onceki.denetim)}) korunuyor` : '; önceki denetim yok'}`;
     return { canli: false, site: onceki ?? { adres: SITE_ADRESI, lig: null, denetim: null }, not };
   }
 }
@@ -119,7 +120,7 @@ export async function ligDerlemeDenetimi({
   if (not) uyari(`UYARI: ${not}`);
   const fark = ligDenetle({ lig: oyun.lig, site });
   if (fark) uyari(`UYARI: ${fark}`);
-  else gunluk(`Lig sayısı: ${oyun.lig} (${ad}); touchline27.com ile aynı (${canli ? 'canlı denetim' : `son denetim ${site.denetim}`})`);
+  else gunluk(`Lig sayısı: ${oyun.lig} (${ad}); touchline27.com ile aynı (${canli ? 'canlı denetim' : `son denetim ${yerelSaat(site.denetim)}`})`);
   return { durum: fark ? (site.lig == null ? 'denetlenemedi' : 'farkli') : 'ayni', canli, site };
 }
 
@@ -209,7 +210,7 @@ if (import.meta.main && process.argv.includes('--derleme')) {
     console.log(`taktik-verisi: ${ad}/taktik.json ve oyun.json yazıldı`);
     console.log(`  ${taktik.planlar.length} oyun anlayışı (${taktik.kaynak.planlar}): ${taktik.planlar.map((p) => p.tr).join(', ')}`);
     console.log(`  ${taktik.dizilisler.length} diziliş: ${taktik.dizilisler.map((d) => d.ad).join(', ')}; ${Object.keys(taktik.mevkiler).length} mevki`);
-    console.log(`  oyun: ${oyun.lig} lig (${oyun.ligKadin} kadın), ${oyun.ulke} ülke, ${oyun.kulup} kulüp; touchline27.com: ${oyun.site.lig ?? '?'} lig (${oyun.site.denetim ?? 'denetlenemedi'})`);
+    console.log(`  oyun: ${oyun.lig} lig (${oyun.ligKadin} kadın), ${oyun.ulke} ülke, ${oyun.kulup} kulüp; touchline27.com: ${oyun.site.lig ?? '?'} lig (${yerelSaat(oyun.site.denetim, 'denetlenemedi')})`);
     console.log('  FM git status --porcelain: koşudan önce boş, sonra boş');
     for (const u of uyarilar) console.error(`UYARI: ${u}`);
   } catch (hata) {

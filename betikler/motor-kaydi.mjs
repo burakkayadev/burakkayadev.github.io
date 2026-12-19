@@ -44,6 +44,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // derle.mjs içe aktarılırken Node sürümü package.json engines.node'a göre denetlenir (desteklenmeyen sürümde hata).
 import { KOK } from './derle.mjs';
+import { yerelSaat } from './surumleri-cek.mjs';
 
 export const VARSAYILAN_CIKTI = join(KOK, 'veri', 'motor-kaydi.json');
 export const KAYIT_SURUMU = 1;
@@ -408,7 +409,7 @@ if (import.meta.main) {
     const br = brotliCompressSync(Buffer.from(sonuc.metin), { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
     const { createHash } = await import('node:crypto');
     console.log(`motor-kaydi: ${relative(process.cwd(), cikti) || cikti} yazıldı`);
-    console.log(`  motor ${kayit.motor.surum} (${kayit.motor.tarih}, kaynak ${kayit.motor.kaynak.slice(0, 12)}), tohum ${kayit.tohum}, ${sonuc.dosyalar.length} FM dosyası yüklendi`);
+    console.log(`  motor ${kayit.motor.surum} (${yerelSaat(kayit.motor.tarih)}, kaynak ${kayit.motor.kaynak.slice(0, 12)}), tohum ${kayit.tohum}, ${sonuc.dosyalar.length} FM dosyası yüklendi`);
     console.log(`  gol: ${kayit.gol.dakika}. dk, taraf ${kayit.gol.taraf}, ${kayit.gol.no} numara (${kayit.gol.bicim}), atakta ${kayit.atak.pas} isabetli pas; ${kayit.olaylar.length} olay`);
     console.log(`  ${KARE} kare × (22 oyuncu + top), ${Buffer.byteLength(sonuc.metin)} B, br ${br} B, md5 ${createHash('md5').update(sonuc.metin).digest('hex')}`);
     console.log('  FM git status --porcelain: koşudan önce boş, sonra boş');

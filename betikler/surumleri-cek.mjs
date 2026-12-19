@@ -55,6 +55,16 @@ export function sonDogrulamaMetni(iso) {
   return SAAT.format(zaman);
 }
 
+/**
+ * Günlükteki her tarih tek biçimde, Türkiye saatiyle (19.12.2026 23:05); dosyalardaki değerler ISO kalır. Hata
+ * atmaz: boş değer için yedek, okunamayan değer olduğu gibi döner. Öbür veri betikleri de bunu kullanır.
+ */
+export function yerelSaat(iso, yedek = 'tarihsiz') {
+  if (!iso) return yedek;
+  const zaman = new Date(iso);
+  return Number.isNaN(zaman.getTime()) ? String(iso) : SAAT.format(zaman);
+}
+
 /** İsteğe bağlı GitHub kimliği; yalnız ortamdan okunur. */
 export function tokenAl(ortam = process.env) {
   return ortam.GH_TOKEN || ortam.GITHUB_TOKEN || null;
@@ -192,12 +202,12 @@ export async function surumleriCek({
     return { durum: fark.length ? 'farkli' : 'ayni', veri: eski, farklar: fark };
   }
   if (kip === 'degisince' && !fark.length) {
-    gunluk(`Değişiklik yok, ${ad} yazılmadı; kayıtlı son doğrulama ${eski.sonDogrulama} olarak kalıyor (${ozet})`);
+    gunluk(`Değişiklik yok, ${ad} yazılmadı; kayıtlı son doğrulama ${yerelSaat(eski.sonDogrulama)} olarak kalıyor (${ozet})`);
     return { durum: 'ayni', veri: eski, farklar: fark };
   }
   await mkdir(dirname(dosya), { recursive: true });
   await writeFile(dosya, `${JSON.stringify(yeni, null, 2)}\n`);
-  gunluk(`${ad} yazıldı: ${ozet}; ${fark.length ? 'yayın verisi değişti' : 'yayın verisi aynı'}, doğrulama ${yeni.sonDogrulama}`);
+  gunluk(`${ad} yazıldı: ${ozet}; ${fark.length ? 'yayın verisi değişti' : 'yayın verisi aynı'}, doğrulama ${yerelSaat(yeni.sonDogrulama)}`);
   return { durum: 'yazildi', veri: yeni, farklar: fark };
 }
 

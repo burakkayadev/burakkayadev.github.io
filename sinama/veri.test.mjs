@@ -21,6 +21,7 @@ import {
 } from '../betikler/motor-kaydi.mjs';
 import {
   API, NOT_SAYISI, PROJELER, farklar, githubGetir, projeVerisi, sonDogrulamaMetni, surumDerlemeDenetimi, surumleriCek, tokenAl,
+  yerelSaat,
 } from '../betikler/surumleri-cek.mjs';
 import {
   DIZILISLER, PLAN_DOSYASI, ligDenetle, ligDerlemeDenetimi, planSatirlari, siteLigSayisi,
@@ -166,6 +167,15 @@ describe('surumler.json (sürüm künyesi)', () => {
     assert.ok(gunluk.includes(`Son doğrulama: ${sonDogrulamaMetni(anlik.sonDogrulama)}`), gunluk.join(' | '));
   });
 
+  test('günlükteki tarihler tek biçimde, Türkiye saatiyle; yerelSaat hata atmaz', () => {
+    assert.equal(yerelSaat('2026-12-19T20:01:37Z'), '19.12.2026 23:01');
+    assert.equal(yerelSaat('2026-12-15T22:22:08+03:00'), '15.12.2026 22:22');
+    assert.equal(yerelSaat('2026-12-19T20:01:37Z'), sonDogrulamaMetni('2026-12-19T20:01:37Z'));
+    assert.equal(yerelSaat(null), 'tarihsiz');
+    assert.equal(yerelSaat(undefined, 'denetlenemedi'), 'denetlenemedi');
+    assert.equal(yerelSaat('dün'), 'dün');
+  });
+
   test('anlık görüntü de yoksa hata verir (bölüm basılmaz)', async () => {
     const dosya = join(await geciciKlasor(), 'yok.json');
     await assert.rejects(
@@ -242,7 +252,7 @@ describe('surumler.json (sürüm künyesi)', () => {
     const ayni = await surumleriCek({ dosya, kip: 'degisince', fetch: sahteApi(anlik), simdi: zaman('2026-12-23T09:00:00Z'), ...sessiz, gunluk: (m) => gunluk.push(m) });
     assert.equal(ayni.durum, 'ayni');
     assert.deepEqual(await readFile(dosya), once);
-    assert.match(gunluk.join('\n'), /yazılmadı; kayıtlı son doğrulama 2026-12-22T09:00:00Z olarak kalıyor/);
+    assert.match(gunluk.join('\n'), /yazılmadı; kayıtlı son doğrulama 22\.12\.2026 12:00 olarak kalıyor/);
     // degisince, veri değişti: ikisi de o an.
     const degistir = (k, x) => { if (k === 'kk') x.son.assets[0].size += 1; };
     const yeni = await surumleriCek({ dosya, kip: 'degisince', fetch: sahteApi(anlik, { degistir }), simdi: zaman('2026-12-24T09:00:00Z'), ...sessiz });
@@ -495,9 +505,9 @@ describe('taktik.json ve oyun.json', () => {
     assert.match(r.gunluk.join('\n'), /Lig sayısı: 41 .*touchline27\.com ile aynı \(canlı denetim\)/);
     r = await kos(agYok);
     assert.deepEqual([r.sonuc.durum, r.sonuc.canli], ['ayni', false]);
-    assert.match(r.uyari, /^UYARI: touchline27\.com'a ulaşılamadı \(ENOTFOUND\); önceki denetim \(\S+\) korunuyor$/);
+    assert.match(r.uyari, /^UYARI: touchline27\.com'a ulaşılamadı \(ENOTFOUND\); önceki denetim \(\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}\) korunuyor$/);
     assert.doesNotMatch(r.uyari, /farklı/);
-    assert.match(r.gunluk.join('\n'), /touchline27\.com ile aynı \(son denetim \S+\)/);
+    assert.match(r.gunluk.join('\n'), /touchline27\.com ile aynı \(son denetim \d{2}\.\d{2}\.\d{4} \d{2}:\d{2}\)/);
     assert.deepEqual(await readFile(dosya), once);
 
     once = await hazirla(33);

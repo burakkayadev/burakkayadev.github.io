@@ -513,4 +513,9 @@ if (import.meta.main) {
     console.error(`Derleme başarısız: ${hata.message}`);
     process.exit(1);
   }
+  // L-7: sürüm ve lig denetimi (surumDerlemeDenetimi, ligDerlemeDenetimi) derleme çıktısına basılır: "Son doğrulama",
+  // farkta UYARI; yazmazlar, ağ yokken de çıkış 0. Alt süreçle: iki betik KOK için bu modülü içe aktarır.
+  for (const betik of ['surumleri-cek.mjs', 'taktik-verisi.mjs']) {
+    try { execFileSync(process.execPath, [join(KOK, 'betikler', betik), '--derleme'], { stdio: 'inherit' }); } catch { process.exit(1); }
+  }
 }

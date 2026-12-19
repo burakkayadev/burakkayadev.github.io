@@ -21,7 +21,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 // derle.mjs içe aktarılırken Node sürümü package.json engines.node'a göre denetlenir (desteklenmeyen sürümde hata).
 import { KOK } from './derle.mjs';
-import { API, githubGetir, tokenAl } from './surumleri-cek.mjs';
+import { API, githubGetir, tokenAl, yerelSaat } from './surumleri-cek.mjs';
 
 export const VARSAYILAN_DOSYA = join(KOK, 'veri', 'winget-katalog.json');
 export const VERI_SURUMU = 1;
@@ -175,7 +175,7 @@ if (import.meta.main) {
       const adaylar = eski.paketler.map((p) => [p.kimlik, p.ad, p.kategori]);
       const { katalog, eksikler } = await katalogUret({ adaylar });
       for (const e of eksikler) console.error(`EKSİK: ${e.kimlik} (${e.yol}): ${e.hata}`);
-      console.log(`${ad}: ${katalog.paketler.length}/${adaylar.length} kimlik ${katalog.denetim.depo}@${katalog.denetim.commit.slice(0, 12)} üzerinde doğrulandı (${katalog.denetim.tarih})`);
+      console.log(`${ad}: ${katalog.paketler.length}/${adaylar.length} kimlik ${katalog.denetim.depo}@${katalog.denetim.commit.slice(0, 12)} üzerinde doğrulandı (${yerelSaat(katalog.denetim.tarih)})`);
       if (eksikler.length || katalog.paketler.length < EN_AZ) process.exit(1);
     } else {
       const { katalog, eksikler } = await katalogUret();
@@ -186,7 +186,7 @@ if (import.meta.main) {
       await writeFile(dosya, metin);
       const { brotliCompressSync, constants } = await import('node:zlib');
       const br = brotliCompressSync(Buffer.from(metin), { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
-      console.log(`${ad} yazıldı: ${katalog.paketler.length}/${katalog.denetim.aday} kimlik doğrulandı (${katalog.denetim.depo}@${katalog.denetim.commit.slice(0, 12)}, ${katalog.denetim.tarih}); ${Buffer.byteLength(metin)} B, br ${br} B`);
+      console.log(`${ad} yazıldı: ${katalog.paketler.length}/${katalog.denetim.aday} kimlik doğrulandı (${katalog.denetim.depo}@${katalog.denetim.commit.slice(0, 12)}, ${yerelSaat(katalog.denetim.tarih)}); ${Buffer.byteLength(metin)} B, br ${br} B`);
     }
   } catch (hata) {
     console.error(`winget-katalog başarısız: ${hata.message}`);

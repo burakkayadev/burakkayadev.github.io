@@ -5,6 +5,7 @@
 //   node betikler/taktik-verisi.mjs                   iki dosyayı yazar; touchline27.com'daki lig sayısıyla karşılaştırır
 //   node betikler/taktik-verisi.mjs --fm <FM kökü>    FM deposu (varsayılan: FM_KOK ortam değişkeni, yoksa ../FM)
 //   node betikler/taktik-verisi.mjs --cikti <klasör>  başka klasöre yazar (sınama, karşılaştırma)
+//   node betikler/taktik-verisi.mjs --derleme [--dosya <oyun.json>]  derleme denetimi: FM gerekmez, yazmaz, çıkış 0
 //
 // taktik.json
 //   planlar: 6 oyun anlayışı. kimlik, tr, en, dTr, dEn ve ins (talimatlar) src/game/squad-build.js:11-16'daki
@@ -19,8 +20,10 @@
 //   lig, ligKadin, ulke, kulup: src/data/leagues.js'teki etkin ligler (lig ve kadın ligi sayısı, ülke sayısı,
 //   clubCount toplamı).
 //   site: touchline27.com ana sayfasında yazan lig sayısı ve denetim zamanı. Oyunun verisiyle farklıysa betik
-//   UYARI basar (çıkış yine 0); ligDenetle() aynı uyarıyı derlemeye verir. Siteye ulaşılamazsa önceki denetim
-//   korunur ve uyarı basılır.
+//   UYARI basar (çıkış yine 0). Siteye ulaşılamazsa önceki denetim korunur ve uyarı basılır.
+// Derleme denetimi (ligDerlemeDenetimi, --derleme) aynı karşılaştırmayı oyun.json'a yazmadan ve FM'siz yapar: site
+// canlı okunur, ulaşılamazsa oyun.json'daki son denetim kullanılır; farklıysa ya da denetlenemediyse UYARI, çıkış 0.
+// npm run build bu uyarıyı ancak derle.mjs onu çağırırsa basar.
 // FM çalışma ağacı koşudan önce ve sonra temiz olmalıdır (git status --porcelain boş); değilse betik yazmaz.
 
 import { createHash } from 'node:crypto';
@@ -78,16 +81,46 @@ export function ligDenetle(oyun) {
   return null;
 }
 
-async function siteDenetle({ fetch: getir, simdi, onceki }) {
+async function siteDenetle({ fetch: getir, simdi, onceki, zamanAsimi = 20_000 }) {
   try {
-    const yanit = await getir(SITE_ADRESI, { headers: { 'user-agent': 'site-derleme' }, signal: AbortSignal.timeout(20_000) });
+    const yanit = await getir(SITE_ADRESI, { headers: { 'user-agent': 'site-derleme' }, signal: AbortSignal.timeout(zamanAsimi) });
     if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
     const { lig, degerler, tutarli } = siteLigSayisi(await yanit.text());
-    return { site: { adres: SITE_ADRESI, lig, denetim: simdi().toISOString().replace(/\.\d{3}Z$/, 'Z') }, not: tutarli ? null : `touchline27.com'da birden çok lig sayısı: ${degerler.join(', ')}` };
+    return { canli: true, site: { adres: SITE_ADRESI, lig, denetim: simdi().toISOString().replace(/\.\d{3}Z$/, 'Z') }, not: tutarli ? null : `touchline27.com'da birden çok lig sayısı: ${degerler.join(', ')}` };
   } catch (hata) {
     const not = `touchline27.com'a ulaşılamadı (${hata?.cause?.code ?? hata?.message ?? 'ağ hatası'})${onceki ? `; önceki denetim (${onceki.denetim}) korunuyor` : '; önceki denetim yok'}`;
-    return { site: onceki ?? { adres: SITE_ADRESI, lig: null, denetim: null }, not };
+    return { canli: false, site: onceki ?? { adres: SITE_ADRESI, lig: null, denetim: null }, not };
   }
+}
+
+/**
+ * Derleme denetimi: oyun.json'daki lig sayısı touchline27.com'daki değerle karşılaştırılır. Site canlı okunur;
+ * ulaşılamazsa oyun.json'daki son denetim (tarihli) kullanılır. Dosyaya yazmaz, FM gerektirmez, hata atmaz; farklıysa
+ * ya da hiç denetlenemediyse UYARI basar. Dönüş { durum: 'ayni' | 'farkli' | 'denetlenemedi' | 'yok', canli?, site? }.
+ */
+export async function ligDerlemeDenetimi({
+  dosya = join(KOK, 'veri', 'oyun.json'),
+  fetch = globalThis.fetch,
+  simdi = () => new Date(),
+  zamanAsimi = 10_000,
+  gunluk = console.log,
+  uyari = console.error,
+} = {}) {
+  const ad = relative(KOK, dosya) || dosya;
+  let oyun;
+  try {
+    oyun = JSON.parse(await readFile(dosya, 'utf8'));
+  } catch (hata) {
+    uyari(`UYARI: ${ad} okunamadı (${hata.code ?? hata.message}); lig sayısı denetlenemedi`);
+    return { durum: 'yok' };
+  }
+  const onceki = oyun.site ? { adres: oyun.site.adres ?? SITE_ADRESI, lig: oyun.site.lig ?? null, denetim: oyun.site.denetim ?? null } : null;
+  const { site, not, canli } = await siteDenetle({ fetch, simdi, onceki, zamanAsimi });
+  if (not) uyari(`UYARI: ${not}`);
+  const fark = ligDenetle({ lig: oyun.lig, site });
+  if (fark) uyari(`UYARI: ${fark}`);
+  else gunluk(`Lig sayısı: ${oyun.lig} (${ad}); touchline27.com ile aynı (${canli ? 'canlı denetim' : `son denetim ${site.denetim}`})`);
+  return { durum: fark ? (site.lig == null ? 'denetlenemedi' : 'farkli') : 'ayni', canli, site };
 }
 
 /**
@@ -151,7 +184,15 @@ export async function taktikVerisiUret({ fm = fmKoku(), fetch = globalThis.fetch
   return { taktik, oyun, uyarilar, fmOnce, fmSonra };
 }
 
-if (import.meta.main) {
+if (import.meta.main && process.argv.includes('--derleme')) {
+  const i = process.argv.indexOf('--dosya');
+  try {
+    await ligDerlemeDenetimi(i > -1 ? { dosya: resolve(process.argv[i + 1]) } : {});
+  } catch (hata) {
+    console.error(`taktik-verisi --derleme başarısız: ${hata.message}`);
+    process.exit(1);
+  }
+} else if (import.meta.main) {
   const arg = (ad) => {
     const i = process.argv.indexOf(ad);
     return i > -1 ? process.argv[i + 1] : undefined;

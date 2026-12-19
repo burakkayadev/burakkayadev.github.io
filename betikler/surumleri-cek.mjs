@@ -5,16 +5,24 @@
 //   node betikler/surumleri-cek.mjs              API'den çeker ve dosyayı yazar
 //   node betikler/surumleri-cek.mjs --denetle    yalnız karşılaştırır: anlık görüntü canlı API ile aynı mı (yazmaz)
 //   node betikler/surumleri-cek.mjs --degisince  yalnız yayın verisi değiştiyse yazar (zamanlı iş için)
+//   node betikler/surumleri-cek.mjs --derleme    derleme denetimi: yazmaz, çıkışı 0, "Son doğrulama" basar
 //   node betikler/surumleri-cek.mjs --dosya <yol>  başka anlık görüntü dosyası (sınama, karşılaştırma)
 //
 // Alanlar API'deki adları ve değerleriyle birebir tutulur: son yayın için tag_name, published_at, html_url ve
 // her dosya için name, size, digest, browser_download_url (sıra API'deki gibi). yayinlar: taslak olmayan bütün
 // yayınlar, yeniden eskiye (tag_name, name, published_at, prerelease, html_url); ilk 3'ünde sürüm notu (body)
 // özgün diliyle durur. "Son 90 günde N yayın" ve proje sayfasındaki son 3 sürüm notu buradan derlenir.
-// sonDogrulama: API'nin bu veriyi son doğruladığı an (UTC).
+// sonDogrulama: canlı API'nin bu dosyadaki veriyi en son doğruladığı ve bunun dosyaya yazıldığı an (UTC). Her
+// yazışta tazelenir. Yazmayan doğrulamalar kayda geçmez: denetle ve derleme kipleri, bir de degisince kipinde veri
+// aynıyken (zamanlı iş, yalnız tarihi değişen dosya için PR açmasın diye).
+// veriDegisimi: yayın verisinin (projeler) en son değiştiği an (UTC). Veri aynıyken yazışta önceki değer korunur;
+// alanı olmayan eski dosyada önceki sonDogrulama alınır.
 //
 // Ağ yoksa ya da API yanıt vermezse anlık görüntü kullanılır: dosyaya dokunulmaz, "Son doğrulama: {tarih}"
-// basılır ve çıkış 0 olur (künye bu tarihi gösterir). Hiç anlık görüntü yoksa çıkış 1 (bölüm basılmaz).
+// basılır ve çıkış 0 olur. Hiç anlık görüntü yoksa çıkış 1; derleme kipinde UYARI ve çıkış 0 (sürüm künyesi
+// basılmaz). Derleme kipi (surumDerlemeDenetimi) derlemenin çağırması içindir: npm run build bu satırları ancak
+// derle.mjs onu çağırırsa basar. Künyenin bu tarihi sayfada göstermesi ana sayfa paketinin işi (şartname
+// bölüm 5, "Durumlar").
 // Kimlik isteğe bağlıdır: GH_TOKEN ya da GITHUB_TOKEN ortam değişkeni (yoksa kimliksiz istek; saatte 60).
 // Token yalnız Authorization başlığına girer; dosyaya, günlüğe ya da hata metnine yazılmaz. API adresi
 // GITHUB_API_URL ile değişebilir (Actions'ın kendi değişkeni; sınamada ulaşılamayan adres vermek için).
@@ -169,20 +177,22 @@ export async function surumleriCek({
     gunluk(`Son doğrulama: ${sonDogrulamaMetni(eski.sonDogrulama)}`);
     return { durum: 'anlik', veri: eski };
   }
+  const fark = eski ? farklar(eski.projeler, projeler) : ['/'];
+  const an = simdi().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const yeni = {
     surum: VERI_SURUMU,
     kaynak: 'GitHub Releases API',
-    sonDogrulama: simdi().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    sonDogrulama: an,
+    veriDegisimi: fark.length ? an : (eski.veriDegisimi ?? eski.sonDogrulama),
     projeler,
   };
-  const fark = eski ? farklar(eski.projeler, projeler) : ['/'];
   const ozet = PROJELER.map((p) => `${p.ad} ${projeler[p.kimlik].son.tag_name} (${projeler[p.kimlik].son.published_at.slice(0, 10)}, ${projeler[p.kimlik].son.assets.length} dosya, ${projeler[p.kimlik].yayinlar.length} yayın)`).join('; ');
   if (kip === 'denetle') {
     gunluk(fark.length ? `FARKLI: ${ad} canlı API'den ayrışıyor: ${fark.join(', ')}` : `AYNI: ${ad} canlı API ile birebir (${ozet})`);
     return { durum: fark.length ? 'farkli' : 'ayni', veri: eski, farklar: fark };
   }
   if (kip === 'degisince' && !fark.length) {
-    gunluk(`Değişiklik yok, ${ad} yazılmadı (${ozet})`);
+    gunluk(`Değişiklik yok, ${ad} yazılmadı; kayıtlı son doğrulama ${eski.sonDogrulama} olarak kalıyor (${ozet})`);
     return { durum: 'ayni', veri: eski, farklar: fark };
   }
   await mkdir(dirname(dosya), { recursive: true });
@@ -191,13 +201,58 @@ export async function surumleriCek({
   return { durum: 'yazildi', veri: yeni, farklar: fark };
 }
 
+/**
+ * Derleme denetimi: anlık görüntü canlı API ile karşılaştırılır. Dosyaya hiçbir koşulda yazılmaz ve hata atılmaz;
+ * derleme ağdan bağımsız tamamlanır, sayfalar yalnız anlık görüntüden derlenir (çıktı belirlenimci kalır). Her
+ * durumda anlık görüntüdeki "Son doğrulama: {tarih}" basılır; API'ye ulaşılamazsa ya da canlı veri ayrışırsa UYARI.
+ * Dönüş { durum: 'ayni' | 'farkli' | 'anlik' | 'yok', farklar?, sonDogrulama? }.
+ */
+export async function surumDerlemeDenetimi({
+  dosya = VARSAYILAN_DOSYA,
+  fetch = globalThis.fetch,
+  token = tokenAl(),
+  taban = process.env.GITHUB_API_URL || API,
+  zamanAsimi = 10_000,
+  gunluk = console.log,
+  uyari = console.error,
+} = {}) {
+  const ad = relative(KOK, dosya) || dosya;
+  let eski;
+  let tarih;
+  try {
+    eski = JSON.parse(await readFile(dosya, 'utf8'));
+    tarih = sonDogrulamaMetni(eski.sonDogrulama);
+  } catch (hata) {
+    uyari(`UYARI: ${ad} okunamadı (${hata.code ?? hata.message}); sürüm künyesi basılmaz`);
+    return { durum: 'yok' };
+  }
+  let projeler;
+  try {
+    projeler = await surumleriGetir({ fetch, token, taban, zamanAsimi });
+  } catch (hata) {
+    uyari(`UYARI: ${hata.message}. Anlık görüntü kullanılıyor (${ad}).`);
+    gunluk(`Son doğrulama: ${tarih}`);
+    return { durum: 'anlik', sonDogrulama: eski.sonDogrulama };
+  }
+  const fark = farklar(eski.projeler, projeler);
+  if (fark.length) uyari(`UYARI: ${ad} canlı API'den ayrışıyor (${fark.join(', ')}); tazelemek için: node betikler/surumleri-cek.mjs`);
+  else gunluk(`Sürüm verisi: ${ad} canlı API ile aynı`);
+  gunluk(`Son doğrulama: ${tarih}`);
+  return { durum: fark.length ? 'farkli' : 'ayni', farklar: fark, sonDogrulama: eski.sonDogrulama };
+}
+
 if (import.meta.main) {
   const arg = process.argv.slice(2);
   const i = arg.indexOf('--dosya');
   const kip = arg.includes('--denetle') ? 'denetle' : arg.includes('--degisince') ? 'degisince' : 'yaz';
   try {
-    const sonuc = await surumleriCek({ kip, ...(i > -1 ? { dosya: resolve(arg[i + 1]) } : {}) });
-    if (sonuc.durum === 'farkli') process.exit(1);
+    const dosya = i > -1 ? { dosya: resolve(arg[i + 1]) } : {};
+    if (arg.includes('--derleme')) {
+      await surumDerlemeDenetimi(dosya);
+    } else {
+      const sonuc = await surumleriCek({ kip, ...dosya });
+      if (sonuc.durum === 'farkli') process.exit(1);
+    }
   } catch (hata) {
     console.error(`surumleri-cek başarısız: ${hata.message}`);
     process.exit(1);

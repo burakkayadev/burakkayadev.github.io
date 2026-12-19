@@ -3,10 +3,11 @@
 // onu okuyan sınamalar FM yoksa (CI) gerekçesiyle atlanır; yerelde (FM_KOK ya da ../FM) hepsi koşar.
 
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { copyFile, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
@@ -19,9 +20,11 @@ import {
   sahaKoordinati,
 } from '../betikler/motor-kaydi.mjs';
 import {
-  API, NOT_SAYISI, PROJELER, farklar, githubGetir, projeVerisi, sonDogrulamaMetni, surumleriCek, tokenAl,
+  API, NOT_SAYISI, PROJELER, farklar, githubGetir, projeVerisi, sonDogrulamaMetni, surumDerlemeDenetimi, surumleriCek, tokenAl,
 } from '../betikler/surumleri-cek.mjs';
-import { DIZILISLER, PLAN_DOSYASI, ligDenetle, planSatirlari, siteLigSayisi } from '../betikler/taktik-verisi.mjs';
+import {
+  DIZILISLER, PLAN_DOSYASI, ligDenetle, ligDerlemeDenetimi, planSatirlari, siteLigSayisi,
+} from '../betikler/taktik-verisi.mjs';
 import {
   ADAYLAR, EN_AZ, KATEGORILER, KIMLIK_DESENI, kimlikDenetle, manifestYolu, surumKarsilastir,
 } from '../betikler/winget-katalog.mjs';
@@ -90,6 +93,8 @@ describe('surumler.json (sürüm künyesi)', () => {
   test('üç projenin son yayını: tag_name, published_at ve dosya başına name/size/digest/browser_download_url', () => {
     assert.equal(anlik.surum, 1);
     assert.match(anlik.sonDogrulama, ISO_Z);
+    assert.match(anlik.veriDegisimi, ISO_Z);
+    assert.ok(anlik.veriDegisimi <= anlik.sonDogrulama, 'veri değişimi son doğrulamadan sonra olamaz');
     assert.deepEqual(Object.keys(anlik.projeler), PROJELER.map((p) => p.kimlik));
     for (const p of PROJELER) {
       const v = anlik.projeler[p.kimlik];
@@ -184,6 +189,7 @@ describe('surumler.json (sürüm künyesi)', () => {
     const metin = await readFile(dosya, 'utf8');
     assert.deepEqual(JSON.parse(metin).projeler, anlik.projeler);
     assert.equal(JSON.parse(metin).sonDogrulama, '2026-12-20T08:00:00Z');
+    assert.equal(JSON.parse(metin).veriDegisimi, '2026-12-20T08:00:00Z');
     assert.equal(metin.includes(SAHTE_TOKEN), false);
     assert.equal(gunluk.join('\n').includes(SAHTE_TOKEN), false);
     // Yanıt gövdesi token'ı geri yansıtsa bile hata metnine girmez.
@@ -212,6 +218,76 @@ describe('surumler.json (sürüm künyesi)', () => {
     assert.equal((await surumleriCek({ dosya, kip: 'degisince', fetch: sahteApi(anlik), ...sessiz })).durum, 'ayni');
     assert.deepEqual(await readFile(dosya), once);
     assert.deepEqual(farklar({ a: [1, 2] }, { a: [1, 3], b: 1 }), ['/a/1', '/b']);
+  });
+
+  test('sonDogrulama her yazışta tazelenir, veriDegisimi yalnız veri değişince; degisince kipi veri aynıyken yazmaz', async () => {
+    const dosya = join(await geciciKlasor(), 'surumler.json');
+    const sessiz = { gunluk: () => {}, uyari: () => {}, token: null, taban: API };
+    const zaman = (iso) => () => new Date(iso);
+    const oku = async () => JSON.parse(await readFile(dosya, 'utf8'));
+    // Alanı olmayan eski dosya: veri aynıyken veri değişimi olarak önceki sonDogrulama alınır.
+    const { veriDegisimi: _yok, ...eski } = anlik;
+    await writeFile(dosya, `${JSON.stringify({ ...eski, sonDogrulama: '2026-12-01T00:00:00Z' }, null, 2)}\n`);
+    await surumleriCek({ dosya, fetch: sahteApi(anlik), simdi: zaman('2026-12-21T09:00:00Z'), ...sessiz });
+    let v = await oku();
+    assert.deepEqual([v.sonDogrulama, v.veriDegisimi], ['2026-12-21T09:00:00Z', '2026-12-01T00:00:00Z']);
+    assert.deepEqual(v.projeler, anlik.projeler);
+    // Veri aynıyken yazış: doğrulama tazelenir, veri değişimi korunur.
+    await surumleriCek({ dosya, fetch: sahteApi(anlik), simdi: zaman('2026-12-22T09:00:00Z'), ...sessiz });
+    v = await oku();
+    assert.deepEqual([v.sonDogrulama, v.veriDegisimi], ['2026-12-22T09:00:00Z', '2026-12-01T00:00:00Z']);
+    // degisince, veri aynı: dosya yazılmaz; kayıtlı doğrulama olduğu gibi kalır ve günlükte söylenir.
+    const once = await readFile(dosya);
+    const gunluk = [];
+    const ayni = await surumleriCek({ dosya, kip: 'degisince', fetch: sahteApi(anlik), simdi: zaman('2026-12-23T09:00:00Z'), ...sessiz, gunluk: (m) => gunluk.push(m) });
+    assert.equal(ayni.durum, 'ayni');
+    assert.deepEqual(await readFile(dosya), once);
+    assert.match(gunluk.join('\n'), /yazılmadı; kayıtlı son doğrulama 2026-12-22T09:00:00Z olarak kalıyor/);
+    // degisince, veri değişti: ikisi de o an.
+    const degistir = (k, x) => { if (k === 'kk') x.son.assets[0].size += 1; };
+    const yeni = await surumleriCek({ dosya, kip: 'degisince', fetch: sahteApi(anlik, { degistir }), simdi: zaman('2026-12-24T09:00:00Z'), ...sessiz });
+    assert.equal(yeni.durum, 'yazildi');
+    v = await oku();
+    assert.deepEqual([v.sonDogrulama, v.veriDegisimi], ['2026-12-24T09:00:00Z', '2026-12-24T09:00:00Z']);
+    assert.equal(v.projeler.kk.son.assets[0].size, anlik.projeler.kk.son.assets[0].size + 1);
+  });
+
+  test('derleme denetimi yazmaz, hata atmaz; ağ yokken, veri aynıyken ve ayrışınca "Son doğrulama" basılır', async () => {
+    const klasor = await geciciKlasor();
+    const dosya = join(klasor, 'surumler.json');
+    await copyFile(join(VERI, 'surumler.json'), dosya);
+    const once = await readFile(dosya);
+    const beklenen = `Son doğrulama: ${sonDogrulamaMetni(anlik.sonDogrulama)}`;
+    const kos = async (fetch, ek = {}) => {
+      const gunluk = [];
+      const uyari = [];
+      const sonuc = await surumDerlemeDenetimi({ dosya, token: SAHTE_TOKEN, taban: API, fetch, gunluk: (m) => gunluk.push(m), uyari: (m) => uyari.push(m), ...ek });
+      const metin = [...gunluk, ...uyari].join('\n');
+      assert.equal(metin.includes(SAHTE_TOKEN), false, 'token günlükte');
+      return { sonuc, gunluk, uyari };
+    };
+    const agYok = await kos(async () => { throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } }); });
+    assert.equal(agYok.sonuc.durum, 'anlik');
+    assert.deepEqual(agYok.gunluk, [beklenen]);
+    assert.match(agYok.uyari.join('\n'), /^UYARI: GitHub API'ye ulaşılamadı: \/repos\/\S+\/releases\/latest \(ECONNREFUSED\)\. Anlık görüntü kullanılıyor/);
+    const ayni = await kos(sahteApi(anlik));
+    assert.equal(ayni.sonuc.durum, 'ayni');
+    assert.deepEqual(ayni.uyari, []);
+    assert.equal(ayni.gunluk.at(-1), beklenen);
+    const farkli = await kos(sahteApi(anlik, { degistir: (k, v) => { if (k === 'kk') v.son.assets[0].size += 1; } }));
+    assert.equal(farkli.sonuc.durum, 'farkli');
+    assert.match(farkli.uyari.join('\n'), /^UYARI: .*canlı API'den ayrışıyor \(\/kk\/son\/assets\/0\/size\); tazelemek için: node betikler\/surumleri-cek\.mjs$/);
+    assert.equal(farkli.gunluk.at(-1), beklenen);
+    assert.deepEqual(await readFile(dosya), once);
+    // Anlık görüntü yoksa ya da tarihi bozuksa derleme düşmez: UYARI, künye basılmaz.
+    const yok = await kos(async () => { throw new Error('çağrılmamalı'); }, { dosya: join(klasor, 'yok.json') });
+    assert.equal(yok.sonuc.durum, 'yok');
+    assert.match(yok.uyari.join('\n'), /okunamadı \(ENOENT\); sürüm künyesi basılmaz/);
+    await writeFile(join(klasor, 'bozuk.json'), `${JSON.stringify({ ...anlik, sonDogrulama: 'dün' })}\n`);
+    const bozuk = await kos(async () => { throw new Error('çağrılmamalı'); }, { dosya: join(klasor, 'bozuk.json') });
+    assert.equal(bozuk.sonuc.durum, 'yok');
+    assert.match(bozuk.uyari.join('\n'), /Son doğrulama tarihi okunamadı: dün/);
+    assert.deepEqual(readdirSync(klasor).sort(), ['bozuk.json', 'surumler.json']);
   });
 });
 
@@ -393,6 +469,54 @@ describe('taktik.json ve oyun.json', () => {
     assert.deepEqual(siteLigSayisi('lig yok'), { lig: null, degerler: [], tutarli: false });
   });
 
+  test('derleme lig denetimi yazmaz, FM istemez: site 33 derse ya da ulaşılamayıp son denetim 33 ise UYARI (41/33)', async () => {
+    const klasor = await geciciKlasor();
+    const dosya = join(klasor, 'oyun.json');
+    const hazirla = async (siteLig) => {
+      await writeFile(dosya, `${JSON.stringify({ ...oyun, lig: 41, site: { ...oyun.site, lig: siteLig, uyusuyor: siteLig === 41 } }, null, 2)}\n`);
+      return readFile(dosya);
+    };
+    const site = (n) => async () => ({ ok: true, status: 200, text: async () => `<p>${n} lig, 736 kulüp</p><meta content="${n} lig">` });
+    const agYok = async () => { throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } }); };
+    const kos = async (fetch) => {
+      const gunluk = [];
+      const uyari = [];
+      const sonuc = await ligDerlemeDenetimi({ dosya, fetch, simdi: () => new Date('2026-12-20T08:00:00Z'), gunluk: (m) => gunluk.push(m), uyari: (m) => uyari.push(m) });
+      return { sonuc, gunluk, uyari: uyari.join('\n') };
+    };
+    const farkli = /^UYARI: Lig sayısı farklı: oyunun verisinde 41, touchline27\.com'da 33$/m;
+
+    let once = await hazirla(41);
+    let r = await kos(site(33));
+    assert.deepEqual([r.sonuc.durum, r.sonuc.canli, r.sonuc.site.lig], ['farkli', true, 33]);
+    assert.match(r.uyari, farkli);
+    r = await kos(site(41));
+    assert.deepEqual([r.sonuc.durum, r.uyari], ['ayni', '']);
+    assert.match(r.gunluk.join('\n'), /Lig sayısı: 41 .*touchline27\.com ile aynı \(canlı denetim\)/);
+    r = await kos(agYok);
+    assert.deepEqual([r.sonuc.durum, r.sonuc.canli], ['ayni', false]);
+    assert.match(r.uyari, /^UYARI: touchline27\.com'a ulaşılamadı \(ENOTFOUND\); önceki denetim \(\S+\) korunuyor$/);
+    assert.doesNotMatch(r.uyari, /farklı/);
+    assert.match(r.gunluk.join('\n'), /touchline27\.com ile aynı \(son denetim \S+\)/);
+    assert.deepEqual(await readFile(dosya), once);
+
+    once = await hazirla(33);
+    r = await kos(agYok);
+    assert.deepEqual([r.sonuc.durum, r.sonuc.canli, r.sonuc.site.lig], ['farkli', false, 33]);
+    assert.match(r.uyari, /UYARI: touchline27\.com'a ulaşılamadı/);
+    assert.match(r.uyari, farkli);
+    assert.deepEqual(await readFile(dosya), once);
+
+    await writeFile(dosya, `${JSON.stringify({ ...oyun, lig: 41, site: undefined })}\n`);
+    r = await kos(agYok);
+    assert.equal(r.sonuc.durum, 'denetlenemedi');
+    assert.match(r.uyari, /önceki denetim yok/);
+    assert.match(r.uyari, /UYARI: touchline27\.com'daki lig sayısı denetlenemedi \(oyunun verisi: 41\)/);
+    r = await ligDerlemeDenetimi({ dosya: join(klasor, 'yok.json'), fetch: agYok, gunluk: () => {}, uyari: () => {} });
+    assert.equal(r.durum, 'yok');
+    assert.deepEqual(readdirSync(klasor), ['oyun.json']);
+  });
+
   test('oyun.json sayıları FM\'deki etkin liglerle aynı', { skip: FM_YOK }, async () => {
     const { LEAGUES } = await import(pathToFileURL(join(FM, 'src', 'data', 'leagues.js')).href);
     const etkin = LEAGUES.filter((l) => l.active);
@@ -400,6 +524,53 @@ describe('taktik.json ve oyun.json', () => {
     assert.equal(oyun.ligKadin, etkin.filter((l) => l.gender === 'F').length);
     assert.equal(oyun.ulke, new Set(etkin.map((l) => l.countryCode)).size);
     assert.equal(oyun.kulup, etkin.reduce((n, l) => n + (Number(l.clubCount) || 0), 0));
+  });
+});
+
+/** Betiği alt süreçte koşar (olay döngüsü açık kalır: vekil sunucu bağlantıları kesebilsin). */
+function altSurec(betik, argumanlar, env) {
+  return new Promise((coz, reddet) => {
+    const c = spawn(process.execPath, [join(KOK, 'betikler', betik), ...argumanlar], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+    let cikti = '';
+    let hata = '';
+    c.stdout.setEncoding('utf8').on('data', (d) => { cikti += d; });
+    c.stderr.setEncoding('utf8').on('data', (d) => { hata += d; });
+    const sure = setTimeout(() => c.kill(), 60_000);
+    c.on('error', reddet);
+    c.on('close', (durum) => { clearTimeout(sure); coz({ durum, cikti, hata }); });
+  });
+}
+
+describe('derleme denetimi: alt süreç, ağ kapalı (NODE_USE_ENV_PROXY ve bağlantıyı kesen vekil)', () => {
+  test('--derleme: çıkış 0, "Son doğrulama" basılır, 41/33 farkı UYARI, dosyalar değişmez, token günlükte yok', async () => {
+    const anlik = veriOku('surumler.json');
+    const klasor = await geciciKlasor();
+    const surumYolu = join(klasor, 'surumler.json');
+    const oyunYolu = join(klasor, 'oyun.json');
+    await copyFile(join(VERI, 'surumler.json'), surumYolu);
+    const oyun = veriOku('oyun.json');
+    await writeFile(oyunYolu, `${JSON.stringify({ ...oyun, lig: 41, site: { ...oyun.site, lig: 33, uyusuyor: false } }, null, 2)}\n`);
+    const once = [await readFile(surumYolu), await readFile(oyunYolu)];
+    const vekil = createServer((soket) => soket.destroy());
+    await new Promise((coz) => vekil.listen(0, '127.0.0.1', coz));
+    const adres = `http://127.0.0.1:${vekil.address().port}`;
+    const env = { ...process.env, NODE_USE_ENV_PROXY: '1', HTTPS_PROXY: adres, HTTP_PROXY: adres, NO_PROXY: '', GH_TOKEN: SAHTE_TOKEN };
+    for (const ad of ['https_proxy', 'http_proxy', 'no_proxy', 'GITHUB_TOKEN']) delete env[ad];
+    try {
+      const a = await altSurec('surumleri-cek.mjs', ['--derleme', '--dosya', surumYolu], env);
+      const b = await altSurec('taktik-verisi.mjs', ['--derleme', '--dosya', oyunYolu], env);
+      assert.equal(a.durum, 0, a.hata);
+      assert.equal(b.durum, 0, b.hata);
+      assert.ok(a.cikti.includes(`Son doğrulama: ${sonDogrulamaMetni(anlik.sonDogrulama)}`), `${a.cikti}\n${a.hata}`);
+      assert.match(a.hata, /^UYARI: GitHub API'ye ulaşılamadı: .*Anlık görüntü kullanılıyor/m);
+      assert.match(b.hata, /^UYARI: touchline27\.com'a ulaşılamadı/m);
+      assert.match(b.hata, /^UYARI: Lig sayısı farklı: oyunun verisinde 41, touchline27\.com'da 33$/m);
+      for (const r of [a, b]) assert.equal(`${r.cikti}${r.hata}`.includes(SAHTE_TOKEN), false, 'token günlükte');
+      assert.deepEqual([await readFile(surumYolu), await readFile(oyunYolu)], once);
+      assert.deepEqual(readdirSync(klasor).sort(), ['oyun.json', 'surumler.json']);
+    } finally {
+      await new Promise((coz) => vekil.close(coz));
+    }
   });
 });
 

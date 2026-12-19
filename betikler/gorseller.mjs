@@ -117,6 +117,7 @@ export function manifestDenetle(manifest, { kok = KOK, dosyalar = true } = {}) {
       const ek = `${e} (${k.dil})`;
       if (![...DILLER, 'ortak'].includes(k.dil)) hatalar.push(`${ek}: dil geçersiz`);
       for (const alan of ['komut', 'tarih', 'surum']) if (!dolu(k.kaynak?.[alan])) hatalar.push(`${ek}: kaynak.${alan} yok`);
+      for (const alan of ['komut', 'tarih', 'surum']) if (!dolu(k.turevUretim?.[alan])) hatalar.push(`${ek}: turevUretim.${alan} yok`);
       if (!Number.isInteger(k.genislik) || !Number.isInteger(k.yukseklik) || k.genislik <= 0 || k.yukseklik <= 0) hatalar.push(`${ek}: genişlik ya da yükseklik yok`);
       if (!(k.bayt > 0 && k.bayt <= OZGUN_SINIRI)) hatalar.push(`${ek}: özgün ${k.bayt} B, sınır ${OZGUN_SINIRI} B`);
       dosyaDenetle(k.ozgun ?? '', k, `${ek} özgün`);
@@ -145,6 +146,7 @@ export function manifestDenetle(manifest, { kok = KOK, dosyalar = true } = {}) {
     if (o.genislik !== OG_BOYUT.genislik || o.yukseklik !== OG_BOYUT.yukseklik) hatalar.push(`${e}: ${o.genislik}x${o.yukseklik}, beklenen 1200x630`);
     if (!(o.bayt > 0 && o.bayt <= OG_SINIRI)) hatalar.push(`${e}: ${o.bayt} B, sınır ${OG_SINIRI} B`);
     if (!dolu(o.alt)) hatalar.push(`${e}: alt metni yok`);
+    for (const alan of ['komut', 'tarih', 'surum']) if (!dolu(o[alan])) hatalar.push(`${e}: ${alan} yok`);
     if (!kimlikler.has(o.kare)) hatalar.push(`${e}: kare ${o.kare} kaynak.json'da yok`);
     dosyaDenetle(o.dosya ?? '', o, e);
   }
@@ -152,14 +154,17 @@ export function manifestDenetle(manifest, { kok = KOK, dosyalar = true } = {}) {
   const kokOg = manifest.kokOg;
   if (!kokOg || kokOg.genislik !== OG_BOYUT.genislik || kokOg.yukseklik !== OG_BOYUT.yukseklik || !(kokOg.bayt > 0 && kokOg.bayt <= OG_SINIRI)) {
     hatalar.push('kök og.jpg: kayıt yok ya da 1200x630 / 200 KB dışında');
-  } else dosyaDenetle('og.jpg', kokOg, 'kök og.jpg', { taban: kok });
+  } else {
+    for (const alan of ['komut', 'tarih', 'surum']) if (!dolu(kokOg[alan])) hatalar.push(`kök og.jpg: ${alan} yok`);
+    dosyaDenetle('og.jpg', kokOg, 'kök og.jpg', { taban: kok });
+  }
   for (const s of SIMGELER) {
     const kayit = (manifest.simgeler ?? []).find((x) => x.dosya === s.dosya);
     if (!kayit) {
       hatalar.push(`simge ${s.dosya}: kayıt yok`);
       continue;
     }
-    for (const alan of ['komut', 'tarih']) if (!dolu(kayit[alan])) hatalar.push(`simge ${s.dosya}: ${alan} yok`);
+    for (const alan of ['komut', 'tarih', 'surum']) if (!dolu(kayit[alan])) hatalar.push(`simge ${s.dosya}: ${alan} yok`);
     dosyaDenetle(s.dosya, kayit, `simge ${s.dosya}`, { taban: kok });
   }
   return hatalar;
@@ -333,6 +338,11 @@ async function turevUret(yalniz = null) {
       if (!ayar) throw new Error(`--turev: ${g.kimlik}: kodlama.${k.tur} yok`);
       const ozgun = readFileSync(dosyaYolu(k.ozgun));
       k.turevler = [];
+      k.turevUretim = {
+        komut: `node betikler/gorseller.mjs --turev (${k.ozgun} → ${BICIMLER.join(' + ')}, ${turevGenislikleri(k.genislik).join('/')} px, lanczos3; kodlama.${k.tur ?? 'sahne'})`,
+        tarih: simdiIso(),
+        surum: `sharp ${sharp.versions?.sharp}, libvips ${sharp.versions?.vips}, libheif ${sharp.versions?.heif ?? '?'}, libwebp ${sharp.versions?.webp ?? '?'}`,
+      };
       for (const genislik of turevGenislikleri(k.genislik)) {
         const yukseklik = Math.round((k.yukseklik * genislik) / k.genislik);
         const t = { genislik, yukseklik };
@@ -440,21 +450,24 @@ async function ogUret() {
       if (veri.length > OG_SINIRI) throw new Error(`OG ${hedef}: 200 KB'a sığmadı`);
       await mkdir(dirname(hedef), { recursive: true });
       await writeFile(hedef, veri);
-      return { veri, kalite, kopya: `${g.kimlik}-${k.dil}` };
+      return { veri, kalite, kopya: `${g.kimlik}-${k.dil}`, karesurum: k.kaynak?.surum };
     };
     for (const o of manifest.og) {
       const r = await ciz(o, dosyaYolu(o.dosya));
-      Object.assign(o, { genislik: OG_BOYUT.genislik, yukseklik: OG_BOYUT.yukseklik, bayt: r.veri.length, sha256: sha256(r.veri), kalite: r.kalite, kaynakKopya: r.kopya });
+      Object.assign(o, { genislik: OG_BOYUT.genislik, yukseklik: OG_BOYUT.yukseklik, bayt: r.veri.length, sha256: sha256(r.veri), kalite: r.kalite, kaynakKopya: r.kopya, karesurum: r.karesurum });
       sonuc.push(`${o.dosya} ${r.veri.length} B (q${r.kalite})`);
     }
     if (manifest.kokOg) {
       const r = await ciz(manifest.kokOg, join(KOK, 'og.jpg'));
-      Object.assign(manifest.kokOg, { genislik: OG_BOYUT.genislik, yukseklik: OG_BOYUT.yukseklik, bayt: r.veri.length, sha256: sha256(r.veri), kalite: r.kalite, kaynakKopya: r.kopya });
+      Object.assign(manifest.kokOg, { genislik: OG_BOYUT.genislik, yukseklik: OG_BOYUT.yukseklik, bayt: r.veri.length, sha256: sha256(r.veri), kalite: r.kalite, kaynakKopya: r.kopya, karesurum: r.karesurum });
       sonuc.push(`og.jpg ${r.veri.length} B (q${r.kalite})`);
     }
     const tarih = simdiIso();
     const komut = `node betikler/gorseller.mjs --og (Playwright ${tarayici.version()} Chromium 2400x1260 → sharp ${sharp.versions?.sharp} lanczos3 1200x630 JPEG 4:4:4 mozjpeg)`;
-    for (const o of [...manifest.og, manifest.kokOg].filter(Boolean)) Object.assign(o, { komut, tarih });
+    for (const o of [...manifest.og, manifest.kokOg].filter(Boolean)) {
+      Object.assign(o, { komut, tarih, surum: `kare: ${o.karesurum}; yazı tipi fonts/bricolage-site.woff2; Chromium ${tarayici.version()}, sharp ${sharp.versions?.sharp}` });
+      delete o.karesurum;
+    }
     manifest.araclar = { ...(manifest.araclar ?? {}), chromium: tarayici.version() };
   } finally {
     await tarayici.close();
@@ -480,6 +493,8 @@ function glifler() {
     'for ch in "bk":',
     '    ad = cm[ord(ch)]; p = SVGPathPen(gs); gs[ad].draw(p); b = BoundsPen(gs); gs[ad].draw(b)',
     '    out[ch] = {"d": p.getCommands(), "ilerleme": gs[ad].width, "kutu": b.bounds}',
+    'out["surum"] = f["name"].getDebugName(5)',
+    'import fontTools; out["fonttools"] = fontTools.version',
     'print(json.dumps(out))',
   ].join('\n');
   const r = spawnSync(process.env.PYTHON || 'python', ['-c', betik, join(KOK, 'fonts', 'bricolage-site.woff2')], { encoding: 'utf8' });
@@ -545,7 +560,7 @@ async function simgeUret() {
   const kayitlar = [];
   const yaz = async (dosya, veri, komut, ek = {}) => {
     await writeFile(join(KOK, dosya), veri);
-    kayitlar.push({ dosya, bayt: veri.length, sha256: sha256(veri), komut, tarih, ...ek });
+    kayitlar.push({ dosya, bayt: veri.length, sha256: sha256(veri), komut, tarih, surum: `Bricolage Grotesque (${g.surum}); fontTools ${g.fonttools}; sharp ${sharp.versions?.sharp}`, ...ek });
   };
   const yaziTipi = 'fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen';
   // Sayfa sekmesi: kutusuz, saydam; açık temada mürekkep, koyu temada gece mürekkebi.

@@ -108,7 +108,12 @@
                 "sha256": "386193ea48477209457a89be2cce675b45dc104310b6b795f3cd6a5f3be0b98e"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-gece-tr.jpg → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.sahne)",
+            "tarih": "2026-12-19T22:06:44Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -203,7 +208,12 @@
                 "sha256": "81c76f0ecf155ee2d1d66f7e488bad1a92e3a2a7aa313bb5bac83c5b397d1d30"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-gece-en.jpg → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.sahne)",
+            "tarih": "2026-12-19T22:06:51Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -313,7 +323,12 @@
                 "sha256": "fb2222f23b115864ba182336017e2afce45ed92d9a87f9432481cd8ebcdb5f8a"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-mac-tr.jpg → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.sahne)",
+            "tarih": "2026-12-19T22:06:58Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -408,7 +423,12 @@
                 "sha256": "636f90a3bf8fb40dfcea716ceb22204ad4c0e4eace49ce05de7154e95da3b798"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-mac-en.jpg → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.sahne)",
+            "tarih": "2026-12-19T22:07:05Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -518,7 +538,12 @@
                 "sha256": "8ba198a4aeb2e0fa351c3f810ac66a9f946598d28a73fa273c7124cce108ab2f"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-taktik-tr.png → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:12Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -613,7 +638,12 @@
                 "sha256": "91a670d3857719fb6fe923a355c32ed9451b3f8ff43652d057bffd699cd93d66"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-taktik-en.png → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:20Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -723,7 +753,12 @@
                 "sha256": "97e8be4392866d16ba5c5e5ca22fe0870cf44b11b7c561b5a6f8f7aca81f7124"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-sezon-tr.png → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:27Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -818,7 +853,12 @@
                 "sha256": "079eb72561f79a91120ca7fb383b40a5ece4725a328b6eb83fea3b88e45903cc"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tl-sezon-en.png → avif + webp, 480/960/1440/1920/2560 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:32Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -914,7 +954,12 @@
                 "sha256": "6f98d11d0a363a4e02f8b8b4bec2a2cb69a2f07b2a3ef91f2ced71aba1df4941"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tt-uygulama-tr.png → avif + webp, 480/960/1440/1920 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:38Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -995,7 +1040,12 @@
                 "sha256": "1cf275439dc8d19fc102409dc4d0f5646c442598a8a0c290338d7a4107c2550b"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tt-uygulama-en.png → avif + webp, 480/960/1440/1920 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:41Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -1063,7 +1113,12 @@
                 "sha256": "261decdb3cbcb7543396a78495f0a2f10f620ec1ccd17273c9d91ce8a3eba82b"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tt-adim-1-ortak.png → avif + webp, 480/960 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:44Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -1132,7 +1187,12 @@
                 "sha256": "d102ca594fbc5fabbc87615fab05e7c8f71ca6f95f941e8d19c98778e1af5fb6"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tt-adim-2-ortak.png → avif + webp, 480/960 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:45Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -1201,7 +1261,12 @@
                 "sha256": "c8eda9ac7b34e7ef3f9d9d910e158db35a469a1a7e2d39d0850fadca42394dec"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tt-adim-3-ortak.png → avif + webp, 480/960 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:46Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -1270,7 +1335,12 @@
                 "sha256": "4612c570c2ec944388ea093d7c818cc6ad3b8adbc9e7f2a316c8af3e7a8278fa"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/tt-adim-4-ortak.png → avif + webp, 480/960 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:47Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -1366,7 +1436,12 @@
                 "sha256": "1637588f21f85916cde6e58b7798a7138b71e353b310f55ec910a08579ee4862"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/kk-uygulama-tr.png → avif + webp, 480/960/1440/1920 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:48Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -1447,7 +1522,12 @@
                 "sha256": "00823c627f0cdd0edddd4a0b1361bff55d6487ff9aef75a137a619a86c95ff9b"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/kk-uygulama-en.png → avif + webp, 480/960/1440/1920 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:50Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     },
@@ -1543,7 +1623,12 @@
                 "sha256": "5ff6be8ef9fb33b19489377895b2e58c2780a9db480c6034f318bb698ba64041"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/kk-ayarlar-tr.png → avif + webp, 480/960/1440/1920 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:52Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         },
         {
           "dil": "en",
@@ -1624,7 +1709,12 @@
                 "sha256": "2ac49313d0b0293202b432bb16d3618313a1562f5a5500c7df6b4bb50ab26c07"
               }
             }
-          ]
+          ],
+          "turevUretim": {
+            "komut": "node betikler/gorseller.mjs --turev (ozgun/kk-ayarlar-en.png → avif + webp, 480/960/1440/1920 px, lanczos3; kodlama.arayuz)",
+            "tarih": "2026-12-19T22:07:55Z",
+            "surum": "sharp 0.35.5, libvips 8.18.7, libheif 1.23.5, libwebp 1.6.0"
+          }
         }
       ]
     }
@@ -1648,7 +1738,8 @@
       "kalite": 86,
       "kaynakKopya": "tl-gece-tr",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z"
+      "tarih": "2026-12-19T22:08:03Z",
+      "surum": "kare: TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "ana",
@@ -1668,7 +1759,8 @@
       "kalite": 86,
       "kaynakKopya": "tl-gece-en",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z"
+      "tarih": "2026-12-19T22:08:03Z",
+      "surum": "kare: TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "touchline-27",
@@ -1689,7 +1781,8 @@
       "kalite": 86,
       "kaynakKopya": "tl-mac-tr",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z"
+      "tarih": "2026-12-19T22:08:03Z",
+      "surum": "kare: TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "touchline-27",
@@ -1710,7 +1803,8 @@
       "kalite": 86,
       "kaynakKopya": "tl-mac-en",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z"
+      "tarih": "2026-12-19T22:08:03Z",
+      "surum": "kare: TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "tektikla",
@@ -1730,8 +1824,9 @@
       "kalite": 86,
       "kaynakKopya": "tt-uygulama-tr",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z",
-      "levha": "kose"
+      "tarih": "2026-12-19T22:08:03Z",
+      "levha": "kose",
+      "surum": "kare: TekTıkla v3.0.0 (GitHub sürümü TekTikla-3.0.0-win64.zip, 56647441 B, sha256:0fc2a75a8f87162024f7d1072a27191380d044d20938b25792a225cb96bf62a1; pencerede v3.0.0 yazıyor); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "tektikla",
@@ -1751,8 +1846,9 @@
       "kalite": 86,
       "kaynakKopya": "tt-uygulama-en",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z",
-      "levha": "kose"
+      "tarih": "2026-12-19T22:08:03Z",
+      "levha": "kose",
+      "surum": "kare: TekTıkla v3.0.0 (GitHub sürümü TekTikla-3.0.0-win64.zip, 56647441 B, sha256:0fc2a75a8f87162024f7d1072a27191380d044d20938b25792a225cb96bf62a1; pencerede v3.0.0 yazıyor); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "kolaykur",
@@ -1772,8 +1868,9 @@
       "kalite": 86,
       "kaynakKopya": "kk-uygulama-tr",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z",
-      "levha": "kose"
+      "tarih": "2026-12-19T22:08:03Z",
+      "levha": "kose",
+      "surum": "kare: KolayKur v1.0.0 (GitHub sürümü, KolayKur.exe 74479222 B, sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     },
     {
       "sayfa": "kolaykur",
@@ -1793,8 +1890,9 @@
       "kalite": 86,
       "kaynakKopya": "kk-uygulama-en",
       "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-      "tarih": "2026-12-19T22:00:39Z",
-      "levha": "kose"
+      "tarih": "2026-12-19T22:08:03Z",
+      "levha": "kose",
+      "surum": "kare: KolayKur v1.0.0 (GitHub sürümü, KolayKur.exe 74479222 B, sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
     }
   ],
   "kokOg": {
@@ -1811,7 +1909,8 @@
     "kalite": 86,
     "kaynakKopya": "tl-gece-tr",
     "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
-    "tarih": "2026-12-19T22:00:39Z"
+    "tarih": "2026-12-19T22:08:03Z",
+    "surum": "kare: TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası); yazı tipi fonts/bricolage-site.woff2; Chromium 159.0.8154.6, sharp 0.35.5"
   },
   "simgeler": [
     {
@@ -1819,7 +1918,8 @@
       "bayt": 1201,
       "sha256": "5d148e1986423619645679eebecd2cfae8173d34d771dc789185ca241da56b11",
       "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen)",
-      "tarih": "2026-12-19T21:52:57Z",
+      "tarih": "2026-12-19T22:08:04Z",
+      "surum": "Bricolage Grotesque (Version 1.001;gftools[0.9.33.dev8+g029e19f]); fontTools 4.69.1; sharp 0.35.5",
       "renkler": {
         "acik": "#1A1815",
         "koyu": "#F3F2EE"
@@ -1830,7 +1930,8 @@
       "bayt": 3249,
       "sha256": "a975995143f83525bde4e5f89ea08271b1b7e191a802de669a7f82caee22c2f4",
       "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen; 16/32/48 PNG, ICO kabı)",
-      "tarih": "2026-12-19T21:52:57Z",
+      "tarih": "2026-12-19T22:08:04Z",
+      "surum": "Bricolage Grotesque (Version 1.001;gftools[0.9.33.dev8+g029e19f]); fontTools 4.69.1; sharp 0.35.5",
       "boyutlar": [
         16,
         32,
@@ -1842,7 +1943,8 @@
       "bayt": 2314,
       "sha256": "a42b54d19fc1d7c09285c3c0f0d342b0f08c77e5f3c1796d92cff9c6a1b9fc13",
       "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen; sarı #FFC42E opak kare, 180 px)",
-      "tarih": "2026-12-19T21:52:57Z",
+      "tarih": "2026-12-19T22:08:04Z",
+      "surum": "Bricolage Grotesque (Version 1.001;gftools[0.9.33.dev8+g029e19f]); fontTools 4.69.1; sharp 0.35.5",
       "boyut": 180
     },
     {
@@ -1850,7 +1952,8 @@
       "bayt": 7427,
       "sha256": "e61db9ddaf4954fa8f13fedf63cf919385c50c5651b655bc854963c58132f1b6",
       "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen; sarı #FFC42E opak kare, 512 px)",
-      "tarih": "2026-12-19T21:52:57Z",
+      "tarih": "2026-12-19T22:08:04Z",
+      "surum": "Bricolage Grotesque (Version 1.001;gftools[0.9.33.dev8+g029e19f]); fontTools 4.69.1; sharp 0.35.5",
       "boyut": 512
     }
   ],

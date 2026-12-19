@@ -176,16 +176,20 @@ ${kunye(ctx)}`,
 
 // --- Derleme adımları --------------------------------------------------------------------
 
-/** Çıktı klasörü yalnız dist/ ya da işletim sisteminin geçici klasörü altında olabilir (siler). */
+/**
+ * Çıktı klasörü derlemede silinir; bu yüzden yalnız dist/ ya da işletim sisteminin geçici klasörü
+ * altında, depoyla kesişmeyen bir klasör olabilir. Depo geçici klasördeyse (CI, WSL) depo kökü ve
+ * onu içeren klasörler de reddedilir.
+ */
 export function ciktiyiDogrula(cikti) {
   const hedef = resolve(cikti);
-  const icinde = (ust) => {
-    const yol = relative(resolve(ust), hedef);
+  const icinde = (ust, alt) => {
+    const yol = relative(resolve(ust), resolve(alt));
     return yol !== '' && !yol.startsWith('..') && !isAbsolute(yol);
   };
-  if (hedef !== join(KOK, 'dist') && !icinde(tmpdir())) {
-    throw new Error(`Çıktı klasörü yalnız dist/ ya da geçici klasör altında olabilir: ${hedef}`);
-  }
+  if (hedef === join(KOK, 'dist')) return;
+  const uygun = icinde(tmpdir(), hedef) && hedef !== KOK && !icinde(hedef, KOK) && !icinde(KOK, hedef);
+  if (!uygun) throw new Error(`Çıktı klasörü yalnız dist/ ya da depo dışında, geçici klasör altında olabilir: ${hedef}`);
 }
 
 async function yaz(cikti, yol, icerik) {

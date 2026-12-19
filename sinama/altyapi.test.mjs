@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { basename, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { after, describe, mock, test } from 'node:test';
 import vm from 'node:vm';
 
@@ -363,9 +363,11 @@ describe('derleme (derle.mjs)', () => {
     assert.ok(cspMetni([ozet(kural)]).includes(ozet(kural)));
   });
 
-  test('çıktı klasörü koruması: depo kökü ve kaynak reddedilir, dist/ ve geçici klasör kabul', () => {
+  test('çıktı klasörü koruması: depo kökü, üstü ve içi reddedilir; dist/ ve geçici klasör kabul', () => {
     assert.throws(() => ciktiyiDogrula(KOK), /Çıktı klasörü/);
+    assert.throws(() => ciktiyiDogrula(dirname(KOK)), /Çıktı klasörü/);
     assert.throws(() => ciktiyiDogrula(join(KOK, 'kaynak')), /Çıktı klasörü/);
+    assert.throws(() => ciktiyiDogrula(join(KOK, 'dist', 'alt')), /Çıktı klasörü/);
     assert.throws(() => ciktiyiDogrula(tmpdir()), /Çıktı klasörü/);
     assert.doesNotThrow(() => ciktiyiDogrula(join(KOK, 'dist')));
     assert.doesNotThrow(() => ciktiyiDogrula(join(tmpdir(), 'derle-x')));

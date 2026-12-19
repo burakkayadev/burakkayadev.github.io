@@ -7,6 +7,14 @@
     "karsiAdUzun": "Read in English"
   },
   "atla": "İçeriğe geç",
+  "ust": {
+    "gezinme": "Bölümler",
+    "isler": "İşler",
+    "iletisim": "İletişim",
+    "temaKoyu": "Koyu",
+    "temaAcik": "Açık",
+    "temaEk": " temaya geç"
+  },
   "ana": {
     "baslik": "Burak Kaya: futbol menajerlik oyunu ve Windows araçları",
     "aciklama": "TOUCHLINE 27 tarayıcıda açılan bir futbol menajerlik oyunu; TekTıkla ve KolayKur Windows’ta tek indirmeyle çalışan araçlar. Sürümler, indirmeler ve nasıl yapıldıkları.",
@@ -14,13 +22,105 @@
     "spot": "Ben Burak. TOUCHLINE 27 tarayıcıda açılıyor; TekTıkla ve KolayKur Windows’ta tek indirmeyle çalışıyor. Kodu yapay zekâyla birlikte yazıyorum; tasarım, sınama ve yayın bende.",
     "oyna": "Tarayıcıda oyna",
     "oynaNot": "Kurulum gerekmez; ilk açılışta yaklaşık {mb} MB iner.",
-    "indirmeler": "Bütün indirmeler"
+    "oynaNotOlcumsuz": "Kurulum gerekmez; oyun tarayıcıda açılır.",
+    "indirmeler": "Bütün indirmeler",
+    "cizim": "Kuşbakışı saha çizimi: bir golün son 20 saniyesi. Golü atan takımın oyuncuları düz, rakipleri noktalı çizgiyle; topun yolu kalın çizgiyle, golün atıldığı an dolu daireyle gösteriliyor.",
+    "kanit": "{pas} paslı atak, {dakika}. dakikada gol. TOUCHLINE 27 v{surum} motoru, {tarih}. Kulüpler kurgusal."
   },
   "bolum": {
     "isler": "İşler",
     "indir": "İndirmeler ve sürümler",
     "hakkimda": "Hakkımda",
     "iletisim": "İletişim"
+  },
+  "isler": {
+    "oyna": "Oyna",
+    "indir": "İndir",
+    "tl": {
+      "ne": "Futbol menajerlik oyunu: {lig} lig, 3D maç motoru",
+      "platform": "Windows, Linux, tarayıcı"
+    },
+    "tt": {
+      "ne": "Video ve ses indirici; yapay zekâyla özet, Reels ve dublaj",
+      "platform": "Windows; Android eşlik uygulaması"
+    },
+    "kk": {
+      "ne": "winget ile uygulama arama, kurma ve güncelleme",
+      "platform": "Windows"
+    }
+  },
+  "proje": {
+    "surum": "Sürüm",
+    "yayin": "Yayın",
+    "platform": "Platform",
+    "kunye": "Künye",
+    "yazi": "Yazının tamamı",
+    "tl": {
+      "metin": "Hep yapmak istediğim futbol menajerlik oyunu: kadro, taktik, antrenman ve transfer; maçlar 3D bir motorda oynanıyor. Ticari bir amacı yok. Tarayıcıda açılıyor; Windows ve Linux için de indirilebiliyor.",
+      "lig": "Lig",
+      "ligDeger": "{lig}, {kadin} kadın ligi dahil",
+      "ulke": "Ülke",
+      "kulup": "Kulüp",
+      "platformDeger": "Tarayıcı, Windows, Linux; Android’de yalnız maç demosu"
+    },
+    "tt": {
+      "metin": "Bağlantıyı yapıştır, kaliteyi seç, indir. Yapay zekâyla video özeti, Reels kesimi, dublaj ve dosya dönüştürme de içinde. Aynı Wi-Fi’daki telefondan da kullanılıyor.",
+      "adimlar": "Bağlantıdan dosyaya, dört adımda",
+      "platformDeger": "Windows; Android’de telefon eşlik uygulaması"
+    },
+    "kk": {
+      "metin": "Windows uygulamalarını terminal açmadan ara, kur, güncelle ve kaldır. winget ile çalışıyor; kurulum istemeyen tek bir exe.",
+      "platformDeger": "Windows"
+    }
+  },
+  "indir": {
+    "dosya": "Dosya",
+    "platform": "Platform",
+    "boyut": "Boyut",
+    "dogrula": "Doğrula",
+    "ozet": "SHA-256 özeti",
+    "komut": "PowerShell’de denetle",
+    "komutLinux": "Terminalde denetle",
+    "notlar": "Sürüm notları",
+    "yayinlar": "Son 90 günde {n} yayın.",
+    "yayinBir": "Son 90 günde 1 yayın.",
+    "sonDogrulama": "Son doğrulama: {tarih}.",
+    "windowsSurum": "Windows sürümünü indir",
+    "linuxSurum": "Linux sürümünü indir",
+    "tlAndroid": "Android maç demosunu indir",
+    "ttAndroid": "Android eşlik uygulamasını indir",
+    "tarayicida": "Tarayıcıda oyna",
+    "tarayiciEk": "Kurulum gerekmez",
+    "cihazYok": "Bu cihaz için sürüm yok",
+    "cihazYokEk": "Bütün dosyalar aşağıda",
+    "sonraki": "Sonraki adım: dosyayı aç. İndirdiğin dosyanın özetini İndirmeler bölümünde doğrulayabilirsin.",
+    "sonrakiBag": "Özeti doğrula",
+    "platformlar": {
+      "windows": "Windows",
+      "windowsKurulum": "Windows, kurulum",
+      "windowsTasinabilir": "Windows, kurulumsuz",
+      "linux": "Linux, x64",
+      "tlAndroid": "Android, yalnız maç demosu",
+      "ttAndroid": "Android, telefon eşlik uygulaması"
+    }
+  },
+  "hakkimda": {
+    "p1": "Sade, hızlı ve derli toplu şeyleri seviyorum. Önce kendi işimi kolaylaştıran aracı yazıp kullanıyorum; işe yarıyorsa herkese açıyorum. TekTıkla ve KolayKur böyle doğdu.",
+    "p2": "TOUCHLINE 27 ise hevesten doğdu. Futbolu ve menajerlik oyunlarını seviyorum; hep kendi oyunumu yapmak istiyordum. Ticari bir amacı yok, isteyen oynuyor.",
+    "p3": "Kodu yapay zekâyla birlikte yazıyorum. Neyin yapılacağına, nasıl görüneceğine, neyin sınanacağına ve ne zaman yayınlanacağına ben karar veriyorum. Bu sayfadaki her sayı, sayfa derlenirken kaynağından okunuyor."
+  },
+  "iletisim": {
+    "metin": "Bir iş, bir hata bildirimi ya da bir soru için en hızlı yol e-posta.",
+    "kopyala": "Adresi kopyala",
+    "baglar": "Hesaplar",
+    "github": "GitHub",
+    "x": "X",
+    "instagram": "Instagram"
+  },
+  "kopya": {
+    "kopyalandi": "Kopyalandı",
+    "kopyala": "Kopyala",
+    "elle": "Kopyalanamadı. Metin seçildi; Ctrl+C ile kopyala."
   },
   "og": {
     "alt": "Sarı zeminde Burak Kaya imzası ve alt alta TOUCHLINE 27, TekTıkla, KolayKur adları; yanında TOUCHLINE 27’nin gece maçından gerçek bir kare."
@@ -30,6 +130,7 @@
     "aciklama": "Aradığın sayfa burada yok. TOUCHLINE 27, TekTıkla ve KolayKur ana sayfada.",
     "h1": "Bu sayfa yok.",
     "oneri": "Şunu mu arıyordun: {proje}",
+    "veya": "ya da",
     "ana": "Ana sayfa"
   },
   "ada": {
@@ -39,6 +140,7 @@
   },
   "kunye": {
     "telif": "© {yil} Burak Kaya.",
-    "derleme": "Derleme"
+    "derleme": "Derleme",
+    "site": "Bu sayfa {tarih} tarihinde, {commit} kaynağından derlendi."
   }
 }

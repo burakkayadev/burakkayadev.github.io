@@ -7,6 +7,14 @@
     "karsiAdUzun": "Türkçe"
   },
   "atla": "Skip to content",
+  "ust": {
+    "gezinme": "Sections",
+    "isler": "Work",
+    "iletisim": "Contact",
+    "temaKoyu": "Dark",
+    "temaAcik": "Light",
+    "temaEk": " theme"
+  },
   "ana": {
     "baslik": "Burak Kaya: a football management game and tools for Windows",
     "aciklama": "TOUCHLINE 27 is a football management game that runs in the browser; TekTıkla and KolayKur are Windows tools that run from a single download. Releases, downloads and how they’re built.",
@@ -14,13 +22,105 @@
     "spot": "I’m Burak. TOUCHLINE 27 runs in the browser; TekTıkla and KolayKur run on Windows from a single download. I write the code together with AI; design, testing and releases are on me.",
     "oyna": "Play in your browser",
     "oynaNot": "No install; the first load is about {mb} MB.",
-    "indirmeler": "All downloads"
+    "oynaNotOlcumsuz": "No install; the game opens in your browser.",
+    "indirmeler": "All downloads",
+    "cizim": "Bird’s-eye drawing of a pitch: the last 20 seconds before a goal. The scoring side’s players are drawn with solid lines and their opponents with dotted lines; the thick line is the ball’s path and a filled circle marks the moment of the goal.",
+    "kanit": "A {pas}-pass move and a goal in minute {dakika}. TOUCHLINE 27 v{surum} engine, {tarih}. The clubs are fictional."
   },
   "bolum": {
     "isler": "Work",
     "indir": "Downloads and releases",
     "hakkimda": "About",
     "iletisim": "Contact"
+  },
+  "isler": {
+    "oyna": "Play",
+    "indir": "Download",
+    "tl": {
+      "ne": "Football management game: {lig} leagues, 3D match engine",
+      "platform": "Windows, Linux, browser"
+    },
+    "tt": {
+      "ne": "Video and audio downloader with AI summaries, Reels and dubbing",
+      "platform": "Windows; Android companion app"
+    },
+    "kk": {
+      "ne": "Find, install and update apps with winget",
+      "platform": "Windows"
+    }
+  },
+  "proje": {
+    "surum": "Version",
+    "yayin": "Released",
+    "platform": "Platforms",
+    "kunye": "Facts",
+    "yazi": "Full write-up",
+    "tl": {
+      "metin": "The football management game I always wanted to make: squad, tactics, training and transfers, with matches played out in a 3D engine. It isn’t a commercial project. It runs in the browser and can also be downloaded for Windows and Linux.",
+      "lig": "Leagues",
+      "ligDeger": "{lig}, including {kadin} women’s leagues",
+      "ulke": "Countries",
+      "kulup": "Clubs",
+      "platformDeger": "Browser, Windows, Linux; Android: match demo only"
+    },
+    "tt": {
+      "metin": "Paste a link, pick the quality, download. It also does AI video summaries, Reels cuts, dubbing and file conversion, and it works from a phone on the same Wi-Fi.",
+      "adimlar": "From link to file in four steps",
+      "platformDeger": "Windows; Android phone companion app"
+    },
+    "kk": {
+      "metin": "Search, install, update and remove Windows apps without opening a terminal. It runs on winget and ships as a single exe that needs no installation.",
+      "platformDeger": "Windows"
+    }
+  },
+  "indir": {
+    "dosya": "File",
+    "platform": "Platform",
+    "boyut": "Size",
+    "dogrula": "Verify",
+    "ozet": "SHA-256 digest",
+    "komut": "Check in PowerShell",
+    "komutLinux": "Check in a terminal",
+    "notlar": "Release notes",
+    "yayinlar": "{n} releases in the last 90 days.",
+    "yayinBir": "1 release in the last 90 days.",
+    "sonDogrulama": "Last checked: {tarih}.",
+    "windowsSurum": "Download for Windows",
+    "linuxSurum": "Download for Linux",
+    "tlAndroid": "Download the Android match demo",
+    "ttAndroid": "Download the Android companion app",
+    "tarayicida": "Play in your browser",
+    "tarayiciEk": "No install",
+    "cihazYok": "No version for this device",
+    "cihazYokEk": "All files below",
+    "sonraki": "Next step: open the file. You can verify its digest in the downloads section.",
+    "sonrakiBag": "Verify the digest",
+    "platformlar": {
+      "windows": "Windows",
+      "windowsKurulum": "Windows, installer",
+      "windowsTasinabilir": "Windows, portable",
+      "linux": "Linux, x64",
+      "tlAndroid": "Android, match demo only",
+      "ttAndroid": "Android, phone companion app"
+    }
+  },
+  "hakkimda": {
+    "p1": "I like things that are simple, fast and tidy. I write the tool that makes my own work easier, use it, and share it if it turns out to be useful. That’s how TekTıkla and KolayKur started.",
+    "p2": "TOUCHLINE 27 came from enthusiasm instead. I love football and management games, and I always wanted to make my own. It isn’t commercial; anyone who wants to can play it.",
+    "p3": "I write the code together with AI. I decide what gets built, how it looks, what gets tested and when it ships. Every number on this page is read from its source when the page is built."
+  },
+  "iletisim": {
+    "metin": "Email is the fastest way to reach me about work, a bug report or a question.",
+    "kopyala": "Copy address",
+    "baglar": "Accounts",
+    "github": "GitHub",
+    "x": "X",
+    "instagram": "Instagram"
+  },
+  "kopya": {
+    "kopyalandi": "Copied",
+    "kopyala": "Copy",
+    "elle": "Couldn’t copy. The text is selected; press Ctrl+C to copy."
   },
   "og": {
     "alt": "The Burak Kaya signature and the names TOUCHLINE 27, TekTıkla and KolayKur stacked on a yellow background, beside a real frame from a TOUCHLINE 27 night match."
@@ -30,6 +130,7 @@
     "aciklama": "The page you’re looking for isn’t here. TOUCHLINE 27, TekTıkla and KolayKur are on the home page.",
     "h1": "This page doesn’t exist.",
     "oneri": "Were you looking for {proje}?",
+    "veya": "or",
     "ana": "Home page"
   },
   "ada": {
@@ -39,6 +140,7 @@
   },
   "kunye": {
     "telif": "© {yil} Burak Kaya.",
-    "derleme": "Built"
+    "derleme": "Built",
+    "site": "This page was built on {tarih} from commit {commit}."
   }
 }

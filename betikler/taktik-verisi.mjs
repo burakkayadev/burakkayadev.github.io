@@ -85,7 +85,7 @@ async function siteDenetle({ fetch: getir, simdi, onceki }) {
     const { lig, degerler, tutarli } = siteLigSayisi(await yanit.text());
     return { site: { adres: SITE_ADRESI, lig, denetim: simdi().toISOString().replace(/\.\d{3}Z$/, 'Z') }, not: tutarli ? null : `touchline27.com'da birden çok lig sayısı: ${degerler.join(', ')}` };
   } catch (hata) {
-    const not = `touchline27.com'a ulaşılamadı (${hata?.cause?.code ?? hata?.message ?? 'ağ hatası'}); önceki denetim korunuyor`;
+    const not = `touchline27.com'a ulaşılamadı (${hata?.cause?.code ?? hata?.message ?? 'ağ hatası'})${onceki ? `; önceki denetim (${onceki.denetim}) korunuyor` : '; önceki denetim yok'}`;
     return { site: onceki ?? { adres: SITE_ADRESI, lig: null, denetim: null }, not };
   }
 }

@@ -39,7 +39,12 @@
    (Playwright WebKit 27.2'de ölçüldü); Safari'nin aile ya da PostScript adı eşlediği varsayılır,
    gerçek Safari'de ölçülmedi. Bu yüzden kalın yüzlerde PostScript adları ve en sonda
    local("Arial") vardır: WebKit'te Arial ailesinin kalın kesimine çözülür. Chrome ve Firefox
-   öndeki kalın addan birini bulduğu sürece oraya inmez (bu makinede "Arial Bold" eşlendi). */
+   öndeki kalın addan birini bulduğu sürece oraya inmez (bu makinede "Arial Bold" eşlendi).
+   Ölçüm (19.12, yedekli görünümde tuval genişliği / gerçek Arial Bold): Chrome, Firefox ve
+   WebKit'te kalın 1,004, H1 EN 1,001; yani tam size-adjust, sentetik kalın yok. Astar her yüzü
+   istediği için Roboto kurulu olmayan sistemde (Windows, macOS, iOS) Roboto yüzleri üç motorda
+   da document.fonts'ta 'error' görünür. Bu beklenir, ağ isteği yoktur; yığında önce gelen
+   Arial / Helvetica yüzleri kullanılır. */
 @font-face {
   font-family: "Bricolage Yedek";
   src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans");

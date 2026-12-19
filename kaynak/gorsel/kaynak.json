@@ -1,0 +1,1906 @@
+{
+  "surum": 1,
+  "aciklama": "Sitedeki bütün görsellerin tek kaynağı (betikler/gorseller.mjs). Yalnız gerçek ürün kareleri: yapay zekâ, stok ve illüstrasyon yok. Her kopyada komut, tarih ve sürüm; türevler ve OG görselleri betikle üretilir, elle düzenlenmez.",
+  "gorseller": [
+    {
+      "kimlik": "tl-gece",
+      "proje": "tl",
+      "konu": "gece maçı",
+      "alt": {
+        "tr": "Gece maçında şut anı: ceza sahası yayında kırmızı formalı oyuncular, sağda top; arkada projektörlerle aydınlanan dolu tribünler ve yıldızlı gökyüzü.",
+        "en": "A shot in a night match: players in red at the edge of the box, the ball to the right; behind them floodlit, full stands and a starry sky."
+      },
+      "altyazi": {
+        "tr": "Gece maçı, serbest kamera: 34. dakikadaki golün şutu. TOUCHLINE 27 geliştirme kopyası (v2026.1215.6 sonrası, a51095dc), 19.12.2026. Kulüpler ve oyuncular kurgusal.",
+        "en": "Night match, free camera: the shot for the 34th-minute goal. TOUCHLINE 27 development build (after v2026.1215.6, a51095dc), 19 Dec 2026. Clubs and players are fictional."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "sahne",
+          "kaynak": {
+            "komut": "node scripts/site-capture/capture.mjs (FM o27/site a51095dc, S1 çalıştırma r8: Draft düellosu Kenar-Liman, MatchSim tohum 341271, hero karesi, 2560x1440 CSS @1,5)",
+            "tarih": "2026-12-19T18:32:20Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (ANGLE D3D11, kalite ultra); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek yüz dokuları engellendi",
+            "ana": {
+              "kopya": "FM .claude/site-ana-kopyalar/r8/masters/hero-tr.png",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 11042295,
+              "sha256": "430a23abb7fef6c60c37406cda5dd5f67beadb33cd45279e18dd8b38333bf008"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → JPEG q95 4:4:4 mozjpeg"
+          },
+          "ozgun": "ozgun/tl-gece-tr.jpg",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 1379546,
+          "sha256": "855c0d41f80b0b9187dd8ac13de5408885b867b6dabb2f8ee06c8e9fe506a167",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-gece-tr-480.avif",
+                "bayt": 11618,
+                "sha256": "add3d59462e4fd02070e20495e805a3a564b621db352701a7fd3ebd52ddcf2ef"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-tr-480.webp",
+                "bayt": 20968,
+                "sha256": "59fdd12532821524795e29dbff87e28ad8c9b2ea12019f9089d83553bdf45e97"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-gece-tr-960.avif",
+                "bayt": 42715,
+                "sha256": "a228c64ce237d4f1c47736288906085e74aecb6fe497ac828fac97c59c3d9a13"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-tr-960.webp",
+                "bayt": 74694,
+                "sha256": "4128f077f3e0f839f9fe88f49aa7b804c80748772c682324786d8971c4398909"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-gece-tr-1440.avif",
+                "bayt": 86781,
+                "sha256": "414d23695e6e8606d0f293c42b80d7b24998b5de0b7278608ae3e106bf2c1d9f"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-tr-1440.webp",
+                "bayt": 151488,
+                "sha256": "3637c55580899c9987ce1e3aae07f1d9496b56df0859cefca08f139ad0e50d5b"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-gece-tr-1920.avif",
+                "bayt": 139601,
+                "sha256": "7bf3b10b8e93725756783def375b2d0a043288ef6cb8c6a5bec4648b2278d57b"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-tr-1920.webp",
+                "bayt": 245262,
+                "sha256": "abe9b5b1500f7ef2d6fccaf69b89ff7ba4d481d5135648ba09c1db86b9935ec3"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-gece-tr-2560.avif",
+                "bayt": 222513,
+                "sha256": "af06f4a74a806a72a6702e743ccb628b760f02cb7498640b0ae4b74e483977e1"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-tr-2560.webp",
+                "bayt": 382192,
+                "sha256": "386193ea48477209457a89be2cce675b45dc104310b6b795f3cd6a5f3be0b98e"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "sahne",
+          "kaynak": {
+            "komut": "node scripts/site-capture/capture.mjs (FM o27/site a51095dc, S1 çalıştırma r8: Draft düellosu Kenar-Liman, MatchSim tohum 341271, hero karesi, 2560x1440 CSS @1,5)",
+            "tarih": "2026-12-19T18:34:01Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (ANGLE D3D11, kalite ultra); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek yüz dokuları engellendi",
+            "ana": {
+              "kopya": "FM .claude/site-ana-kopyalar/r8/masters/hero-en.png",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 11061540,
+              "sha256": "d7757cd2719f0f37c7a029e7d656c4965d95750c0074893ac6f343a19f631558"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → JPEG q95 4:4:4 mozjpeg"
+          },
+          "ozgun": "ozgun/tl-gece-en.jpg",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 1386691,
+          "sha256": "734ed0777b1e537f216858910aa3e2503d0704705c2319df2ce42362d9aec0ec",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-gece-en-480.avif",
+                "bayt": 11863,
+                "sha256": "0906934204f95a1a52e67a3c4defad2bcdf8135baa329f9b0ebdd878da21e671"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-en-480.webp",
+                "bayt": 21248,
+                "sha256": "0f91dc1255d9edf936524e29e76aa4ef3b332829b5a6d800f70881a76c752bfc"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-gece-en-960.avif",
+                "bayt": 42755,
+                "sha256": "214c0c23583a3cbb09f6bf972b366638722e9ca41ca11c4b4b45bdd5d3e3c0e7"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-en-960.webp",
+                "bayt": 75062,
+                "sha256": "b8bb04fc928610af1a9cdd6fd38bee906c435707d9f03e15f7bce88f5b909c29"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-gece-en-1440.avif",
+                "bayt": 87630,
+                "sha256": "333b94e1bebf37a2d28edbad274e60139a549eb3231a0bd17ae857493db5ed1d"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-en-1440.webp",
+                "bayt": 154628,
+                "sha256": "e6fa6e52bc19f35d2d8fbfa119a3eb10afbb514547f7a29f9655804e61b6f074"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-gece-en-1920.avif",
+                "bayt": 140859,
+                "sha256": "06b01f381c72913a5c24aa532c1ee746df42a92199301691cec9acf35b6f1d50"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-en-1920.webp",
+                "bayt": 245354,
+                "sha256": "489472103c325144c6f96b6f0a8349bfce8f77abd4484d0fcc174232309bd252"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-gece-en-2560.avif",
+                "bayt": 223882,
+                "sha256": "66da0ce725481e2290ddb9242b37298d5819e87436cf571948b12eb2b4e6d22b"
+              },
+              "webp": {
+                "dosya": "turev/tl-gece-en-2560.webp",
+                "bayt": 383382,
+                "sha256": "81c76f0ecf155ee2d1d66f7e488bad1a92e3a2a7aa313bb5bac83c5b397d1d30"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tl-mac",
+      "proje": "tl",
+      "konu": "maç içi",
+      "alt": {
+        "tr": "TV yayını açısından maç: korner sonrası ceza sahasında toplanan oyuncular; sol üstte skor tabelası KEN 0, LİM 0, 10:29.",
+        "en": "The match from the TV broadcast angle: players gathered in the box after a corner; scoreboard top left: KEN 0, LIM 0, 10:29."
+      },
+      "altyazi": {
+        "tr": "Maç içi, TV yayını kamerası: 10. dakikada korner. TOUCHLINE 27 geliştirme kopyası (v2026.1215.6 sonrası, a51095dc), 19.12.2026. Kulüpler ve oyuncular kurgusal.",
+        "en": "In match, TV broadcast camera: a corner in the 10th minute. TOUCHLINE 27 development build (after v2026.1215.6, a51095dc), 19 Dec 2026. Clubs and players are fictional."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "sahne",
+          "kaynak": {
+            "komut": "node scripts/site-capture/capture.mjs (FM o27/site a51095dc, S1 çalıştırma r8: Draft düellosu Kenar-Liman, MatchSim tohum 341271, korner anı tick 2016, TV kamerası, 2560x1440 CSS @1,5)",
+            "tarih": "2026-12-19T18:31:24Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (ANGLE D3D11, kalite ultra); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek yüz dokuları engellendi",
+            "ana": {
+              "kopya": "FM .claude/site-ana-kopyalar/r8/masters/cam-tv-tr.png",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 10740773,
+              "sha256": "a7d4fe380f3f3ad710ec7dffbc91203c0caa92427e2a7c4e88867644b3d8ce56"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → JPEG q95 4:4:4 mozjpeg"
+          },
+          "ozgun": "ozgun/tl-mac-tr.jpg",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 1366018,
+          "sha256": "5104b5c7be6205553ba3f54f21d91db6d6c590b20708edbc955a339e0e1095be",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-mac-tr-480.avif",
+                "bayt": 12735,
+                "sha256": "98d61aa266ab97d41e11ecac1c0f85e08de6b42b516c1e27ca7e77dcc5870452"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-tr-480.webp",
+                "bayt": 21932,
+                "sha256": "2dad0ea3f709956aa29071d5eeece064eeec578a247023351c5e6bd729ea03fa"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-mac-tr-960.avif",
+                "bayt": 41687,
+                "sha256": "382f1acf1afdfbf89a4e7efb6c21f5645ae116b3a53fa5aa4ff25109916cda1a"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-tr-960.webp",
+                "bayt": 71790,
+                "sha256": "4ca4aa424ee825a828f6a7a1794eedbe4b69e42ea6e7648a53b82750b64a54c7"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-mac-tr-1440.avif",
+                "bayt": 76485,
+                "sha256": "ef78a48bd471b4e1e5a5c47a3b1df1aabea4e184ec3311033aa178270889cac9"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-tr-1440.webp",
+                "bayt": 135024,
+                "sha256": "de6a989c67ef394d62697a929a29dabc0a9f666b49b7f98093e953e476d580ed"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-mac-tr-1920.avif",
+                "bayt": 119310,
+                "sha256": "cb8bddbd77cd536a855c93eda474f5e6d1aa4ca1eb6ec821473948a593d2cf88"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-tr-1920.webp",
+                "bayt": 215216,
+                "sha256": "64b90ad910232ac4e570d2e22f0ee7416e2a21415ff8076c2b81aeccf13ec04c"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-mac-tr-2560.avif",
+                "bayt": 193068,
+                "sha256": "b76e7d32a061b3a3734fe20341a9859b8c7a803aaae1a55b635c73f2d6ac1c24"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-tr-2560.webp",
+                "bayt": 328632,
+                "sha256": "fb2222f23b115864ba182336017e2afce45ed92d9a87f9432481cd8ebcdb5f8a"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "sahne",
+          "kaynak": {
+            "komut": "node scripts/site-capture/capture.mjs (FM o27/site a51095dc, S1 çalıştırma r8: Draft düellosu Kenar-Liman, MatchSim tohum 341271, korner anı tick 2016, TV kamerası, 2560x1440 CSS @1,5)",
+            "tarih": "2026-12-19T18:33:15Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (ANGLE D3D11, kalite ultra); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek yüz dokuları engellendi",
+            "ana": {
+              "kopya": "FM .claude/site-ana-kopyalar/r8/masters/cam-tv-en.png",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 10737832,
+              "sha256": "b4d4100206c048a347975d710958ef4e6487495648ef8cc2162bb546d4d88033"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → JPEG q95 4:4:4 mozjpeg"
+          },
+          "ozgun": "ozgun/tl-mac-en.jpg",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 1366052,
+          "sha256": "494c4ec06e4088418a56486133e8056972e4d81b6070bac4ae9e7d5f049c48c1",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-mac-en-480.avif",
+                "bayt": 12797,
+                "sha256": "355e1bb413d48319095d583a760ff00f4451d7b59a5548ce33c9b6ee55e26403"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-en-480.webp",
+                "bayt": 22240,
+                "sha256": "c176b235ebc7aea98ef55be278d8ecc3075a2d904a7742511e360a32feb6883e"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-mac-en-960.avif",
+                "bayt": 41277,
+                "sha256": "23588a1efeb1276db5c0ea058bca4b73fb520ecfd7f354707fcb55f27c92997a"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-en-960.webp",
+                "bayt": 71754,
+                "sha256": "387a32c730befca17a7a5ee98a82b2ca3ef223c8e5fec8ccc7c9d322deeb309e"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-mac-en-1440.avif",
+                "bayt": 76338,
+                "sha256": "eae5e9bc207971dabc5ed965ee49788de94bf96a9569f29dccfb11e400ceb9c3"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-en-1440.webp",
+                "bayt": 135416,
+                "sha256": "ea7415f27ccf6e371d5202a4ec3d99c7b13d5c84fc5ac8b725d034a4a446d0a4"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-mac-en-1920.avif",
+                "bayt": 118302,
+                "sha256": "ec584abbc23fe338718bf44830c0dca0fb4cc16b13f6a64d79808d059b90285f"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-en-1920.webp",
+                "bayt": 214434,
+                "sha256": "acd771f3a6447cabbc3aad93a145d563fbc41857b4bcbca9dd9bed7228528793"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-mac-en-2560.avif",
+                "bayt": 192181,
+                "sha256": "03bb4f8ade70b9eb60a7c2d10deb92ea4eeae09cb5c0da1bf20e22965a5c331f"
+              },
+              "webp": {
+                "dosya": "turev/tl-mac-en-2560.webp",
+                "bayt": 328754,
+                "sha256": "636f90a3bf8fb40dfcea716ceb22204ad4c0e4eace49ce05de7154e95da3b798"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tl-taktik",
+      "proje": "tl",
+      "konu": "taktik",
+      "alt": {
+        "tr": "Taktik ekranı: sahada 4-3-3 dizilişindeki oyuncu kartları, ortada oyuncu listesi, sağda Dengeli oyun anlayışının savunma çizgisi, baskı, genişlik, tempo, pas ve sertlik ayarları.",
+        "en": "Tactics screen: player cards in a 4-3-3 on the pitch, the squad list in the middle, and on the right the Balanced approach with sliders for defensive line, pressing, width, tempo, passing and tackling."
+      },
+      "altyazi": {
+        "tr": "Taktik ekranı, 6. hafta: 4-3-3 ve Dengeli oyun anlayışı. TOUCHLINE 27 geliştirme kopyası (v2026.1215.6 sonrası, a51095dc), 20.12.2026. Kulüp ve oyuncular kurgusal.",
+        "en": "Tactics screen, week 6: 4-3-3 with the Balanced approach. TOUCHLINE 27 development build (after v2026.1215.6, a51095dc), 20 Dec 2026. Club and players are fictional."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "FM_CEKIM_KITAPLIGI=<FM o27/site>/scripts/site-capture/lib CEKIM_KLASORU=<geçici> node kaynak/gorsel/cekim/tl-kulup.mjs (Kulübünü kur: Kenar, 6 hafta, 4-3-3; ekran tactics, 1920x1150 CSS @2, üst çubuk dışında 1920x1080 kırpma; Vite 9521, CDP 9522)",
+            "tarih": "2026-12-19T21:36:24Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (src/ 5382f161 ile aynı; yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (sürücü 621.24); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek kişi adı çakışması 0, dış görsel 0",
+            "ana": {
+              "kopya": "club-tactics-tr.png (3840x2160)",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 913600,
+              "sha256": "f16a7864ed64cf649632ef7cb00f76082845afe4436b58ed7e12543bfba60ea7"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tl-taktik-tr.png",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 845993,
+          "sha256": "bcd9e1e247123886d7c7b9b8feed1fe195e3e6db7636bbaf72ae38ec2254dc05",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-taktik-tr-480.avif",
+                "bayt": 9023,
+                "sha256": "4a27bc00709af2d7d4f993d43b61d84a3f53b4b50703a7cf6664b5d527d23843"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-tr-480.webp",
+                "bayt": 13648,
+                "sha256": "a075adbf37044dffbf02933904bff78c23257dea99838f936dad187be35d69dc"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-taktik-tr-960.avif",
+                "bayt": 25122,
+                "sha256": "47d9f16d0cc269be05e653d52f485c8a30621e0684b63bd7c6fb655eec9511c4"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-tr-960.webp",
+                "bayt": 36894,
+                "sha256": "5cdcb89035782252f9a530cffb7d00a6acfc349b6924aeb786c840b69ca5b5d8"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-taktik-tr-1440.avif",
+                "bayt": 44871,
+                "sha256": "f7dac59cd2f2b3af6f2af7f1c1b25fdc8707cad1c6943febbdad80fb6ecc510f"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-tr-1440.webp",
+                "bayt": 65716,
+                "sha256": "17436c21f2f4f05a659376c3d0a1b6fdc9abe2612dc0635708c4124201e94f56"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-taktik-tr-1920.avif",
+                "bayt": 62345,
+                "sha256": "de4254976f147c1999f7d2f1c044ff308abc0e3191cbee97eee62ecc21cb0710"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-tr-1920.webp",
+                "bayt": 92370,
+                "sha256": "1cc6bb8c9117ae8d7d23bd1dda2bac14e8dc99984b332c8c7414a243be40950f"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-taktik-tr-2560.avif",
+                "bayt": 85246,
+                "sha256": "f8412cce18b41ceb4f52c8615beee772d231d2934597146bce6d5c1ff51194ae"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-tr-2560.webp",
+                "bayt": 130254,
+                "sha256": "8ba198a4aeb2e0fa351c3f810ac66a9f946598d28a73fa273c7124cce108ab2f"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "FM_CEKIM_KITAPLIGI=<FM o27/site>/scripts/site-capture/lib CEKIM_KLASORU=<geçici> node kaynak/gorsel/cekim/tl-kulup.mjs (Kulübünü kur: Kenar, 6 hafta, 4-3-3; ekran tactics, 1920x1150 CSS @2, üst çubuk dışında 1920x1080 kırpma; Vite 9521, CDP 9522)",
+            "tarih": "2026-12-19T21:36:42Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (src/ 5382f161 ile aynı; yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (sürücü 621.24); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek kişi adı çakışması 0, dış görsel 0",
+            "ana": {
+              "kopya": "club-tactics-en.png (3840x2160)",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 927306,
+              "sha256": "fd99f58fcf2099625c9d47e5e60c31aaf567b9c1f75824e174ad9725b5c1fd28"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tl-taktik-en.png",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 860190,
+          "sha256": "6a38c7912af321b5d68349fca3e940a2e07870b6341d03b8a95a4f670fcf0043",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-taktik-en-480.avif",
+                "bayt": 8993,
+                "sha256": "305d202d8605128cd6224b5e053811905df999bfef0ad6760d629c6518924d50"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-en-480.webp",
+                "bayt": 13590,
+                "sha256": "b97b1994e1144c2aaa6fae432f8b3cf74ddbd9a5950bd51c26b8a6061b45c047"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-taktik-en-960.avif",
+                "bayt": 25079,
+                "sha256": "586d271276fd00c75cd2d1a0b471e9ba81d213c45ce105a3940a13fc0f14c403"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-en-960.webp",
+                "bayt": 36964,
+                "sha256": "7090f0102fb47606dd206069b47ed117058693878859e25865c4cb3404a421e5"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-taktik-en-1440.avif",
+                "bayt": 45240,
+                "sha256": "876d9c485b5ad24a39ac21e6b42b01ae0d9a82aaa2281321e3b54e304c814caf"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-en-1440.webp",
+                "bayt": 66904,
+                "sha256": "f068f5ea8f1b40f1ee8ad531035fcb48092ff690a2b97e3f4ef3458316483482"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-taktik-en-1920.avif",
+                "bayt": 62175,
+                "sha256": "a3a30bf9d80851d111091dcf73e44c649ba72080deb644a0bda6e2acf68d7027"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-en-1920.webp",
+                "bayt": 94368,
+                "sha256": "9dc10955187888f077c11ef6418d145b359800c965d911030675c7e43f9e294a"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-taktik-en-2560.avif",
+                "bayt": 86703,
+                "sha256": "b9f71256a0f3721999863bd554b0a660da4588b37a49b35e59238b0ac0e86921"
+              },
+              "webp": {
+                "dosya": "turev/tl-taktik-en-2560.webp",
+                "bayt": 131892,
+                "sha256": "91a670d3857719fb6fe923a355c32ed9451b3f8ff43652d057bffd699cd93d66"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tl-sezon",
+      "proje": "tl",
+      "konu": "sezon",
+      "alt": {
+        "tr": "Finans ekranı, 2026/27 sezonunun 6. haftası: kasa €14.3M, sezon neti +€8.66M; altı haftalık kasa seyri grafiği, haftalık gelir ve gider sütunları, sezon gelir ve gider dökümü.",
+        "en": "Finances screen in week 6 of the 2026/27 season: a €14.3M balance and a season net of +€8.66M; a six-week balance trend, weekly income and expense bars, and the season's income and expenses."
+      },
+      "altyazi": {
+        "tr": "Sezon: finans ekranı, 2026/27 sezonunun 6. haftası. TOUCHLINE 27 geliştirme kopyası (v2026.1215.6 sonrası, a51095dc), 20.12.2026. Kulüp kurgusal.",
+        "en": "Season: the finances screen in week 6 of 2026/27. TOUCHLINE 27 development build (after v2026.1215.6, a51095dc), 20 Dec 2026. The club is fictional."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "FM_CEKIM_KITAPLIGI=<FM o27/site>/scripts/site-capture/lib CEKIM_KLASORU=<geçici> node kaynak/gorsel/cekim/tl-kulup.mjs (Kulübünü kur: Kenar, 6 hafta; ekran finance, 1920x1150 CSS @2, üst çubuk dışında 1920x1080 kırpma; Vite 9521, CDP 9522)",
+            "tarih": "2026-12-19T21:36:21Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (src/ 5382f161 ile aynı; yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (sürücü 621.24); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek kişi adı çakışması 0, dış görsel 0",
+            "ana": {
+              "kopya": "club-finance-tr.png (3840x2160)",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 316767,
+              "sha256": "a9effd21c0ec3083b98ca76d2a6f0b2eae6f2ccba8b1efdf7c7c405f4e41c9c6"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tl-sezon-tr.png",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 352495,
+          "sha256": "4921ddcb7c0d3681b7e9357634d0841360648ea2a9fcc70ed8a4fb2d2b590fab",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-sezon-tr-480.avif",
+                "bayt": 5663,
+                "sha256": "b40477c9f4d636cb13e0026329518ab36a8d8fda47a06d83f2df69cc37605d05"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-tr-480.webp",
+                "bayt": 7766,
+                "sha256": "51f65bef7511870584c433c70448cfe946124afb2ee6b3329fef5ea11c87aba3"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-sezon-tr-960.avif",
+                "bayt": 13026,
+                "sha256": "f204afd0e2408cfaac50b4cc794fede9455e305e7287c2e8ebb87ea8d4864f30"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-tr-960.webp",
+                "bayt": 19276,
+                "sha256": "f37a81b1ae7cd0701f06c26ef53038425f4cd7844081ab515c6f9ae2493d6992"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-sezon-tr-1440.avif",
+                "bayt": 20980,
+                "sha256": "9804d5f012489e97d12306c0ded04e2f087952327fc8496e58f31c6013354c71"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-tr-1440.webp",
+                "bayt": 33630,
+                "sha256": "a36c008be5500ab5398f79fe0dbd5e01cc53a7223f8ad0cc3c23fa46bbcb2e77"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-sezon-tr-1920.avif",
+                "bayt": 29303,
+                "sha256": "63d01e558871c70b645f8b6a15b85d298cdeaf23f19a9edada23c022f1113b42"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-tr-1920.webp",
+                "bayt": 48194,
+                "sha256": "279aeab3db84ad36b3cc52ccf2c61088cc9b3d1e8e29ae134d6bdf9248014c19"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-sezon-tr-2560.avif",
+                "bayt": 38067,
+                "sha256": "eece9c85fd2132d79c790faf398c32c19e038b31e1e0e30582d18f2751dbeeb9"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-tr-2560.webp",
+                "bayt": 66080,
+                "sha256": "97e8be4392866d16ba5c5e5ca22fe0870cf44b11b7c561b5a6f8f7aca81f7124"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "FM_CEKIM_KITAPLIGI=<FM o27/site>/scripts/site-capture/lib CEKIM_KLASORU=<geçici> node kaynak/gorsel/cekim/tl-kulup.mjs (Kulübünü kur: Kenar, 6 hafta; ekran finance, 1920x1150 CSS @2, üst çubuk dışında 1920x1080 kırpma; Vite 9521, CDP 9522)",
+            "tarih": "2026-12-19T21:36:38Z",
+            "surum": "TOUCHLINE 27 2026.1215.6, o27/site a51095dc (src/ 5382f161 ile aynı; yayımlanmamış geliştirme kopyası)",
+            "cekim": "gerçek Electron v45.6.1 ve NVIDIA GeForce RTX 5070 (sürücü 621.24); pencere-tasi.ps1 -Tile ve isi-bekcisi.ps1 açık; örtülme bayrakları; ayrı --user-data-dir (release/win-unpacked/userdata kullanılmadı); gerçek kişi adı çakışması 0, dış görsel 0",
+            "ana": {
+              "kopya": "club-finance-en.png (3840x2160)",
+              "genislik": 3840,
+              "yukseklik": 2160,
+              "bayt": 325177,
+              "sha256": "be80a70b9bd05a5446eb266be8d4ef5a278b065fc525b38b5152fa0a80cc2876"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,3840x2160 → resize 2560x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tl-sezon-en.png",
+          "genislik": 2560,
+          "yukseklik": 1440,
+          "bayt": 358951,
+          "sha256": "889c0f22035306cf4d863e95116889016e6967f04cf1225b3bfb9c0b0832a8d7",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tl-sezon-en-480.avif",
+                "bayt": 5635,
+                "sha256": "37999eba10295a8067f2fbff19c812091bf791e53c19476ced868f554830d63c"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-en-480.webp",
+                "bayt": 7986,
+                "sha256": "eab6c16086ef7b82a7d299b26be86e796e5a388d62f3dda159718500b64af37a"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tl-sezon-en-960.avif",
+                "bayt": 13166,
+                "sha256": "15dafd2ffc923c6e3bf280d23d300858ed25ce983c66381ab7a06805e072efff"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-en-960.webp",
+                "bayt": 19586,
+                "sha256": "b58731dfa5c7386f4861a09af59423928281f8a37087923b21d718c70d6cddf2"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 810,
+              "avif": {
+                "dosya": "turev/tl-sezon-en-1440.avif",
+                "bayt": 21141,
+                "sha256": "5beaa459b133bf966a3646cc5b094cf76ad19e49619fd7414aaeb9a809fd463d"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-en-1440.webp",
+                "bayt": 34102,
+                "sha256": "4ea278150dcae7d7ab9afdc669ef283cde7e4f200815c283670faf6e671ac795"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1080,
+              "avif": {
+                "dosya": "turev/tl-sezon-en-1920.avif",
+                "bayt": 29744,
+                "sha256": "bfac4622ceb2321bc24d21449e5a3f8b6538d38f2018b47a720e4ff00127b749"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-en-1920.webp",
+                "bayt": 48926,
+                "sha256": "204dce786dfbef927bb991b4da52e920cc7dc14adbe17ebdac4fb9e970ee1641"
+              }
+            },
+            {
+              "genislik": 2560,
+              "yukseklik": 1440,
+              "avif": {
+                "dosya": "turev/tl-sezon-en-2560.avif",
+                "bayt": 39010,
+                "sha256": "0ad3d433f0a71e0d1ab65383688bd09c7c61cc7fbb3c4c0d7bed134943a2766f"
+              },
+              "webp": {
+                "dosya": "turev/tl-sezon-en-2560.webp",
+                "bayt": 67464,
+                "sha256": "079eb72561f79a91120ca7fb383b40a5ece4725a328b6eb83fea3b88e45903cc"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tt-uygulama",
+      "proje": "tt",
+      "konu": "ana ekran",
+      "alt": {
+        "tr": "TekTıkla'nın ana ekranı, koyu tema: solda İndir, İndirmeler, İzleme listesi, Reels, Görsel, Dublaj, Dönüştür, AI Stüdyo, Geçmiş ve Ayarlar menüsü; ortada “Ne indirmek istersin?” başlığı, bağlantı kutusu ve Analiz Et, Hızlı İndir, Hızlı MP3, AI ile Özetle düğmeleri; altta “Bir link bekleniyor”.",
+        "en": "TekTıkla's main screen, dark theme: on the left the Download, Downloads, Watchlist, Reels, Image, Dubbing, Convert, AI Studio, History and Settings menu; in the middle the heading “What do you want to download?”, the link box and the Analyze, Quick Download, Quick MP3 and Summarize with AI buttons; below, “Waiting for a link”."
+      },
+      "altyazi": {
+        "tr": "Ana ekran. TekTıkla v3.0.0, gerçek uygulama 2x çekildi, 20.12.2026.",
+        "en": "Main screen. TekTıkla v3.0.0, the real app captured at 2x, 20 Dec 2026."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "GORSEL_ARAC=<playwright> node kaynak/gorsel/cekim/tt-uygulama.mjs <TekTikla.exe> <geçici> tr (TekTıkla v3.0.0, değiştirilmemiş uygulama; WebView2 CDP ucu WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS ile 9523; 1264x801 CSS, DPR 2 = 2x; APPDATA ve LOCALAPPDATA geçici klasörde)",
+            "tarih": "2026-12-19T21:57:36Z",
+            "surum": "TekTıkla v3.0.0 (GitHub sürümü TekTikla-3.0.0-win64.zip, 56647441 B, sha256:0fc2a75a8f87162024f7d1072a27191380d044d20938b25792a225cb96bf62a1; pencerede v3.0.0 yazıyor)",
+            "cekim": "gerçek uygulama, ilk açılış soruları (dil, hesap, destek) settings.json ile geçildi; giriş yapılmadı; kullanıcının TekTıkla verisine dokunulmadı",
+            "ana": {
+              "kopya": "tt-uygulama-tr.png (2528x1602)",
+              "genislik": 2528,
+              "yukseklik": 1602,
+              "bayt": 244387,
+              "sha256": "fbe9222a49c976bea59a2b17e3172f9b887d20cff7b99deb8472e50ea4ff7d66"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,2528x1602 → resize 2528x1602 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tt-uygulama-tr.png",
+          "genislik": 2528,
+          "yukseklik": 1602,
+          "bayt": 244339,
+          "sha256": "3c0865b363892a893a971ac27ba379ca2bcf198b064cc91d9097c68b8fc4939d",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 304,
+              "avif": {
+                "dosya": "turev/tt-uygulama-tr-480.avif",
+                "bayt": 5823,
+                "sha256": "e7f32b3bd041a0d68a88de4481b9c9e673663371064e8c655f266c2cdb554b0e"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-tr-480.webp",
+                "bayt": 7580,
+                "sha256": "563f21b8d14fa904117999feff08efce7ce618b257ce5d6b583ca3545cec2049"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 608,
+              "avif": {
+                "dosya": "turev/tt-uygulama-tr-960.avif",
+                "bayt": 14937,
+                "sha256": "6ccc94c159b60d52291545c2711e95016e03283923582a9b2fe5b3621b65f96b"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-tr-960.webp",
+                "bayt": 20560,
+                "sha256": "9725bb230600f7170a5b347cb8f9b3f79d593a16ec5486fa530eafef55789bc5"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 913,
+              "avif": {
+                "dosya": "turev/tt-uygulama-tr-1440.avif",
+                "bayt": 22984,
+                "sha256": "3de96175a175ca03de9808488a5fc01302bf794f18040327b9f5817aa8e3b2a3"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-tr-1440.webp",
+                "bayt": 33666,
+                "sha256": "b3d899a233f4bacc4c9921f74bd2249cf7da6b26188a80069fd61a4257ed2a68"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1217,
+              "avif": {
+                "dosya": "turev/tt-uygulama-tr-1920.avif",
+                "bayt": 31508,
+                "sha256": "53b60521324f7a50c5ff0d16eb987848e588c1c240d43ec200e6122e7bdc517e"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-tr-1920.webp",
+                "bayt": 45788,
+                "sha256": "6f98d11d0a363a4e02f8b8b4bec2a2cb69a2f07b2a3ef91f2ced71aba1df4941"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "GORSEL_ARAC=<playwright> node kaynak/gorsel/cekim/tt-uygulama.mjs <TekTikla.exe> <geçici> en (TekTıkla v3.0.0, değiştirilmemiş uygulama; WebView2 CDP ucu WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS ile 9523; 1264x801 CSS, DPR 2 = 2x; APPDATA ve LOCALAPPDATA geçici klasörde)",
+            "tarih": "2026-12-19T21:57:55Z",
+            "surum": "TekTıkla v3.0.0 (GitHub sürümü TekTikla-3.0.0-win64.zip, 56647441 B, sha256:0fc2a75a8f87162024f7d1072a27191380d044d20938b25792a225cb96bf62a1; pencerede v3.0.0 yazıyor)",
+            "cekim": "gerçek uygulama, ilk açılış soruları (dil, hesap, destek) settings.json ile geçildi; giriş yapılmadı; kullanıcının TekTıkla verisine dokunulmadı",
+            "ana": {
+              "kopya": "tt-uygulama-en.png (2528x1602)",
+              "genislik": 2528,
+              "yukseklik": 1602,
+              "bayt": 259205,
+              "sha256": "5f079a1856d3bca54140383e0432610d160d032631f707c5993c73b871d04c72"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,2528x1602 → resize 2528x1602 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tt-uygulama-en.png",
+          "genislik": 2528,
+          "yukseklik": 1602,
+          "bayt": 260296,
+          "sha256": "a055930a48842eefbfe7460fb635ec08ff830dbc03af83d054ee332d3aa0d9ff",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 304,
+              "avif": {
+                "dosya": "turev/tt-uygulama-en-480.avif",
+                "bayt": 6037,
+                "sha256": "e6e65c04d4e4ce0a6594e75d44ad03b2bc7257186b204b966b16949b41aef8f7"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-en-480.webp",
+                "bayt": 8128,
+                "sha256": "3ff886ab3036ba0cfd9d8fba1a34288951b26e0236a7beb10f146bffd2e22237"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 608,
+              "avif": {
+                "dosya": "turev/tt-uygulama-en-960.avif",
+                "bayt": 15976,
+                "sha256": "bb25773037ccedff843ba16c744a3d260256b54185139da8eef96bcf2cdfeedf"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-en-960.webp",
+                "bayt": 22034,
+                "sha256": "b31bedb2653b00fc63b454275e3768523cbe0205342102ab0c2fab8ef6831222"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 913,
+              "avif": {
+                "dosya": "turev/tt-uygulama-en-1440.avif",
+                "bayt": 24354,
+                "sha256": "2cf4474007921d4da341e0dd60de3478ef2ca2e8fab172ac6972e03e7da81b81"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-en-1440.webp",
+                "bayt": 35882,
+                "sha256": "2f55e0ade976c5f73984e1330d19c11328994f5e92f336feddce567b40ecbb9c"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1217,
+              "avif": {
+                "dosya": "turev/tt-uygulama-en-1920.avif",
+                "bayt": 33060,
+                "sha256": "0412a6296b64c66ff6b53b2c21ba8a3ed68373e460ea823b7b40927f9e44a63f"
+              },
+              "webp": {
+                "dosya": "turev/tt-uygulama-en-1920.webp",
+                "bayt": 48968,
+                "sha256": "1cf275439dc8d19fc102409dc4d0f5646c442598a8a0c290338d7a4107c2550b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tt-adim-1",
+      "proje": "tt",
+      "konu": "bağlantıyı yapıştır",
+      "alt": {
+        "tr": "TekTıkla'nın ilk ekranı: “Ne indirmek istersin?” başlığının altında yapıştırılmış bir YouTube bağlantısı ve Analiz Et, Hızlı İndir, Hızlı MP3, AI ile Özetle düğmeleri.",
+        "en": "TekTıkla's first screen, Turkish interface: a pasted YouTube link under the heading “Ne indirmek istersin?” (What do you want to download?) and the Analyse, Quick download, Quick MP3 and AI summary buttons."
+      },
+      "altyazi": {
+        "tr": "1. Bağlantıyı yapıştır. TekTıkla v3.0.0, uygulamanın gerçek kaydından kare (12.12.2026).",
+        "en": "1. Paste the link. TekTıkla v3.0.0, a frame from a real recording of the app (12 Dec 2026)."
+      },
+      "kopyalar": [
+        {
+          "dil": "ortak",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "ffmpeg -ss 1.2 -i media/tv-tt.mp4 -frames:v 1 tt-adim-1.png (ffmpeg 9.0.2)",
+            "tarih": "2026-12-12T12:55:56Z",
+            "surum": "TekTıkla v3.0.0 (kayıt 12.12.2026; v3.0.0 etiketiyle kayıt arasında uygulama kodu değişmedi: compare v3.0.0...d5f870d yalnız LICENSE, PRIVACY.md, README.md, assets/cover.gif)",
+            "video": "media/tv-tt.mp4 (960x540, 30 fps, 10,27 sn; depoya 62c9f4c ile 12.12.2026'da girdi)",
+            "ana": {
+              "kopya": "tt-adim-1.png (960x540)",
+              "genislik": 960,
+              "yukseklik": 540,
+              "bayt": 104356,
+              "sha256": "ceaac22eefeda42b32674cc70e12005c7f5a86985ca9e0f8174d1e20d8421594"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,960x540 → resize 960x540 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tt-adim-1-ortak.png",
+          "genislik": 960,
+          "yukseklik": 540,
+          "bayt": 99688,
+          "sha256": "c60925d08be4f7008247f02ae271c5c4a3973337b3916d8e2916170696d6282c",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tt-adim-1-ortak-480.avif",
+                "bayt": 5838,
+                "sha256": "fad66842ed5220d6980510e7f746dcb82e5d5635cc7c5d391543177d3509dc28"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-1-ortak-480.webp",
+                "bayt": 7328,
+                "sha256": "87e76b454561a1cfdcd657c441185317d239672552877602811473c8d839c88a"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tt-adim-1-ortak-960.avif",
+                "bayt": 13317,
+                "sha256": "b84e4ab27d02b2450416f32a5be604e1c2971cc6d1e1be44ad6df76420294843"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-1-ortak-960.webp",
+                "bayt": 18710,
+                "sha256": "261decdb3cbcb7543396a78495f0a2f10f620ec1ccd17273c9d91ce8a3eba82b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tt-adim-2",
+      "proje": "tt",
+      "konu": "analiz",
+      "alt": {
+        "tr": "Analiz sonucu: videonun kapağı ve adı (Big Buck Bunny 60fps 4K), 8 kalite seçeneği ve 157 altyazı etiketi; altında AI ile özetle, Sonra izle, Yorum özeti, Reels yap, Dublajla, Kapak tasarla ve Kapağı indir düğmeleri.",
+        "en": "Analysis result, Turkish interface: the video's thumbnail and title (Big Buck Bunny 60fps 4K), tags for 8 quality options and 157 subtitles, and buttons for an AI summary, watch later, comment summary, reels, dubbing and cover tools."
+      },
+      "altyazi": {
+        "tr": "2. Analiz: kalite, altyazı ve araçlar. TekTıkla v3.0.0 kaydından kare (12.12.2026). Örnek video: Big Buck Bunny, © Blender Foundation, CC BY 3.0.",
+        "en": "2. Analysis: quality, subtitles and tools. A frame from a TekTıkla v3.0.0 recording (12 Dec 2026). Sample video: Big Buck Bunny, © Blender Foundation, CC BY 3.0."
+      },
+      "kopyalar": [
+        {
+          "dil": "ortak",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "ffmpeg -ss 4.3 -i media/tv-tt.mp4 -frames:v 1 tt-adim-2.png (ffmpeg 9.0.2)",
+            "tarih": "2026-12-12T12:55:56Z",
+            "surum": "TekTıkla v3.0.0 (kayıt 12.12.2026; v3.0.0 etiketiyle kayıt arasında uygulama kodu değişmedi: compare v3.0.0...d5f870d yalnız LICENSE, PRIVACY.md, README.md, assets/cover.gif)",
+            "video": "media/tv-tt.mp4 (960x540, 30 fps, 10,27 sn; depoya 62c9f4c ile 12.12.2026'da girdi)",
+            "lisans": "Karede görünen örnek video kapağı: Big Buck Bunny, © Blender Foundation (bigbuckbunny.org), CC BY 3.0",
+            "ana": {
+              "kopya": "tt-adim-2.png (960x540)",
+              "genislik": 960,
+              "yukseklik": 540,
+              "bayt": 262267,
+              "sha256": "c2012edf5c42e2ab7b7c57a299bca7fca648b9f64a9488781fcb53115e89e52b"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,960x540 → resize 960x540 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tt-adim-2-ortak.png",
+          "genislik": 960,
+          "yukseklik": 540,
+          "bayt": 257475,
+          "sha256": "32eadbd1923c492a3a7093bcaba20e42d078f127681a241b13abbbd15c7547f2",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tt-adim-2-ortak-480.avif",
+                "bayt": 10827,
+                "sha256": "f18f65fc1e25d416e5150dabc58a8f86e92328a87d103ab96d4ff705b8eaac3a"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-2-ortak-480.webp",
+                "bayt": 16392,
+                "sha256": "61ed03f92d3bdb350b79076d40e75a2979b888d4fc65cfbb948b130055179715"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tt-adim-2-ortak-960.avif",
+                "bayt": 25700,
+                "sha256": "d8d5a6868093dd5f914adc0fb9bc3a6e1460aed247f59d6b528d6aa3b1d676f1"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-2-ortak-960.webp",
+                "bayt": 38900,
+                "sha256": "d102ca594fbc5fabbc87615fab05e7c8f71ca6f95f941e8d19c98778e1af5fb6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tt-adim-3",
+      "proje": "tt",
+      "konu": "kalite seç",
+      "alt": {
+        "tr": "Kalite seçimi: 2160p60 (4K, yaklaşık 1,4 GB) işaretli; 1440p60'tan 144p'ye kadar seçenekler ve tahmini boyutları; yanda yapay zekâ ile altyazı anahtarı ve altyazı ekleme biçimi.",
+        "en": "Quality choice, Turkish interface: 2160p60 (4K, about 1.4 GB) selected; options from 1440p60 down to 144p with estimated sizes; beside them an AI subtitle switch and how subtitles are added."
+      },
+      "altyazi": {
+        "tr": "3. Kaliteyi seç. TekTıkla v3.0.0 kaydından kare (12.12.2026). Örnek video: Big Buck Bunny, © Blender Foundation, CC BY 3.0.",
+        "en": "3. Choose the quality. A frame from a TekTıkla v3.0.0 recording (12 Dec 2026). Sample video: Big Buck Bunny, © Blender Foundation, CC BY 3.0."
+      },
+      "kopyalar": [
+        {
+          "dil": "ortak",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "ffmpeg -ss 6.3 -i media/tv-tt.mp4 -frames:v 1 tt-adim-3.png (ffmpeg 9.0.2)",
+            "tarih": "2026-12-12T12:55:56Z",
+            "surum": "TekTıkla v3.0.0 (kayıt 12.12.2026; v3.0.0 etiketiyle kayıt arasında uygulama kodu değişmedi: compare v3.0.0...d5f870d yalnız LICENSE, PRIVACY.md, README.md, assets/cover.gif)",
+            "video": "media/tv-tt.mp4 (960x540, 30 fps, 10,27 sn; depoya 62c9f4c ile 12.12.2026'da girdi)",
+            "lisans": "Karede görünen örnek video kapağı: Big Buck Bunny, © Blender Foundation (bigbuckbunny.org), CC BY 3.0",
+            "ana": {
+              "kopya": "tt-adim-3.png (960x540)",
+              "genislik": 960,
+              "yukseklik": 540,
+              "bayt": 214407,
+              "sha256": "ec1fd06b9f2979768d7d8b90448094bc6a8a406643198c7ddcd5f67263c894d0"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,960x540 → resize 960x540 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tt-adim-3-ortak.png",
+          "genislik": 960,
+          "yukseklik": 540,
+          "bayt": 208962,
+          "sha256": "513e42c654365a81ba16fcbf8151b956be98773bdf1303725806fafcc312b367",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tt-adim-3-ortak-480.avif",
+                "bayt": 9636,
+                "sha256": "9d58253ea8b5c16f3c02f4251a8722ac126fb85e0903870ec2d442595e7aac50"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-3-ortak-480.webp",
+                "bayt": 12936,
+                "sha256": "cdd605a94b7ff1996dd0b74c560ff56de4aa84bbd56139318dd384bd711c1c91"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tt-adim-3-ortak-960.avif",
+                "bayt": 22493,
+                "sha256": "81b7bc91a1d518e0e3c57676c207bd13e02a225c9f3712595dfc1ed21520ab40"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-3-ortak-960.webp",
+                "bayt": 32864,
+                "sha256": "c8eda9ac7b34e7ef3f9d9d910e158db35a469a1a7e2d39d0850fadca42394dec"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "tt-adim-4",
+      "proje": "tt",
+      "konu": "indir",
+      "alt": {
+        "tr": "İndirmeler ekranı: Big Buck Bunny videosu 2160p MP4 olarak iniyor; ilerleme çubuğu %10, 140,3 MB / 1,4 GB, saniyede 98,2 MB, kalan 0:12.",
+        "en": "Downloads screen, Turkish interface: the Big Buck Bunny video downloading as 2160p MP4; progress 10%, 140.3 MB of 1.4 GB at 98.2 MB/s, 0:12 left."
+      },
+      "altyazi": {
+        "tr": "4. İndir. TekTıkla v3.0.0 kaydından kare (12.12.2026). Örnek video: Big Buck Bunny, © Blender Foundation, CC BY 3.0.",
+        "en": "4. Download. A frame from a TekTıkla v3.0.0 recording (12 Dec 2026). Sample video: Big Buck Bunny, © Blender Foundation, CC BY 3.0."
+      },
+      "kopyalar": [
+        {
+          "dil": "ortak",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "ffmpeg -ss 9.8 -i media/tv-tt.mp4 -frames:v 1 tt-adim-4.png (ffmpeg 9.0.2)",
+            "tarih": "2026-12-12T12:55:56Z",
+            "surum": "TekTıkla v3.0.0 (kayıt 12.12.2026; v3.0.0 etiketiyle kayıt arasında uygulama kodu değişmedi: compare v3.0.0...d5f870d yalnız LICENSE, PRIVACY.md, README.md, assets/cover.gif)",
+            "video": "media/tv-tt.mp4 (960x540, 30 fps, 10,27 sn; depoya 62c9f4c ile 12.12.2026'da girdi)",
+            "lisans": "Karede görünen örnek video kapağı: Big Buck Bunny, © Blender Foundation (bigbuckbunny.org), CC BY 3.0",
+            "ana": {
+              "kopya": "tt-adim-4.png (960x540)",
+              "genislik": 960,
+              "yukseklik": 540,
+              "bayt": 119216,
+              "sha256": "990e80383323790a2b7df31f28165b89bb027c9894cc15d8b0a7d0da1e277fb2"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,960x540 → resize 960x540 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/tt-adim-4-ortak.png",
+          "genislik": 960,
+          "yukseklik": 540,
+          "bayt": 116626,
+          "sha256": "22cabc1143cf3729cf9100819a59852b347423833e5d4f7bddc285d6f87e492c",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 270,
+              "avif": {
+                "dosya": "turev/tt-adim-4-ortak-480.avif",
+                "bayt": 4912,
+                "sha256": "e063097b4007166d506f6cb02a13aa1a87200332dd66dbf9f3926b2d45c3c5d5"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-4-ortak-480.webp",
+                "bayt": 7508,
+                "sha256": "15be2388b75810bdea4df196dcc215c2673a0b099650b0c87c2868f98ec9a76a"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 540,
+              "avif": {
+                "dosya": "turev/tt-adim-4-ortak-960.avif",
+                "bayt": 12307,
+                "sha256": "dc6a927e0306b9c34cee7079803819f9483d73637de31f680e03dc669fa7a2d5"
+              },
+              "webp": {
+                "dosya": "turev/tt-adim-4-ortak-960.webp",
+                "bayt": 18434,
+                "sha256": "4612c570c2ec944388ea093d7c818cc6ad3b8adbc9e7f2a316c8af3e7a8278fa"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "kk-uygulama",
+      "proje": "kk",
+      "konu": "arama ekranı",
+      "alt": {
+        "tr": "KolayKur'un arama ekranı, koyu tema: “Kurmak istediğiniz uygulamanın adını yazın” kutusu, Ara düğmesi, Seçilenleri kur (0) ve “Sonuç yok. Bir uygulama adı yazıp Enter'a basın.” iletisi; solda Ara, Güncelle, Yüklü ve Ayarlar menüsü.",
+        "en": "KolayKur's search screen, dark theme: a box reading “Type the name of the app you want to install”, the Search button, Install selected (0) and the message “No results. Type an app name and press Enter.”; on the left the Search, Updates, Installed and Settings menu."
+      },
+      "altyazi": {
+        "tr": "Arama ekranı. KolayKur v1.0.0, gerçek uygulama 2x çizildi, 20.12.2026.",
+        "en": "Search screen. KolayKur v1.0.0, the real app rendered at 2x, 20 Dec 2026."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "powershell -File kaynak/gorsel/cekim/kk-kanca/calistir.ps1 -Klasor <geçici> -Dil tr -Ad -ara (KolayKur.exe v1.0.0 + DOTNET_STARTUP_HOOKS kaynak/gorsel/cekim/kk-kanca: pencere 1100x720, RenderTargetBitmap 192 DPI = 2x; KOLAYKUR_DATA_DIR geçici, koyu tema, tr dili)",
+            "tarih": "2026-12-19T21:51:31Z",
+            "surum": "KolayKur v1.0.0 (GitHub sürümü, KolayKur.exe 74479222 B, sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca)",
+            "cekim": "gerçek uygulama, değiştirilmemiş exe; kanca yalnız sayfayı uygulamanın kendi ShellViewModel.CurrentPage özelliğiyle seçer ve pencereyi 2x çizer. Sol menüdeki Güncelle rozeti çekim makinesindeki güncelleme sayısıdır. Üçüncü taraf uygulama simgesi göstermemek için arama sonucu ekranı kullanılmadı.",
+            "ana": {
+              "kopya": "kare-tr-ara.png (2200x1440)",
+              "genislik": 2200,
+              "yukseklik": 1440,
+              "bayt": 86822,
+              "sha256": "f906b23fe3603f1f5ca14ee6bf1b84cc9161283038c1a7fc875a8e87795761a7"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,2200x1440 → resize 2200x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/kk-uygulama-tr.png",
+          "genislik": 2200,
+          "yukseklik": 1440,
+          "bayt": 79406,
+          "sha256": "9483a44df41284f660988c45e172fbe50b155b3602a329cd3925f3583ee727b9",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 314,
+              "avif": {
+                "dosya": "turev/kk-uygulama-tr-480.avif",
+                "bayt": 2688,
+                "sha256": "e22bca31c814b80e77fbb670cd9dae9ba8c938201b1c17756ba9e816face8df6"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-tr-480.webp",
+                "bayt": 2806,
+                "sha256": "7060f475bb9fb2254626132089bea7b7b399db47b611cf4191c45a59340f53e6"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 628,
+              "avif": {
+                "dosya": "turev/kk-uygulama-tr-960.avif",
+                "bayt": 5916,
+                "sha256": "2130dda129544eb432541971cb45977e71929e495821e930bbc42daafc36254c"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-tr-960.webp",
+                "bayt": 7468,
+                "sha256": "29161fafd61d2d1de1711fe372cbb3b15103806e6fd8786b155a75bac9de5f98"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 943,
+              "avif": {
+                "dosya": "turev/kk-uygulama-tr-1440.avif",
+                "bayt": 9353,
+                "sha256": "17da9c12619e8e00d1dd96bb300be1226fe2e94e30d9098aec53fa42801abf13"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-tr-1440.webp",
+                "bayt": 12740,
+                "sha256": "97903aa94f128d74e675a712328325a401032188e47a9b869b592be82bd1999d"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1257,
+              "avif": {
+                "dosya": "turev/kk-uygulama-tr-1920.avif",
+                "bayt": 11187,
+                "sha256": "f9bf6026ad6ec32293a986ecb08849cf37a4e7c8746ebf7fa159ef81e52482ea"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-tr-1920.webp",
+                "bayt": 17844,
+                "sha256": "1637588f21f85916cde6e58b7798a7138b71e353b310f55ec910a08579ee4862"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "powershell -File kaynak/gorsel/cekim/kk-kanca/calistir.ps1 -Klasor <geçici> -Dil en -Ad -ara (KolayKur.exe v1.0.0 + DOTNET_STARTUP_HOOKS kaynak/gorsel/cekim/kk-kanca: pencere 1100x720, RenderTargetBitmap 192 DPI = 2x; KOLAYKUR_DATA_DIR geçici, koyu tema, en dili)",
+            "tarih": "2026-12-19T21:51:06Z",
+            "surum": "KolayKur v1.0.0 (GitHub sürümü, KolayKur.exe 74479222 B, sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca)",
+            "cekim": "gerçek uygulama, değiştirilmemiş exe; kanca yalnız sayfayı uygulamanın kendi ShellViewModel.CurrentPage özelliğiyle seçer ve pencereyi 2x çizer. Sol menüdeki Güncelle rozeti çekim makinesindeki güncelleme sayısıdır. Üçüncü taraf uygulama simgesi göstermemek için arama sonucu ekranı kullanılmadı.",
+            "ana": {
+              "kopya": "kare-en-ara.png (2200x1440)",
+              "genislik": 2200,
+              "yukseklik": 1440,
+              "bayt": 94342,
+              "sha256": "aa42b53d2cbfeee511ac55305835dced2521336bb588982f539e265d0706b4ca"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,2200x1440 → resize 2200x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/kk-uygulama-en.png",
+          "genislik": 2200,
+          "yukseklik": 1440,
+          "bayt": 86130,
+          "sha256": "6f07d95556e9934961b774c36c4f4d9b6bd4c32491b840513600d1785be38b00",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 314,
+              "avif": {
+                "dosya": "turev/kk-uygulama-en-480.avif",
+                "bayt": 2843,
+                "sha256": "0915cdc85282aedd5b38001f23ffcaa45b25be5d2e8de3b7333467bd1b02c10f"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-en-480.webp",
+                "bayt": 3018,
+                "sha256": "b28da0b81a6fba84be4bf2da8ff234607b2d14ec012cd554cedb3de2bccabac7"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 628,
+              "avif": {
+                "dosya": "turev/kk-uygulama-en-960.avif",
+                "bayt": 6255,
+                "sha256": "6dfb272f805a73c3063d3cfd21a5f5dd3be375c9b538bb4a1fdfb209ac463294"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-en-960.webp",
+                "bayt": 8054,
+                "sha256": "fe024f14a93a981e9bf9bb5e293193600221babf8d29bb3c15b5df61b3fd38ac"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 943,
+              "avif": {
+                "dosya": "turev/kk-uygulama-en-1440.avif",
+                "bayt": 10134,
+                "sha256": "bcf13f7792c0dcf4f09679a32e39ab9e553f64ca8d36944a5fe5aa24ae68c8a5"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-en-1440.webp",
+                "bayt": 13840,
+                "sha256": "685c9dd914b879d24ecf2c473192af45689e14fdb24a9a1f97804f773bd9a835"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1257,
+              "avif": {
+                "dosya": "turev/kk-uygulama-en-1920.avif",
+                "bayt": 12311,
+                "sha256": "7347343e931bd65060e14ea14664aa7cc80ad72dc1af86f074ccb601bb3af2ab"
+              },
+              "webp": {
+                "dosya": "turev/kk-uygulama-en-1920.webp",
+                "bayt": 19262,
+                "sha256": "00823c627f0cdd0edddd4a0b1361bff55d6487ff9aef75a137a619a86c95ff9b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kimlik": "kk-ayarlar",
+      "proje": "kk",
+      "konu": "ayarlar",
+      "alt": {
+        "tr": "KolayKur ayarları, koyu tema: tema seçimi (Sistem, Açık, Koyu), arayüz dili Türkçe, winget durumu “Çalışıyor 1.30.320” ve Onar düğmesi, günlük dosyası ve “KolayKur Sürüm 1.0.0”.",
+        "en": "KolayKur settings, dark theme: theme choice (System, Light, Dark), interface language English, winget status “Working 1.30.320” with a Repair button, the log file and “KolayKur Version 1.0.0”."
+      },
+      "altyazi": {
+        "tr": "Ayarlar: tema, dil ve winget onarımı. KolayKur v1.0.0, gerçek uygulama 2x çizildi, 20.12.2026.",
+        "en": "Settings: theme, language and winget repair. KolayKur v1.0.0, the real app rendered at 2x, 20 Dec 2026."
+      },
+      "kopyalar": [
+        {
+          "dil": "tr",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "powershell -File kaynak/gorsel/cekim/kk-kanca/calistir.ps1 -Klasor <geçici> -Dil tr -Sayfa Settings -Ad -ayarlar (KolayKur.exe v1.0.0 + DOTNET_STARTUP_HOOKS kaynak/gorsel/cekim/kk-kanca: pencere 1100x720, RenderTargetBitmap 192 DPI = 2x; KOLAYKUR_DATA_DIR geçici, koyu tema, tr dili)",
+            "tarih": "2026-12-19T21:51:18Z",
+            "surum": "KolayKur v1.0.0 (GitHub sürümü, KolayKur.exe 74479222 B, sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca)",
+            "cekim": "gerçek uygulama, değiştirilmemiş exe; kanca yalnız sayfayı uygulamanın kendi ShellViewModel.CurrentPage özelliğiyle seçer ve pencereyi 2x çizer. Sol menüdeki Güncelle rozeti çekim makinesindeki güncelleme sayısıdır. Üçüncü taraf uygulama simgesi göstermemek için arama sonucu ekranı kullanılmadı.",
+            "ana": {
+              "kopya": "kare-tr-ayarlar.png (2200x1440)",
+              "genislik": 2200,
+              "yukseklik": 1440,
+              "bayt": 150516,
+              "sha256": "d03548eb91c203733f125d4b515f7934fb7200c453b6be78ea064a5abadca631"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,2200x1440 → resize 2200x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/kk-ayarlar-tr.png",
+          "genislik": 2200,
+          "yukseklik": 1440,
+          "bayt": 140054,
+          "sha256": "60b673849e7192cf78ab4485096398ee029b12226f4b9741e2e7b8326eaa5b1d",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 314,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-tr-480.avif",
+                "bayt": 4236,
+                "sha256": "0414d8aa4b5224a020718c9eb6cda9022f8d78cfddb7c2d238f23588c800675c"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-tr-480.webp",
+                "bayt": 4758,
+                "sha256": "9127a166cbf6e16383e92a045c57b3009a75d8ae120dd3bc5b705289fded1c54"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 628,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-tr-960.avif",
+                "bayt": 10194,
+                "sha256": "a75ca7e9e84c8d201395698251204ec0f0b235605bb5b510ca20c64cfb672b54"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-tr-960.webp",
+                "bayt": 13102,
+                "sha256": "7a41c15e05d071e923c9e275346140b14a97b65ac407c39fb33c4dcc0874ad3d"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 943,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-tr-1440.avif",
+                "bayt": 15919,
+                "sha256": "2a0b45fb2831ca95e824c4b9468fe585e22d2630cafc809829680412ae4d4ef0"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-tr-1440.webp",
+                "bayt": 21860,
+                "sha256": "34585d2df2d78e16419272cff1732a5bcd3d4756a9e6fac044b997343b8863e7"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1257,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-tr-1920.avif",
+                "bayt": 20876,
+                "sha256": "cb488e9ff18adb1f0efcead01bdec1e05349374194cb6a89c62e2961cfa41353"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-tr-1920.webp",
+                "bayt": 30326,
+                "sha256": "5ff6be8ef9fb33b19489377895b2e58c2780a9db480c6034f318bb698ba64041"
+              }
+            }
+          ]
+        },
+        {
+          "dil": "en",
+          "tur": "arayuz",
+          "kaynak": {
+            "komut": "powershell -File kaynak/gorsel/cekim/kk-kanca/calistir.ps1 -Klasor <geçici> -Dil en -Sayfa Settings -Ad -ayarlar (KolayKur.exe v1.0.0 + DOTNET_STARTUP_HOOKS kaynak/gorsel/cekim/kk-kanca: pencere 1100x720, RenderTargetBitmap 192 DPI = 2x; KOLAYKUR_DATA_DIR geçici, koyu tema, en dili)",
+            "tarih": "2026-12-19T21:50:54Z",
+            "surum": "KolayKur v1.0.0 (GitHub sürümü, KolayKur.exe 74479222 B, sha256:d57b5add2b72e98ebef90cb70c16367b55f24108a02551edeb0c6cf10a776cca)",
+            "cekim": "gerçek uygulama, değiştirilmemiş exe; kanca yalnız sayfayı uygulamanın kendi ShellViewModel.CurrentPage özelliğiyle seçer ve pencereyi 2x çizer. Sol menüdeki Güncelle rozeti çekim makinesindeki güncelleme sayısıdır. Üçüncü taraf uygulama simgesi göstermemek için arama sonucu ekranı kullanılmadı.",
+            "ana": {
+              "kopya": "kare-en-ayarlar.png (2200x1440)",
+              "genislik": 2200,
+              "yukseklik": 1440,
+              "bayt": 157951,
+              "sha256": "5fb276fd98c37a3481e6d2c016a55970013e8b6cf47d34da77dcc0661f5443c5"
+            },
+            "turetme": "sharp 0.35.5: extract 0,0,2200x1440 → resize 2200x1440 lanczos3 → PNG (kayıpsız)"
+          },
+          "ozgun": "ozgun/kk-ayarlar-en.png",
+          "genislik": 2200,
+          "yukseklik": 1440,
+          "bayt": 144764,
+          "sha256": "b4e49550f09fb0655c51ac85c4e3c6a65937dad8eaeda2bbeda5c7a3ae72c714",
+          "turevler": [
+            {
+              "genislik": 480,
+              "yukseklik": 314,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-en-480.avif",
+                "bayt": 4247,
+                "sha256": "41a5c2a074b100eeeb2f5bae754f9e1afe4aa8a45c21b24a3009fcc2fb95000f"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-en-480.webp",
+                "bayt": 4886,
+                "sha256": "6a7e3ffac85724046d5b3384066f6daa0f82316d050e8c3416454d055d09ba82"
+              }
+            },
+            {
+              "genislik": 960,
+              "yukseklik": 628,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-en-960.avif",
+                "bayt": 10145,
+                "sha256": "db86a826c23ec7c96f11c3c4069f03cb5da0d0ae18b93bf89b07548e24a9d3f0"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-en-960.webp",
+                "bayt": 13292,
+                "sha256": "30f66b7a3455f5f287844c2044ea3bd527b32f23bb98107b608d5bd429aa8425"
+              }
+            },
+            {
+              "genislik": 1440,
+              "yukseklik": 943,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-en-1440.avif",
+                "bayt": 16428,
+                "sha256": "eccf5973eca7e9ba6af2bd11e9a57814ea5925843a1616c9d3accc39756956cd"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-en-1440.webp",
+                "bayt": 22372,
+                "sha256": "c35b0fbb42c1f757e31bc7d98dae55ab5fb7e420c15011930e934913a3895baa"
+              }
+            },
+            {
+              "genislik": 1920,
+              "yukseklik": 1257,
+              "avif": {
+                "dosya": "turev/kk-ayarlar-en-1920.avif",
+                "bayt": 21303,
+                "sha256": "d2a463cdb7eabe5d978342242a242954b6b7abadee5e15cb0758afe33c52a7b3"
+              },
+              "webp": {
+                "dosya": "turev/kk-ayarlar-en-1920.webp",
+                "bayt": 31106,
+                "sha256": "2ac49313d0b0293202b432bb16d3618313a1562f5a5500c7df6b4bb50ab26c07"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "og": [
+    {
+      "sayfa": "ana",
+      "dil": "tr",
+      "dosya": "og/ana-tr.jpg",
+      "tema": "kapak",
+      "boyut": "cumle",
+      "baslik": "Futbol menajerlik oyunu ve Windows araçları yapıyorum.",
+      "alan": "burakkayadev.com",
+      "kare": "tl-gece",
+      "odak": "78% 50%",
+      "alt": "Sarı zeminde “Futbol menajerlik oyunu ve Windows araçları yapıyorum.” yazısı ve Burak Kaya imzası; yanında TOUCHLINE 27’nin gece maçı karesi.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 154422,
+      "sha256": "141b3761bd4e986b1f98eff4ab9c8099d923947a429f6e7d46ad8adf5d90d237",
+      "kalite": 86,
+      "kaynakKopya": "tl-gece-tr",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z"
+    },
+    {
+      "sayfa": "ana",
+      "dil": "en",
+      "dosya": "og/ana-en.jpg",
+      "tema": "kapak",
+      "boyut": "cumle",
+      "baslik": "I make a football management game and tools for Windows.",
+      "alan": "burakkayadev.com/en/",
+      "kare": "tl-gece",
+      "odak": "78% 50%",
+      "alt": "“I make a football management game and tools for Windows.” on a yellow background with the Burak Kaya signature, beside a TOUCHLINE 27 night-match frame.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 157703,
+      "sha256": "0d1753f46dd1237c4273149ed9a02df91afb6d92d3f516b9188acf116f635606",
+      "kalite": 86,
+      "kaynakKopya": "tl-gece-en",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z"
+    },
+    {
+      "sayfa": "touchline-27",
+      "dil": "tr",
+      "dosya": "og/touchline-27-tr.jpg",
+      "tema": "gece",
+      "boyut": "ad",
+      "baslik": "TOUCHLINE 27",
+      "satir": "Futbol menajerlik oyunu",
+      "alan": "burakkayadev.com/touchline-27/",
+      "kare": "tl-mac",
+      "odak": "62% 50%",
+      "alt": "Gece zemininde “TOUCHLINE 27, futbol menajerlik oyunu” yazısı ve Burak Kaya imzası; yanında oyunun TV yayını açısından maç karesi.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 116544,
+      "sha256": "a14443ba40f05f88952a854c252ff857012ce3927033745f8ae0d7879cb2f7a1",
+      "kalite": 86,
+      "kaynakKopya": "tl-mac-tr",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z"
+    },
+    {
+      "sayfa": "touchline-27",
+      "dil": "en",
+      "dosya": "og/touchline-27-en.jpg",
+      "tema": "gece",
+      "boyut": "ad",
+      "baslik": "TOUCHLINE 27",
+      "satir": "Football management game",
+      "alan": "burakkayadev.com/en/touchline-27/",
+      "kare": "tl-mac",
+      "odak": "62% 50%",
+      "alt": "“TOUCHLINE 27, football management game” on a night background with the Burak Kaya signature, beside a match frame from the game's TV broadcast angle.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 117319,
+      "sha256": "541d56e08b82ab5d669932af5a32a130f35fa149673cf72e387d819b119a3bea",
+      "kalite": 86,
+      "kaynakKopya": "tl-mac-en",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z"
+    },
+    {
+      "sayfa": "tektikla",
+      "dil": "tr",
+      "dosya": "og/tektikla-tr.jpg",
+      "tema": "acik",
+      "boyut": "ad",
+      "baslik": "TekTıkla",
+      "satir": "Bağlantıdan dosyaya, dört adımda",
+      "alan": "burakkayadev.com/tektikla/",
+      "kare": "tt-uygulama",
+      "alt": "Açık zeminde “TekTıkla, bağlantıdan dosyaya, dört adımda” yazısı ve Burak Kaya imzası; yanında uygulamanın ana ekranından gerçek bir görüntü.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 41449,
+      "sha256": "5bc1eeda0ce686e54ae5c3480d12d3c2805bf603a4696cecb9067fe37c0d04af",
+      "kalite": 86,
+      "kaynakKopya": "tt-uygulama-tr",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z",
+      "levha": "kose"
+    },
+    {
+      "sayfa": "tektikla",
+      "dil": "en",
+      "dosya": "og/tektikla-en.jpg",
+      "tema": "acik",
+      "boyut": "ad",
+      "baslik": "TekTıkla",
+      "satir": "From link to file in four steps",
+      "alan": "burakkayadev.com/en/tektikla/",
+      "kare": "tt-uygulama",
+      "alt": "“TekTıkla, from link to file in four steps” on a light background with the Burak Kaya signature, beside a real screenshot of the app's main screen.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 41711,
+      "sha256": "599f28a5deace42833ad296bc7501f65bee42ea8dc6a0264fac0a1d2a2c0351f",
+      "kalite": 86,
+      "kaynakKopya": "tt-uygulama-en",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z",
+      "levha": "kose"
+    },
+    {
+      "sayfa": "kolaykur",
+      "dil": "tr",
+      "dosya": "og/kolaykur-tr.jpg",
+      "tema": "acik",
+      "boyut": "ad",
+      "baslik": "KolayKur",
+      "satir": "Windows uygulamalarını terminalsiz kur ve güncelle",
+      "alan": "burakkayadev.com/kolaykur/",
+      "kare": "kk-uygulama",
+      "alt": "Açık zeminde “KolayKur, Windows uygulamalarını terminalsiz kur ve güncelle” yazısı ve Burak Kaya imzası; yanında uygulamanın gerçek ekran görüntüsü.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 30567,
+      "sha256": "4fb7273d2a6d7c6341f1222bd06aefaa360e8af427d23e040bc28cdca35f4a1b",
+      "kalite": 86,
+      "kaynakKopya": "kk-uygulama-tr",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z",
+      "levha": "kose"
+    },
+    {
+      "sayfa": "kolaykur",
+      "dil": "en",
+      "dosya": "og/kolaykur-en.jpg",
+      "tema": "acik",
+      "boyut": "ad",
+      "baslik": "KolayKur",
+      "satir": "Install and update Windows apps without a terminal",
+      "alan": "burakkayadev.com/en/kolaykur/",
+      "kare": "kk-uygulama",
+      "alt": "“KolayKur, install and update Windows apps without a terminal” on a light background with the Burak Kaya signature, beside a real screenshot of the app.",
+      "genislik": 1200,
+      "yukseklik": 630,
+      "bayt": 31676,
+      "sha256": "9eefcf60b287d1de7c1c2344e38fd96fc07ba703db5105364e9483f5da2b88bd",
+      "kalite": 86,
+      "kaynakKopya": "kk-uygulama-en",
+      "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+      "tarih": "2026-12-19T22:00:39Z",
+      "levha": "kose"
+    }
+  ],
+  "kokOg": {
+    "tema": "kapak",
+    "boyut": "liste",
+    "baslik": "TOUCHLINE 27\nTekTıkla\nKolayKur",
+    "alan": "burakkayadev.com",
+    "kare": "tl-gece",
+    "odak": "78% 50%",
+    "genislik": 1200,
+    "yukseklik": 630,
+    "bayt": 142462,
+    "sha256": "a00b073ac59426edd9d887dad9c4e213c20be7c99241a61f1f356974f878764f",
+    "kalite": 86,
+    "kaynakKopya": "tl-gece-tr",
+    "komut": "node betikler/gorseller.mjs --og (Playwright 159.0.8154.6 Chromium 2400x1260 → sharp 0.35.5 lanczos3 1200x630 JPEG 4:4:4 mozjpeg)",
+    "tarih": "2026-12-19T22:00:39Z"
+  },
+  "simgeler": [
+    {
+      "dosya": "favicon.svg",
+      "bayt": 1201,
+      "sha256": "5d148e1986423619645679eebecd2cfae8173d34d771dc789185ca241da56b11",
+      "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen)",
+      "tarih": "2026-12-19T21:52:57Z",
+      "renkler": {
+        "acik": "#1A1815",
+        "koyu": "#F3F2EE"
+      }
+    },
+    {
+      "dosya": "favicon.ico",
+      "bayt": 3249,
+      "sha256": "a975995143f83525bde4e5f89ea08271b1b7e191a802de669a7f82caee22c2f4",
+      "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen; 16/32/48 PNG, ICO kabı)",
+      "tarih": "2026-12-19T21:52:57Z",
+      "boyutlar": [
+        16,
+        32,
+        48
+      ]
+    },
+    {
+      "dosya": "apple-touch-icon.png",
+      "bayt": 2314,
+      "sha256": "a42b54d19fc1d7c09285c3c0f0d342b0f08c77e5f3c1796d92cff9c6a1b9fc13",
+      "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen; sarı #FFC42E opak kare, 180 px)",
+      "tarih": "2026-12-19T21:52:57Z",
+      "boyut": 180
+    },
+    {
+      "dosya": "icon-512.png",
+      "bayt": 7427,
+      "sha256": "e61db9ddaf4954fa8f13fedf63cf919385c50c5651b655bc854963c58132f1b6",
+      "komut": "node betikler/gorseller.mjs --simge (fonts/bricolage-site.woff2 varsayılan örnek (wght 800, opsz 96), fontTools SVGPathPen; sarı #FFC42E opak kare, 512 px)",
+      "tarih": "2026-12-19T21:52:57Z",
+      "boyut": 512
+    }
+  ],
+  "kodlama": {
+    "sahne": {
+      "avif": {
+        "quality": 50,
+        "effort": 6,
+        "chromaSubsampling": "4:2:0"
+      },
+      "webp": {
+        "quality": 78,
+        "effort": 6
+      }
+    },
+    "arayuz": {
+      "avif": {
+        "quality": 56,
+        "effort": 6,
+        "chromaSubsampling": "4:4:4"
+      },
+      "webp": {
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      }
+    },
+    "ozgun": {
+      "jpeg": {
+        "quality": 93,
+        "chromaSubsampling": "4:4:4",
+        "mozjpeg": true
+      },
+      "png": {
+        "compressionLevel": 9,
+        "adaptiveFiltering": true,
+        "palette": false
+      }
+    },
+    "og": {
+      "jpeg": {
+        "quality": 86,
+        "chromaSubsampling": "4:4:4",
+        "mozjpeg": true
+      }
+    }
+  },
+  "araclar": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7",
+    "chromium": "159.0.8154.6"
+  }
+}

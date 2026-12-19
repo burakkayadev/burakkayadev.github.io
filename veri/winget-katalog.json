@@ -1,0 +1,391 @@
+{
+  "surum": 1,
+  "denetim": {
+    "tarih": "2026-12-19T20:03:33Z",
+    "depo": "microsoft/winget-pkgs",
+    "commit": "86f18a69247ad4ec199860317b8460e15261f7b2",
+    "yontem": "GitHub REST contents API: kimlik klasörü ve en yeni sürüm klasöründe <kimlik>.installer.yaml",
+    "aday": 54,
+    "dogrulanan": 54
+  },
+  "paketler": [
+    {
+      "kimlik": "Mozilla.Firefox",
+      "ad": "Firefox",
+      "kategori": "tarayici",
+      "yol": "manifests/m/Mozilla/Firefox",
+      "surum": "162.0.1"
+    },
+    {
+      "kimlik": "Google.Chrome",
+      "ad": "Google Chrome",
+      "kategori": "tarayici",
+      "yol": "manifests/g/Google/Chrome",
+      "surum": "159.0.8154.113"
+    },
+    {
+      "kimlik": "Brave.Brave",
+      "ad": "Brave",
+      "kategori": "tarayici",
+      "yol": "manifests/b/Brave/Brave",
+      "surum": "159.1.101.67"
+    },
+    {
+      "kimlik": "Opera.Opera",
+      "ad": "Opera",
+      "kategori": "tarayici",
+      "yol": "manifests/o/Opera/Opera",
+      "surum": "142.0.6098.45"
+    },
+    {
+      "kimlik": "Vivaldi.Vivaldi",
+      "ad": "Vivaldi",
+      "kategori": "tarayici",
+      "yol": "manifests/v/Vivaldi/Vivaldi",
+      "surum": "8.3.4191.59"
+    },
+    {
+      "kimlik": "Discord.Discord",
+      "ad": "Discord",
+      "kategori": "iletisim",
+      "yol": "manifests/d/Discord/Discord",
+      "surum": "1.0.9275"
+    },
+    {
+      "kimlik": "Telegram.TelegramDesktop",
+      "ad": "Telegram Desktop",
+      "kategori": "iletisim",
+      "yol": "manifests/t/Telegram/TelegramDesktop",
+      "surum": "7.5.3"
+    },
+    {
+      "kimlik": "Zoom.Zoom",
+      "ad": "Zoom",
+      "kategori": "iletisim",
+      "yol": "manifests/z/Zoom/Zoom",
+      "surum": "7.2.51704"
+    },
+    {
+      "kimlik": "SlackTechnologies.Slack",
+      "ad": "Slack",
+      "kategori": "iletisim",
+      "yol": "manifests/s/SlackTechnologies/Slack",
+      "surum": "4.53.304"
+    },
+    {
+      "kimlik": "OpenWhisperSystems.Signal",
+      "ad": "Signal",
+      "kategori": "iletisim",
+      "yol": "manifests/o/OpenWhisperSystems/Signal",
+      "surum": "8.39.3"
+    },
+    {
+      "kimlik": "Microsoft.Teams",
+      "ad": "Microsoft Teams",
+      "kategori": "iletisim",
+      "yol": "manifests/m/Microsoft/Teams",
+      "surum": "26334.1703.5459.7547"
+    },
+    {
+      "kimlik": "VideoLAN.VLC",
+      "ad": "VLC",
+      "kategori": "medya",
+      "yol": "manifests/v/VideoLAN/VLC",
+      "surum": "3.0.24"
+    },
+    {
+      "kimlik": "Spotify.Spotify",
+      "ad": "Spotify",
+      "kategori": "medya",
+      "yol": "manifests/s/Spotify/Spotify",
+      "surum": "1.3.14.3042.gfdd7fef95d9f"
+    },
+    {
+      "kimlik": "OBSProject.OBSStudio",
+      "ad": "OBS Studio",
+      "kategori": "medya",
+      "yol": "manifests/o/OBSProject/OBSStudio",
+      "surum": "33.0.3"
+    },
+    {
+      "kimlik": "Audacity.Audacity",
+      "ad": "Audacity",
+      "kategori": "medya",
+      "yol": "manifests/a/Audacity/Audacity",
+      "surum": "4.0.2.263060742"
+    },
+    {
+      "kimlik": "HandBrake.HandBrake",
+      "ad": "HandBrake",
+      "kategori": "medya",
+      "yol": "manifests/h/HandBrake/HandBrake",
+      "surum": "1.11.2"
+    },
+    {
+      "kimlik": "Daum.PotPlayer",
+      "ad": "PotPlayer",
+      "kategori": "medya",
+      "yol": "manifests/d/Daum/PotPlayer",
+      "surum": "26.10.21.0"
+    },
+    {
+      "kimlik": "clsid2.mpc-hc",
+      "ad": "MPC-HC",
+      "kategori": "medya",
+      "yol": "manifests/c/clsid2/mpc-hc",
+      "surum": "2.8.7"
+    },
+    {
+      "kimlik": "GIMP.GIMP.3",
+      "ad": "GIMP",
+      "kategori": "grafik",
+      "yol": "manifests/g/GIMP/GIMP/3",
+      "surum": "3.2.8.0"
+    },
+    {
+      "kimlik": "Inkscape.Inkscape",
+      "ad": "Inkscape",
+      "kategori": "grafik",
+      "yol": "manifests/i/Inkscape/Inkscape",
+      "surum": "1.4.4"
+    },
+    {
+      "kimlik": "KDE.Krita",
+      "ad": "Krita",
+      "kategori": "grafik",
+      "yol": "manifests/k/KDE/Krita",
+      "surum": "5.3.5.0"
+    },
+    {
+      "kimlik": "BlenderFoundation.Blender",
+      "ad": "Blender",
+      "kategori": "grafik",
+      "yol": "manifests/b/BlenderFoundation/Blender",
+      "surum": "5.3.1"
+    },
+    {
+      "kimlik": "IrfanSkiljan.IrfanView",
+      "ad": "IrfanView",
+      "kategori": "grafik",
+      "yol": "manifests/i/IrfanSkiljan/IrfanView",
+      "surum": "4.76"
+    },
+    {
+      "kimlik": "dotPDN.PaintDotNet",
+      "ad": "Paint.NET",
+      "kategori": "grafik",
+      "yol": "manifests/d/dotPDN/PaintDotNet",
+      "surum": "5.2.1"
+    },
+    {
+      "kimlik": "TheDocumentFoundation.LibreOffice",
+      "ad": "LibreOffice",
+      "kategori": "ofis",
+      "yol": "manifests/t/TheDocumentFoundation/LibreOffice",
+      "surum": "26.8.3.1"
+    },
+    {
+      "kimlik": "Notepad++.Notepad++",
+      "ad": "Notepad++",
+      "kategori": "ofis",
+      "yol": "manifests/n/Notepad++/Notepad++",
+      "surum": "8.9.9.1"
+    },
+    {
+      "kimlik": "SumatraPDF.SumatraPDF",
+      "ad": "SumatraPDF",
+      "kategori": "ofis",
+      "yol": "manifests/s/SumatraPDF/SumatraPDF",
+      "surum": "3.6.1"
+    },
+    {
+      "kimlik": "Obsidian.Obsidian",
+      "ad": "Obsidian",
+      "kategori": "ofis",
+      "yol": "manifests/o/Obsidian/Obsidian",
+      "surum": "1.15.1"
+    },
+    {
+      "kimlik": "Notion.Notion",
+      "ad": "Notion",
+      "kategori": "ofis",
+      "yol": "manifests/n/Notion/Notion",
+      "surum": "7.48.0"
+    },
+    {
+      "kimlik": "Microsoft.VisualStudioCode",
+      "ad": "Visual Studio Code",
+      "kategori": "gelistirme",
+      "yol": "manifests/m/Microsoft/VisualStudioCode",
+      "surum": "1.151.1"
+    },
+    {
+      "kimlik": "Git.Git",
+      "ad": "Git",
+      "kategori": "gelistirme",
+      "yol": "manifests/g/Git/Git",
+      "surum": "2.56.1.2"
+    },
+    {
+      "kimlik": "OpenJS.NodeJS.LTS",
+      "ad": "Node.js LTS",
+      "kategori": "gelistirme",
+      "yol": "manifests/o/OpenJS/NodeJS/LTS",
+      "surum": "26.15.1"
+    },
+    {
+      "kimlik": "Python.Python.3.14",
+      "ad": "Python 3.14",
+      "kategori": "gelistirme",
+      "yol": "manifests/p/Python/Python/3/14",
+      "surum": "3.14.11"
+    },
+    {
+      "kimlik": "GitHub.GitHubDesktop",
+      "ad": "GitHub Desktop",
+      "kategori": "gelistirme",
+      "yol": "manifests/g/GitHub/GitHubDesktop",
+      "surum": "4.0.1"
+    },
+    {
+      "kimlik": "Microsoft.WindowsTerminal",
+      "ad": "Windows Terminal",
+      "kategori": "gelistirme",
+      "yol": "manifests/m/Microsoft/WindowsTerminal",
+      "surum": "1.25.3521.0"
+    },
+    {
+      "kimlik": "7zip.7zip",
+      "ad": "7-Zip",
+      "kategori": "arac",
+      "yol": "manifests/7/7zip/7zip",
+      "surum": "26.06"
+    },
+    {
+      "kimlik": "Microsoft.PowerToys",
+      "ad": "PowerToys",
+      "kategori": "arac",
+      "yol": "manifests/m/Microsoft/PowerToys",
+      "surum": "0.102.3290"
+    },
+    {
+      "kimlik": "voidtools.Everything",
+      "ad": "Everything",
+      "kategori": "arac",
+      "yol": "manifests/v/voidtools/Everything",
+      "surum": "1.4.1.1032"
+    },
+    {
+      "kimlik": "ShareX.ShareX",
+      "ad": "ShareX",
+      "kategori": "arac",
+      "yol": "manifests/s/ShareX/ShareX",
+      "surum": "22.5.0"
+    },
+    {
+      "kimlik": "AntibodySoftware.WizTree",
+      "ad": "WizTree",
+      "kategori": "arac",
+      "yol": "manifests/a/AntibodySoftware/WizTree",
+      "surum": "4.35"
+    },
+    {
+      "kimlik": "CrystalDewWorld.CrystalDiskInfo",
+      "ad": "CrystalDiskInfo",
+      "kategori": "arac",
+      "yol": "manifests/c/CrystalDewWorld/CrystalDiskInfo",
+      "surum": "9.9.5"
+    },
+    {
+      "kimlik": "REALiX.HWiNFO",
+      "ad": "HWiNFO",
+      "kategori": "arac",
+      "yol": "manifests/r/REALiX/HWiNFO",
+      "surum": "8.60"
+    },
+    {
+      "kimlik": "CPUID.CPU-Z",
+      "ad": "CPU-Z",
+      "kategori": "arac",
+      "yol": "manifests/c/CPUID/CPU-Z",
+      "surum": "3.02.1"
+    },
+    {
+      "kimlik": "Rufus.Rufus",
+      "ad": "Rufus",
+      "kategori": "arac",
+      "yol": "manifests/r/Rufus/Rufus",
+      "surum": "4.16"
+    },
+    {
+      "kimlik": "qBittorrent.qBittorrent",
+      "ad": "qBittorrent",
+      "kategori": "arac",
+      "yol": "manifests/q/qBittorrent/qBittorrent",
+      "surum": "5.3.1"
+    },
+    {
+      "kimlik": "AnyDesk.AnyDesk",
+      "ad": "AnyDesk",
+      "kategori": "arac",
+      "yol": "manifests/a/AnyDesk/AnyDesk",
+      "surum": "9.8.6"
+    },
+    {
+      "kimlik": "Google.GoogleDrive",
+      "ad": "Google Drive",
+      "kategori": "arac",
+      "yol": "manifests/g/Google/GoogleDrive",
+      "surum": "135.0.1.0"
+    },
+    {
+      "kimlik": "Dropbox.Dropbox",
+      "ad": "Dropbox",
+      "kategori": "arac",
+      "yol": "manifests/d/Dropbox/Dropbox",
+      "surum": "281.4.5455"
+    },
+    {
+      "kimlik": "Bitwarden.Bitwarden",
+      "ad": "Bitwarden",
+      "kategori": "guvenlik",
+      "yol": "manifests/b/Bitwarden/Bitwarden",
+      "surum": "2026.11.2"
+    },
+    {
+      "kimlik": "KeePassXCTeam.KeePassXC",
+      "ad": "KeePassXC",
+      "kategori": "guvenlik",
+      "yol": "manifests/k/KeePassXCTeam/KeePassXC",
+      "surum": "2.8.0"
+    },
+    {
+      "kimlik": "Malwarebytes.Malwarebytes",
+      "ad": "Malwarebytes",
+      "kategori": "guvenlik",
+      "yol": "manifests/m/Malwarebytes/Malwarebytes",
+      "surum": "5.8.2.430"
+    },
+    {
+      "kimlik": "Valve.Steam",
+      "ad": "Steam",
+      "kategori": "oyun",
+      "yol": "manifests/v/Valve/Steam",
+      "surum": "2.10.91.91"
+    },
+    {
+      "kimlik": "EpicGames.EpicGamesLauncher",
+      "ad": "Epic Games Launcher",
+      "kategori": "oyun",
+      "yol": "manifests/e/EpicGames/EpicGamesLauncher",
+      "surum": "1.3.210.0"
+    },
+    {
+      "kimlik": "GOG.Galaxy",
+      "ad": "GOG Galaxy",
+      "kategori": "oyun",
+      "yol": "manifests/g/GOG/Galaxy",
+      "surum": "2.1.10.56"
+    }
+  ]
+}

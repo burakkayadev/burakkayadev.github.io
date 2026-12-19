@@ -25,7 +25,7 @@
     "oynaNotOlcumsuz": "No install; the game opens in your browser.",
     "indirmeler": "All downloads",
     "cizim": "Bird’s-eye drawing of a pitch: the last 20 seconds before a goal. The scoring side’s players are drawn with solid lines and their opponents with dotted lines; the thick line is the ball’s path and a filled circle marks the moment of the goal.",
-    "kanit": "A {pas}-pass move and a goal in minute {dakika}. TOUCHLINE 27 v{surum} engine, {tarih}. The clubs are fictional."
+    "kanit": "A goal after {pas} passes, in minute {dakika}. TOUCHLINE 27 v{surum} engine, {tarih}. The clubs are fictional."
   },
   "bolum": {
     "isler": "Work",

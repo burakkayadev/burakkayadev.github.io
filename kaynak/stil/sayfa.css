@@ -36,6 +36,18 @@
   margin-inline-end: auto;
 }
 
+/* <390'da şerit her iki yazı yüzünde de iki satırdır, >=390'da ikisinde de tek satır (ölçüldü): satır
+   sayısı yazı yüzüne göre değişmez. */
+@media (max-width: 389.98px) {
+  .ust > .imza {
+    flex-basis: 100%;
+  }
+
+  .ust-ayar {
+    margin-inline-start: auto;
+  }
+}
+
 .ust-gez,
 .ust-ayar {
   display: flex;
@@ -268,6 +280,14 @@
   margin-block-start: var(--b16);
 }
 
+/* İki düğme <390'da alt alta, >=390'da yan yana: dizilişleri yazı yüzüne göre değişmez. */
+@media (max-width: 389.98px) {
+  .kapak-eylem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 767.98px) {
   .kapak-eylem {
     column-gap: var(--b8);
@@ -288,6 +308,12 @@
 
 .oyna-not {
   margin-block-start: var(--b4);
+}
+
+@media (max-width: 339.98px) {
+  .oyna-not {
+    max-inline-size: 15em;
+  }
 }
 
 .kapak-cizim,
@@ -465,6 +491,11 @@
   color: var(--ikincil);
 }
 
+.is-kunye time,
+.surum-no time {
+  white-space: nowrap;
+}
+
 .is:hover,
 .is:has(.is-bag:focus-visible) {
   background-color: var(--sari);
@@ -614,6 +645,31 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--dokunma);
+}
+
+/* --- Ekran altındaki bölümler (şartname bölüm 7 "Ek"): ilk yerleşimde atlanır, görünür alana yaklaşınca
+   çizilir; ilk çizimden sonra gerçek boyları hatırlanır (auto). Tahminler 1280 px'teki boylara yakın. */
+.tl,
+.araclar,
+.indir,
+.hakkimda {
+  content-visibility: auto;
+}
+
+.tl {
+  contain-intrinsic-size: auto 1600px;
+}
+
+.araclar {
+  contain-intrinsic-size: auto 1800px;
+}
+
+.indir {
+  contain-intrinsic-size: auto 1500px;
+}
+
+.hakkimda {
+  contain-intrinsic-size: auto 600px;
 }
 
 /* --- #tl: gece zemini --------------------------------------------------------------------------- */

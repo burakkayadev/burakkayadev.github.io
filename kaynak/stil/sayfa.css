@@ -4,17 +4,20 @@
    indirmeler, sarı kapanış. Koyu temada kapak ve kapanış gece zeminindedir; sarı yalnız top yolu,
    birincil düğme, satır vurgusu, seçim ve künye sekmesinde kalır. */
 
-/* --- Yazı yüzü kararı (lider kararı L-5) ---------------------------------------------------------
-   tema.js, web fontu sayfa açılırken hazır değilse kökte .yedek açar: o görünümde yığından web fontu
-   çıkar, font blok süresi içinde gelse bile hiçbir kutu yer değiştirmez (L-2'nin "ilk boyamaya yetişmezse
-   o görünümde yedek kalır" kuralı, Firefox ve WebKit'in ~100 ms'lik optional blok süresine karşı).
-   Yedek yüzler ve ölçekleri temel.css'tedir; burada yalnız yığın seçilir. */
-:root.yedek {
+/* --- Yazı yüzü kararı (lider kararı L-9) ---------------------------------------------------------
+   Karar ilk boyamadan önce, görünüm başına bir kez verilir ve o görünüm boyunca değişmez: baş betiği
+   (bas.js) yalnız web fontu bu tarayıcıda daha önce başarıyla yüklendiyse kökte .f1 açar. .f1 yokken
+   (ilk ziyaret, JS kapalı, işaret eski) web fontu yığında HİÇ yer almaz; geç gelen font hiçbir kutuyu
+   yeniden dizemez, sayfa baştan sona tasarlanmış yedek yüzle kalır. .f1 açıkken belirtecler.css'teki
+   yığın geçer (önce web fontu). Yedek yüzler ve rol ölçekleri temel.css'tedir; burada yalnız yığın
+   seçilir. dogrula.mjs 'yazı yüzü kararı (L-9)' bu iki kuralı ve web fontunun başka bir yığına
+   girmediğini denetler. */
+:root:not(.f1) {
   --yazi: "Bricolage Yedek", "Bricolage Yedek Roboto", sans-serif;
 }
 
-:root.yedek:lang(en),
-:root.yedek :lang(en) {
+:root:not(.f1):lang(en),
+:root:not(.f1) :lang(en) {
   --yazi-h1: "Bricolage Yedek H1 EN", "Bricolage Yedek H1 EN Roboto", sans-serif;
 }
 
@@ -647,6 +650,32 @@
   min-block-size: var(--dokunma);
 }
 
+/* --- Ekran altı bölümler (lider kararı L-10, mobil TBT) ------------------------------------------
+   JS açıkken TL'den kapanışa bölümler ilk yerleşimde atlanır (content-visibility: auto): ilk yerleşim ve
+   boyama yalnız ilk ekranı çizer. Bölüm görünür alana yaklaşınca çizilir, gerçek boyu hatırlanır (auto);
+   tahmini boy yalnız hiç çizilmemiş bölümde geçerlidir ve ekranın altında kaldığı için görünür kutu
+   kaymaz (CLS 0). Tahmin, çapaya giden kaydırmayı saptırırdı (yumuşak kaydırmada #indir 723 px, d06fba8):
+   tema.js çapa tıklamasında, klavyede ve adreste çapa varken <main>'e .tam koyar; bölümlerin hepsi o an
+   bir kez çizilir, hedef gerçek boylarla hesaplanır. JS kapalıyken bölümler baştan çizilir (.js yok).
+   İlk ekrandaki kapak ve içindekiler hiç atlanmaz. */
+.js main:not(.tam) > :is(.tl, .araclar, .indir, .hakkimda, .kapanis) {
+  content-visibility: auto;
+}
+
+/* Tahminler 320-2560 px'te ölçülen boyların ortası (Chrome, TR ve EN; tl 1322-2293, araçlar 1171-2066,
+   indirmeler 1283-2099, hakkımda 315-654, kapanış 396-497 px). */
+.js main:not(.tam) > .tl {
+  contain-intrinsic-block-size: auto 1600px;
+}
+
+.js main:not(.tam) > :is(.araclar, .indir) {
+  contain-intrinsic-block-size: auto 1500px;
+}
+
+.js main:not(.tam) > :is(.hakkimda, .kapanis) {
+  contain-intrinsic-block-size: auto 450px;
+}
+
 /* --- Araç kareleri (şartname bölüm 7 "Ek"): TekTıkla ve KolayKur kareleri görünür alana yaklaşana kadar
    çizilmez ve istenmez (ilk görünüm <= 8 istek). Yer tutucunun boyu karenin en-boy oranından gelir, çizilince
    aynı kalır: çapalar ve kaydırma sapmaz. Bölüm düzeyinde content-visibility kullanılmaz (tahmini boy, yumuşak
@@ -788,10 +817,24 @@
   padding-block-end: var(--bolum);
 }
 
+/* Ortak ızgara (L-11a): üç sürüm tablosunun sütunları alt alta aynı x'te başlar. Sütun genişlikleri
+   içerikten değil ilk satırdan gelir (table-layout: fixed): boyut sabit, platform tablo genişliğinin
+   payı, dosya adı kalanı alır ve gerekirse sarar. */
 .surum {
   inline-size: 100%;
   margin-block-end: var(--b48);
   font-variant-numeric: tabular-nums lining-nums;
+  table-layout: fixed;
+}
+
+.surum thead .sutun-boyut {
+  inline-size: 6.5em;
+}
+
+@media (min-width: 768px) {
+  .surum thead .sutun-platform {
+    inline-size: 34%;
+  }
 }
 
 .surum caption {
@@ -812,8 +855,14 @@
   white-space: nowrap;
 }
 
+/* "Sürüm notları" (L-11c): etkin alan 44 px yüksekliktedir, satır içi istisna değildir. Dolgu kutuyu
+   44 px'e açar, eksi kenar boşluğu aynı miktarı geri alır: başlık satırının yüksekliği değişmez. */
 .surum caption a {
+  display: inline-block;
+  padding-block: calc((var(--dokunma) - 1lh) / 2);
+  margin-block: calc((1lh - var(--dokunma)) / 2);
   font-size: var(--kunye);
+  line-height: var(--kunye-satir);
 }
 
 .surum th,

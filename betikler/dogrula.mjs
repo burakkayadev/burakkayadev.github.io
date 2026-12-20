@@ -6,7 +6,7 @@
 //
 // Her denetim TAMAM ya da HATA satırı yazar; bir HATA bile varsa çıkış kodu 1.
 //
-// Lider kararları (19.12.2026). Şartnameyle çelişirse bunlar geçerlidir; şartname dosyası
+// Lider kararları (19.12.2026; L-9..L-11 20.12.2026). Şartnameyle çelişirse bunlar geçerlidir; şartname dosyası
 // değişmez, kararlar burada kayıtlıdır ve aşağıdaki denetimlerle zorlanır. Kusur sayılmazlar.
 //   L-2  Font kayması: geç gelen web fontu yerleşimi hiç değiştirmez. Tek font dosyası
 //        <link rel="preload"> ile istenir ve font-display: optional'dır (ilk boyamaya yetişirse
@@ -23,13 +23,25 @@
 //        geciktirilmişken 320-2560 px 18 genişlikte, TR ve EN'de Chrome CLS 0; Firefox ve
 //        WebKit'te ilk yerleşimdeki (DOMContentLoaded) ve 650 ms'deki öğe kutuları, font geldikten
 //        sonrakilerle aynı (fark 0 px). Yani "görünüm içinde kayma yok" yalnız geç gelen font için
-//        doğrudur. Kalıntı (L-5): Firefox ve WebKit'te font ~100 ms'lik blok süresi içinde gelirse
-//        yerleşim görünüm içinde değişebilir. Firefox'ta ölçülen genişlikler TR 358 / 395 / 402 ve
-//        EN 320 / 358 px, giriş bölümünde dikey kayma TR 358 ve 395'te 40 px, TR 402'de 27 px.
-//        WebKit'te (Playwright WebKit 27.2) font 40 ms gecikmeliyken 36 bileşimin (18 genişlik,
-//        TR ve EN) 36'sında yerleşim değişiyor; h1, p.spot ve main.kap dikeyde en çok ~107 px
-//        kayıyor. Kök çözüm 4. pakette (ana sayfa metni orada değişiyor; kabul ölçümü WebKit'i 18
-//        genişliğin hepsinde kapsar); hiçbir paket bu kalıntıyı büyütemez.
+//        doğrudur. Eski kalıntı (L-5: Firefox ve WebKit'te ~100 ms'lik blok süresinde gelen fontla
+//        görünüm içi kayma) L-9 ile kökten kapandı.
+//   L-9  (20.12) Yazı yüzü kararı ilk boyamadan önce, görünüm başına bir kez verilir ve o görünüm
+//        boyunca hiç değişmez; zamanlamaya bağlı karar yoktur. Baş betiği (bas.js) localStorage 'f1'
+//        bu derlemenin font yolunu gösteriyorsa kökte .f1 açar (font daha önce başarıyla yüklendi,
+//        HTTP önbelleğinde); yoksa sayfa o görünümde yedek yüzle kalır. .f1 yokken web fontu hiçbir
+//        yığında yoktur (sayfa.css ':root:not(.f1)'), geç gelen font hiçbir kutuyu yeniden dizemez.
+//        İşareti tema.js, belgedeki @font-face yüzü yüklenince yazar (Firefox fontu yalnız bu yolla
+//        sonraki görünümün ilk yerleşimine yetiştirir), yüklenemezse siler; kök sınıfına dokunmaz.
+//        JS kapalıyken yedek yüz. Preload kalır (sonraki görünüm için önbellek). Denetim: 'yazı yüzü
+//        kararı (L-9)'; tarayıcı ölçümü sinama/ana.spec.mjs 'L-9' sınamaları (3 motor).
+//   L-10 (20.12) Mobil TBT <= 50 ms gevşetilmez. Lighthouse (simulate) ilk modülün görevine düşen ilk
+//        tam yerleşimi gecikmeli ağ zamanında, FCP'den sonra sayar; kaldıraç ekran altı bölümlerde
+//        content-visibility: auto (sayfa.css, yalnız JS açıkken) ve çapa / klavye / adreste çapa
+//        varken tema.js'in <main>'e koyduğu .tam (bölümler bir kez çizilir, çapa sapmaz).
+//   L-11 (20.12) Sürüm tabloları ortak ızgarada (table-layout: fixed); tarihler bölünmez boşlukla
+//        (ortak.mjs tarihMetni); "Sürüm notları" etkin alanı 44 px (satır içi istisna değil). Şartname
+//        sapmaları kabul: "Read in English" etiketi yalnız >= 768 px'te (dar ekranda "English");
+//        "Tarayıcıda oyna" altında ölçülmüş boyut yokken mevcut cümle kalır.
 //   L-3a --sinir mürekkebin %56'sı. Şartnamedeki %55 kendi eşiğiyle çelişiyor: bu betiğin
 //        ölçümüyle %55'te sınır / sarı 3,42 (< 3,46). Denetim: 'belirteç hex değerleri' tam %56
 //        ister; eşikler 'kontrast (kabul: 9 eşik)' denetiminde.
@@ -397,6 +409,50 @@ export function kontrastlariOlc(css) {
 
 // --- Denetimler ------------------------------------------------------------------------------
 
+/**
+ * Yazı yüzü kararı (lider kararı L-9). css: derlenmiş CSS; sayfalar: [{ d, metin }] HTML'ler; modul: ilk modülün
+ * metni; fontYol: '/fonts/...woff2'. Hata listesi döner (boşsa tamam):
+ * - web fontu ailesi CSS'te yalnız @font-face'te ve --yazi / --yazi-h1 özel özelliklerinde geçer (doğrudan
+ *   font-family / font bildiriminde değil); ':root:not(.f1)' --yazi'yi, ':root:not(.f1) :lang(en)' ve
+ *   ':root:not(.f1):lang(en)' --yazi-h1'i web fontu olmayan bir yığına çevirir (.f1 yokken web fontu yığında yok);
+ * - her sayfanın baş betiği .f1'i yalnız 'f1' işareti bu derlemenin font yolunu gösterirken açar;
+ * - ilk modül kökte .f1 ya da eski .yedek sınıfını açıp kapatmaz (karar görünüm boyunca değişmez).
+ */
+export function yaziYuzuKarari({ css, sayfalar, modul, fontYol }) {
+  const hatalar = [];
+  const WEB = 'Bricolage Site';
+  const kurallar = [...css.replace(/@font-face\s*\{[^}]*\}/g, '').matchAll(/([^{}@;]+)\{([^{}]*)\}/g)]
+    .map(([, seciciler, blok]) => ({ seciciler: ustDuzeyBol(seciciler).map((s) => s.trim().replace(/\s+/g, ' ')), blok }));
+  const webli = (deger) => deger !== null && deger.replace(/["']/g, '').includes(WEB);
+  for (const { seciciler, blok } of kurallar) {
+    for (const ozellik of ['font-family', 'font']) {
+      if (webli(bildirimDegeri(blok, ozellik))) hatalar.push(`${seciciler.join(', ')}: ${ozellik} web fontunu doğrudan adlandırıyor (yalnız --yazi / --yazi-h1)`);
+    }
+    for (const [, ad] of blok.matchAll(/(?:^|;)\s*(--[\w-]+)\s*:/g)) {
+      if (!['--yazi', '--yazi-h1'].includes(ad) && webli(bildirimDegeri(blok, ad))) hatalar.push(`${seciciler.join(', ')}: ${ad} web fontunu içeriyor`);
+    }
+  }
+  const gecersiz = (secici, ozellik) => {
+    const kural = kurallar.find((k) => k.seciciler.includes(secici) && bildirimDegeri(k.blok, ozellik) !== null);
+    if (!kural) return `'${secici}' ${ozellik} tanımı yok`;
+    const deger = bildirimDegeri(kural.blok, ozellik);
+    if (webli(deger)) return `'${secici}' ${ozellik} web fontunu içeriyor`;
+    if (!/Bricolage Yedek/.test(deger)) return `'${secici}' ${ozellik} yedek yüzü adlandırmıyor`;
+    return null;
+  };
+  for (const [secici, ozellik] of [[':root:not(.f1)', '--yazi'], [':root:not(.f1):lang(en)', '--yazi-h1'], [':root:not(.f1) :lang(en)', '--yazi-h1']]) {
+    const h = gecersiz(secici, ozellik);
+    if (h) hatalar.push(h);
+  }
+  for (const { d, metin } of sayfalar) {
+    const bas = satirIciBetikler(metin).find((b) => b.tur === 'klasik')?.icerik ?? '';
+    const esit = new RegExp(`\\("f1"\\)===${JSON.stringify(fontYol).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}&&\\w+\\.classList\\.add\\("f1"\\)`);
+    if (!esit.test(bas)) hatalar.push(`${d}: baş betiği .f1'i 'f1' işareti = ${fontYol} koşuluna bağlamıyor`);
+  }
+  if (/classList\.(add|remove|toggle|replace)\([^)]*["'](f1|yedek)["']/.test(modul)) hatalar.push('ilk modül kökün .f1 / .yedek sınıfını değiştiriyor');
+  return hatalar;
+}
+
 export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
   const sonuclar = [];
   const kaydet = (ad, tamam, ayrinti) => sonuclar.push({ ad, tamam, ayrinti });
@@ -704,6 +760,13 @@ export async function dogrula({ dist = join(KOK, 'dist') } = {}) {
   const yerelYuz = [...cssMetin.matchAll(/@font-face\s*\{([^}]*)\}/g)].filter((m) => /src:\s*local\(/.test(m[1]) && !/url\(/.test(m[1])).length;
   kaydet('yedek yüz astarı (L-2)', astar.length === 0, astar.join('; ')
     || `${yerelYuz} yerel yedek yüzün her biri için .astar-* sınıfı (aile ve ağırlık aralığı eşleşiyor); ${htmller.length} sayfada gövdenin ilk öğesi aria-hidden, akış içinde, görünmez astar`);
+
+  // 18. Yazı yüzü kararı (lider kararı L-9): ilk boyamadan önce bir kez, görünüm boyunca değişmez
+  const anaHtml = oku('index.html').toString('utf8');
+  const ilkModul = /<script type="module" src="\/([^"]+)"/.exec(anaHtml)?.[1];
+  const karar = yaziYuzuKarari({ css: cssMetin, sayfalar: sayfaBetikleri, modul: ilkModul ? oku(ilkModul).toString('utf8') : '', fontYol: fontlar.length === 1 ? `/${fontlar[0]}` : '' });
+  kaydet('yazı yüzü kararı (L-9)', karar.length === 0, karar.join('; ')
+    || `web fontu yalnız @font-face ve --yazi / --yazi-h1'de; .f1 yokken iki yığın da yedek yüzde; ${htmller.length} sayfada baş betiği .f1'i 'f1' = font yolu koşuluna bağlıyor; ilk modül kök sınıfına dokunmuyor`);
 
   return sonuclar;
 }

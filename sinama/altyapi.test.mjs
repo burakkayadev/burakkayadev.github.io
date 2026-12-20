@@ -19,7 +19,7 @@ import {
 } from '../betikler/derle.mjs';
 import {
   belirtecleriOku, kontrast, kontrastlariOlc, mp4Denetimi, SAYDAMLIK, satirIciBetikler, ustDuzeyBol, yaziTipiYukleme,
-  yedekAstari,
+  yaziYuzuKarari, yedekAstari,
 } from '../betikler/dogrula.mjs';
 import { esc, ham, html } from '../kaynak/sablon/esc.mjs';
 import { ASTAR, bicimleyici, sozluk } from '../kaynak/sablon/yerlesim.mjs';
@@ -134,7 +134,8 @@ describe('güvenlik başlıkları (basliklar.mjs)', () => {
 });
 
 describe('baş betiği (kaynak/ada/bas.js)', async () => {
-  const kod = await basBetigiDerle();
+  const FONT = '/fonts/bricolage-site.0123456789.woff2';
+  const kod = await basBetigiDerle(FONT);
 
   const KOKEN = 'https://burakkayadev.com';
 
@@ -188,6 +189,22 @@ describe('baş betiği (kaynak/ada/bas.js)', async () => {
     assert.equal(calistir({ depo: { tema: 'acik' } }).kok.dataset.tema, 'acik');
     assert.equal(calistir({ depo: { tema: 'mavi' } }).kok.dataset.tema, undefined);
     assert.ok(calistir().siniflar.has('js'));
+  });
+
+  test('yazı yüzü (L-9): .f1 yalnız işaret bu derlemenin font yolunu gösterirken açılır; font yolu derlemede yazılır', async () => {
+    assert.ok(kod.includes(JSON.stringify(FONT)), 'font yolu baş betiğinde yok');
+    assert.doesNotMatch(kod, /FONT_YOLU/);
+    assert.ok(calistir({ depo: { f1: FONT } }).siniflar.has('f1'));
+    assert.ok(!calistir().siniflar.has('f1'));
+    assert.ok(!calistir({ depo: { f1: '1' } }).siniflar.has('f1'));
+    assert.ok(!calistir({ depo: { f1: '/fonts/bricolage-site.eskiozet00.woff2' } }).siniflar.has('f1'));
+    assert.ok(!calistir({ depo: { f1: FONT }, depoHatasi: true }).siniflar.has('f1'));
+    // Yönlendiren sayfa da karar verir; sınıf yönlendirmeden önce, ilk boyamadan önce konur.
+    const yon = calistir({ search: '?lang=en', depo: { f1: FONT } });
+    assert.ok(yon.siniflar.has('f1'));
+    assert.deepEqual(yon.yonlendirme, ['/en/?lang=en']);
+    await assert.rejects(basBetigiDerle(), /font yolu geçersiz/);
+    await assert.rejects(basBetigiDerle('fonts/x.woff2'), /font yolu geçersiz/);
   });
 
   test('localStorage erişimi hata verirse sessiz geçer', () => {
@@ -529,6 +546,28 @@ describe('derleme (derle.mjs)', () => {
     assert.match(bozuk(css, preloadsuz), /index\.html: font preload 0/);
     const stildenSonra = sayfalar.map((p) => ({ ...p, metin: p.metin.replace(onYukleme(p.metin), '').replace('</head>', `${onYukleme(p.metin)}</head>`) }));
     assert.match(bozuk(css, stildenSonra), /index\.html: font preload stil dosyasından önce değil/);
+  });
+
+  test('yazı yüzü kararı (L-9): .f1 yokken web fontu yığında yok, karar baş betiğinde, modül kök sınıfına dokunmaz; bozulunca yakalanır', async () => {
+    const d = await mkdtemp(join(tmpdir(), 'derle-l9-'));
+    geciciler.push(d);
+    const s = await derle({ cikti: d, sessiz: true });
+    const css = await readFile(join(d, s.cssYol.slice(1)), 'utf8');
+    const modul = await readFile(join(d, s.jsYol.slice(1)), 'utf8');
+    const sayfalar = await Promise.all(['index.html', 'en/index.html', '404.html']
+      .map(async (yol) => ({ d: yol, metin: await readFile(join(d, yol), 'utf8') })));
+    const girdi = { css, sayfalar, modul, fontYol: s.fontYol };
+    assert.deepEqual(yaziYuzuKarari(girdi), []);
+    const bozuk = (degisim) => yaziYuzuKarari({ ...girdi, ...degisim }).join(' | ');
+    // Varsayılan yığına web fontu geri girerse (.f1 yokken) yakalanır.
+    assert.match(bozuk({ css: css.replace(':root:not(.f1){--yazi:"Bricolage Yedek"', ':root:not(.f1){--yazi:"Bricolage Site","Bricolage Yedek"') }), /':root:not\(\.f1\)' --yazi web fontunu içeriyor/);
+    assert.match(bozuk({ css: css.replace(':root:not(.f1){', ':root.x{') }), /':root:not\(\.f1\)' --yazi tanımı yok/);
+    assert.match(bozuk({ css: `${css}.x{font-family:"Bricolage Site",sans-serif}` }), /font-family web fontunu doğrudan adlandırıyor/);
+    assert.match(bozuk({ css: `${css}.x{--baska:"Bricolage Site"}` }), /--baska web fontunu içeriyor/);
+    // Baş betiği işareti font yoluna bağlamazsa ya da modül kök sınıfını değiştirirse yakalanır.
+    assert.match(bozuk({ fontYol: '/fonts/bricolage-site.0000000000.woff2' }), /index\.html: baş betiği/);
+    assert.match(bozuk({ modul: `${modul};document.documentElement.classList.add("yedek")` }), /ilk modül/);
+    assert.match(bozuk({ modul: `${modul};document.documentElement.classList.remove('f1')` }), /ilk modül/);
   });
 
   test('yedek yüz astarı (L-2): her yerel yüze sınıf, her sayfada gövdenin ilk öğesi, akışta; bozulunca yakalanır', async () => {

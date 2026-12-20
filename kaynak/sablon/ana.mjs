@@ -10,7 +10,7 @@
 import { kapakKopyasi, kapakSvg } from '../svg/kapak.mjs';
 import { html } from './esc.mjs';
 import {
-  altbilgi, boyut, iletisimAdresi, indirDugmesi, indirVerisi, projeAdresi, projeSayfasiVar, projeVerisi, ust, zaman, zenginMetin,
+  altbilgi, boyut, iletisimAdresi, indirDugmesi, indirVerisi, projeAdresi, projeSayfasiVar, projeVerisi, tarihMetni, ust, zaman, zenginMetin,
 } from './ortak.mjs';
 
 const SITE = 'https://burakkayadev.com';
@@ -34,7 +34,7 @@ export default function ana(ctx) {
   const kayit = veri['motor-kaydi'];
   if (!oyun?.lig || !kayit) throw new Error('ana: veri/oyun.json ya da veri/motor-kaydi.json yok');
   const sayi = (n) => bicim.sayi(n);
-  const kanit = t('ana.kanit', { pas: kayit.atak.pas, dakika: kayit.gol.dakika, surum: kayit.motor.surum, tarih: bicim.tarih(kayit.motor.tarih) });
+  const kanit = t('ana.kanit', { pas: kayit.atak.pas, dakika: kayit.gol.dakika, surum: kayit.motor.surum, tarih: tarihMetni(ctx, kayit.motor.tarih) });
   const ilkYuk = oyun.ilkYukleme?.bayt;
   const oynaNot = ilkYuk ? t('ana.oynaNot', { mb: sayi(Math.round(ilkYuk / 1_048_576)) }) : t('ana.oynaNotOlcumsuz');
   const adres = iletisimAdresi();

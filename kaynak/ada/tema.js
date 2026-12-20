@@ -1,19 +1,16 @@
 // Görünüm adası (HEMEN_ADALAR: ilk modüle gömülür, sayfa açılırken bir kez çalışır).
-//   1. Yazı yüzü kararı (lider kararı L-5): L-2'ye göre web fontu ilk boyamaya yetişirse kullanılır, yetişmezse o
-//      görünümde yedek kalır. Chromium önceden yüklenen optional fontu ilk boyamaya kadar bekler ve geç geleni o
-//      görünümde kullanmaz. Firefox ve WebKit ise ~100 ms'lik blok süresinde gelen fontu yerleşime alır; satır
-//      sayısı yedekle ayrışan her metin kutusu kayar. Bu motorlarda font bu betik çalışırken hazır değilse kökte
-//      .yedek açılır (sayfa.css): yığından web fontu çıkar, sayfa baştan sona yedekle kalır, hiçbir kutu yer
-//      değiştirmez. Font önbellekteyse (sonraki görünüm) load() eşzamanlı biter ve web fontu kullanılır.
-//      Bu modül Firefox'ta ilk boyamadan sonra çalışır: font ikisinin arasında geldiyse o an "loaded" görünür
-//      ama ilk kare yedekle boyanmıştır. Bu yüzden karar yalnız "şimdi yüklü mü"ye değil, fontun ağdan
-//      bitişinin (Resource Timing responseEnd) ilk boyamadan (Paint Timing) önce olup olmadığına da bakar;
-//      sonra geldiyse yine .yedek açılır ve sayfa ilk karedeki yerleşimde kalır. Ölçü yoksa eski karar geçer.
-//      Tek istisna: modül fonttan çok sonra çalıştıysa (belge zaman çizelgesinin son karesi fontun inişinden
-//      100 ms ileride) web fontlu kare çoktan çizilmiştir; geri almak ikinci kayma olur, web fontu kalır.
+//   1. Yazı yüzü işareti (lider kararı L-9). Yazı yüzü kararı baş betiğinde (bas.js) ilk boyamadan önce verilir ve
+//      görünüm boyunca değişmez; bu ada kökün sınıfına dokunmaz, zamanlamaya bakmaz. Yalnız sonraki görünüm için
+//      işareti tutar: web fontu başarıyla yüklenince localStorage 'f1' = font yolu (ön yükleme bağlantısının href'i)
+//      yazılır. Dosya o an HTTP önbelleğindedir; sonraki görünümde bas.js kökte .f1 açar ve font ilk boyamadan
+//      itibaren kullanılır. Yüklenemezse (ağ hatası, bozuk dosya) işaret silinir. .f1 yokken font belgeye eklenmeyen
+//      ayrı bir FontFace ile yüklenir (ön yüklenen yanıt kullanılır): belgenin yazı tipi kümesi değişmez, hiçbir kutu
+//      yeniden dizilmez. .f1 açıkken belgedeki yüzün sonucu beklenir; font önbellekten gelmediyse (önbellek silinmiş)
+//      o görünüm yine değişmez (font-display: optional) ve işaret bu yüklemenin sonucuyla doğrulanır ya da silinir.
 //   2. Tema düğmesi: etiket geçilecek temadır (CSS seçer); tıklayınca kayıt 'tema' (bas.js ilk boyamadan önce
 //      okur) ve -8° eğik silme (startViewTransition, 320 ms). Hareket azaltmada anında.
-//   3. Kapak çizimi (sitenin tek orkestralı anı): oturumda bir kez, yazı yüzü kesinleşince ve çizim görünürken;
+//   3. Kapak çizimi (sitenin tek orkestralı anı): oturumda bir kez, çizim görünür olunca (yazı yüzü ilk boyamadan
+//      önce kesinleştiği için font beklenmez);
 //      izler 400 ms opaklıkla oyuncu başına 12 ms kademeli, top yolu motorun kendi zamanının 16 katı hızında
 //      (20 sn -> 1250 ms) stroke-dashoffset ile, gol noktası 120 ms. Varsayılan hal her zaman tam çizimdir:
 //      hareket azaltmada, JS kapalıyken ve oturumun sonraki görünümlerinde çizim olduğu gibi durur.
@@ -21,27 +18,25 @@
 const hareketAz = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CIKIS = 'cubic-bezier(.23,1,.32,1)';
 
-/** Font ilk boyamadan sonra indi ve o andan beri web fontlu kare çizilmedi mi? Ölçüler yoksa false. */
-function boyamadanSonraGeldi(belge) {
-  const bag = belge.querySelector('link[rel="preload"][as="font"]');
-  const kaynak = bag ? performance.getEntriesByName(bag.href)[0] : null;
-  const boyamalar = performance.getEntriesByType('paint').map((g) => g.startTime);
-  if (!kaynak || !kaynak.responseEnd || !boyamalar.length) return false;
-  if (kaynak.responseEnd <= Math.min(...boyamalar)) return false;
-  const sonKare = Number(belge.timeline?.currentTime);
-  return !(sonKare > kaynak.responseEnd + 100);
-}
-
-function yaziYuzu(belge, kok) {
-  if (navigator.userAgentData) return;
+function yaziYuzuIsareti(belge, kok) {
+  const yol = belge.querySelector('link[rel="preload"][as="font"]')?.getAttribute('href');
+  if (!yol || typeof FontFace !== 'function') return;
+  const isaretle = (yuklendi) => {
+    try {
+      if (yuklendi) localStorage.setItem('f1', yol);
+      else localStorage.removeItem('f1');
+    } catch {
+      // kayıt yoksa her görünüm yedek yüzle açılır
+    }
+  };
   let yuz = null;
   belge.fonts.forEach((f) => {
     if (f.family.replace(/["']/g, '') === 'Bricolage Site') yuz = f;
   });
-  if (!yuz) return;
-  if (yuz.status === 'unloaded') yuz.load().catch(() => {});
-  if (yuz.status === 'loaded' && !boyamadanSonraGeldi(belge)) return;
-  kok.classList.add('yedek');
+  // Ayrı yüz, temel.css'teki @font-face ile aynı aile ve tanımlayıcılarla kurulur (font-display hariç: optional,
+  // Firefox ve WebKit'te ~100 ms'yi aşan yüklemeyi başarısız sayar; işaret yalnız gerçek yükleme hatasında silinmeli).
+  (yuz ?? new FontFace('Bricolage Site', `url("${yol}") format("woff2")`, { weight: '400 800', style: 'normal' }))
+    .load().then(() => isaretle(true), () => isaretle(false));
 }
 
 function temaDugmesi(belge, kok) {
@@ -67,7 +62,7 @@ function temaDugmesi(belge, kok) {
   });
 }
 
-function kapak(belge, kok) {
+function kapak(belge) {
   const svg = belge.querySelector('.kapak .saha');
   const top = svg?.querySelector('.top');
   if (!top || !svg.animate || hareketAz()) return;
@@ -106,26 +101,40 @@ function kapak(belge, kok) {
       // oturum kaydı yoksa bir sonraki görünüm yine oynatır
     }
   };
-  const hazir = kok.classList.contains('yedek') || belge.fonts.status === 'loaded'
-    ? Promise.resolve()
-    : Promise.race([belge.fonts.ready, new Promise((r) => setTimeout(r, 400))]);
-  hazir.then(() => {
-    if (!('IntersectionObserver' in window)) {
-      oynat();
-      return;
-    }
-    const gozcu = new IntersectionObserver((girdiler) => {
-      if (!girdiler.some((g) => g.isIntersecting)) return;
-      gozcu.disconnect();
-      oynat();
-    });
-    gozcu.observe(svg);
+  if (!('IntersectionObserver' in window)) {
+    oynat();
+    return;
+  }
+  const gozcu = new IntersectionObserver((girdiler) => {
+    if (!girdiler.some((g) => g.isIntersecting)) return;
+    gozcu.disconnect();
+    oynat();
   });
+  gozcu.observe(svg);
+}
+
+// 4. Ekran altı bölümler (lider kararı L-10): sayfa.css onları ilk yerleşimde atlar (content-visibility: auto).
+//    Çapaya gidilirken tahmini boy hedefi saptırmasın diye adreste çapa varsa hemen, yoksa ilk çapa tıklamasında ya
+//    da ilk tuşta <main>'e .tam konur: bölümlerin hepsi bir kez çizilir, kaydırma gerçek boylarla hesaplanır.
+//    Kökün (<html>) sınıfına dokunulmaz.
+function bolumler(belge) {
+  const ana = belge.querySelector('main');
+  if (!ana) return;
+  const ac = () => ana.classList.add('tam');
+  if (location.hash) {
+    ac();
+    return;
+  }
+  belge.addEventListener('click', (olay) => {
+    if (olay.target instanceof Element && olay.target.closest('a[href*="#"]')) ac();
+  }, { capture: true });
+  belge.addEventListener('keydown', ac, { once: true, capture: true });
 }
 
 export default function tema(belge) {
   const kok = belge.documentElement;
-  yaziYuzu(belge, kok);
+  yaziYuzuIsareti(belge, kok);
   temaDugmesi(belge, kok);
-  kapak(belge, kok);
+  kapak(belge);
+  bolumler(belge);
 }

@@ -311,14 +311,19 @@ async function stilDerle(kopyalar) {
   return { css: Buffer.from(code), sira };
 }
 
-/** Baş betiği: küçültülmüş, satır içi yazılacak metin. */
-export async function basBetigiDerle() {
+/**
+ * Baş betiği: küçültülmüş, satır içi yazılacak metin. fontYol: web fontunun özetli yolu; betikteki
+ * FONT_YOLU yerine yazılır (lider kararı L-9: yazı yüzü işareti bu dosyaya bağlıdır).
+ */
+export async function basBetigiDerle(fontYol) {
+  if (typeof fontYol !== 'string' || !/^\/fonts\/[\w.-]+\.woff2$/.test(fontYol)) throw new Error(`Baş betiği: font yolu geçersiz (${fontYol})`);
   const kaynak = await readFile(join(KAYNAK, 'ada', `${BAS_BETIGI}.js`), 'utf8');
   const { code } = await esbuild.transform(kaynak, {
     minify: true,
     target: [...HEDEF_JS],
     legalComments: 'none',
     charset: 'utf8',
+    define: { FONT_YOLU: JSON.stringify(fontYol) },
   });
   const kod = code.trim();
   if (/<\/script|<!--/i.test(kod)) throw new Error('Baş betiği satır içi yazılamaz: </script ya da <!-- içeriyor');
@@ -426,7 +431,7 @@ export async function derle({ cikti = join(KOK, 'dist'), sessiz = false } = {}) 
     await copyFile(join(KOK, ...kaynak.slice(1).split('/')), join(cikti, ...hedef.slice(1).split('/')));
   }
 
-  const bas = await basBetigiDerle();
+  const bas = await basBetigiDerle(fontYol);
   const modul = await modulDerle(cikti, metinler);
   const gorseller = await gorselAdimi(cikti);
 

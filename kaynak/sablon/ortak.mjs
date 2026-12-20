@@ -100,7 +100,9 @@ export function zenginMetin(t, anahtar, degerler) {
 }
 
 /** <time datetime> ile dilin biçiminde tarih. */
-export const zaman = (ctx, iso) => html`<time datetime="${ctx.bicim.isoTarih(iso)}">${ctx.bicim.tarih(iso)}</time>`;
+// Tarih bölünmez (L-11b): "15 Dec 2026" satır sonunda ikiye ayrılmasın diye boşluklar bölünmez boşluktur.
+export const tarihMetni = (ctx, iso) => ctx.bicim.tarih(iso).replace(/ /g, '\u00a0');
+export const zaman = (ctx, iso) => html`<time datetime="${ctx.bicim.isoTarih(iso)}">${tarihMetni(ctx, iso)}</time>`;
 
 /** <data value=bayt> ile 1024 tabanlı boyut. */
 export const boyut = (ctx, bayt) => html`<data value="${bayt}">${ctx.bicim.boyut(bayt)}</data>`;

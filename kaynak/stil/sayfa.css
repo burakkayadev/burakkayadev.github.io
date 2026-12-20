@@ -685,8 +685,8 @@
 
 /* --- Araç kareleri (şartname bölüm 7 "Ek"): TekTıkla ve KolayKur kareleri görünür alana yaklaşana kadar
    çizilmez ve istenmez (ilk görünüm <= 8 istek). Yer tutucunun boyu karenin en-boy oranından gelir, çizilince
-   aynı kalır: çapalar ve kaydırma sapmaz. Bölüm düzeyinde content-visibility kullanılmaz (tahmini boy, yumuşak
-   kaydırmada #indir'i 723 px saptırıyordu; ölçüldü). */
+   aynı kalır: çapalar ve kaydırma sapmaz. Bölüm düzeyindeki content-visibility yukarıdaki L-10 kuralıdır; tahmini
+   boyun çapa sapması (yumuşak kaydırmada #indir 723 px) orada tema.js'in .tam sınıfıyla önlenir. */
 .adimlar picture,
 .arac-kare picture {
   display: block;

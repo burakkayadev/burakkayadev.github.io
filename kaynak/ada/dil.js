@@ -5,7 +5,8 @@
 //      dar ekranda kısa etiket). Geçiş -8° eğik silmeyle: sayfa kapak rengiyle örtülür, sonra karşı dile gidilir
 //      (320 ms). Hareket azaltmada ya da yeni sekmede doğrudan gidilir.
 //   2. 404: yoldan en yakın projeyi bulur, öneri cümlesini (data-oneri kalıbı) o projeye indirir. Yakın proje
-//      yoksa üç proje listesi kalır. Cümlenin yüksekliği korunur: altındaki hiçbir kutu yer değiştirmez.
+//      yoksa üç proje listesi kalır. İki cümlenin ortak kabının yüksekliği korunur: cümleler birbirine yapışık
+//      kalır, ayrılan boşluk kabın sonunda durur, altındaki hiçbir kutu yer değiştirmez.
 
 const sade = (metin) => metin.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ç/g, 'c').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/[^a-z0-9]/g, '');
 
@@ -74,11 +75,12 @@ function oneri(belge) {
   if (!cumleler.length) return;
   const kimlik = enYakinProje(location.pathname);
   if (!kimlik) return;
+  const kap = cumleler[0].parentElement;
+  kap.style.minBlockSize = `${kap.getBoundingClientRect().height}px`;
   for (const p of cumleler) {
     const bag = p.querySelector(`a[data-proje="${kimlik}"]`);
     const [on, arka = ''] = p.dataset.oneri.split('{proje}');
     if (!bag) continue;
-    p.style.minBlockSize = `${p.getBoundingClientRect().height}px`;
     p.replaceChildren(on, bag, arka);
   }
 }

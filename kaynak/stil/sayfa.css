@@ -843,6 +843,18 @@
   overflow-wrap: anywhere;
 }
 
+/* Satırın kendisi indirme bağlantısıdır (şartname bölüm 1): bağlantının ::after'ı dosya satırını kaplar,
+   dokunma hedefi satırın tamamıdır (>=44 px). Doğrula satırı ayrı odak durağıdır. */
+.surum tbody > tr:first-child {
+  position: relative;
+}
+
+.sutun-dosya a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .dar-platform {
   display: block;
   color: var(--ikincil);
@@ -859,6 +871,7 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--dokunma);
+  min-inline-size: var(--dokunma);
   font-size: var(--kunye);
   text-decoration: underline var(--sinir) 1px;
   text-underline-offset: .2em;
@@ -1022,7 +1035,11 @@
   max-inline-size: none;
 }
 
+/* Dokunma hedefi en az 44 px; satır kutusu line-height'tan gelir, iki yazı yüzünde aynı boydadır. */
 .eposta a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--dokunma);
   text-decoration-thickness: .06em;
   text-underline-offset: .14em;
 }
@@ -1031,11 +1048,13 @@
   margin-block-start: var(--b24);
 }
 
+/* Her hesap bağlantısı en az 44x44: kısa ad (X) kutusunda ortalanır, iç boşluk aralığı taşır; liste ilk
+   bağlantının iç boşluğu kadar sola çekilir, ilk metin sütun çizgisinde kalır. */
 .hesaplar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--b16);
-  margin: var(--b32) 0 0;
+  gap: 0;
+  margin: var(--b32) 0 0 calc(-1 * var(--b8));
   padding: 0;
   list-style: none;
 }
@@ -1043,7 +1062,10 @@
 .hesaplar a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: var(--dokunma);
+  min-inline-size: var(--dokunma);
+  padding-inline: var(--b8);
 }
 
 .kapanis-alt {
@@ -1070,13 +1092,13 @@
   padding-block: var(--b48) var(--bolum);
 }
 
+/* İngilizce satır tam mürekkeple; ayrım boyut ve ağırlıkla (H2 boyu, 500), soluk renkle değil. */
 .nf-en {
-  margin-block-start: var(--b8);
-  color: var(--ikincil);
-  font-size: var(--h1);
-  font-weight: 760;
-  line-height: 1;
-  letter-spacing: -.02em;
+  margin-block-start: var(--b12);
+  font-size: var(--h2);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
   text-wrap: balance;
 }
 

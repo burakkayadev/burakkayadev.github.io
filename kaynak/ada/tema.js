@@ -9,6 +9,8 @@
 //      ama ilk kare yedekle boyanmıştır. Bu yüzden karar yalnız "şimdi yüklü mü"ye değil, fontun ağdan
 //      bitişinin (Resource Timing responseEnd) ilk boyamadan (Paint Timing) önce olup olmadığına da bakar;
 //      sonra geldiyse yine .yedek açılır ve sayfa ilk karedeki yerleşimde kalır. Ölçü yoksa eski karar geçer.
+//      Tek istisna: modül fonttan çok sonra çalıştıysa (belge zaman çizelgesinin son karesi fontun inişinden
+//      100 ms ileride) web fontlu kare çoktan çizilmiştir; geri almak ikinci kayma olur, web fontu kalır.
 //   2. Tema düğmesi: etiket geçilecek temadır (CSS seçer); tıklayınca kayıt 'tema' (bas.js ilk boyamadan önce
 //      okur) ve -8° eğik silme (startViewTransition, 320 ms). Hareket azaltmada anında.
 //   3. Kapak çizimi (sitenin tek orkestralı anı): oturumda bir kez, yazı yüzü kesinleşince ve çizim görünürken;
@@ -19,13 +21,15 @@
 const hareketAz = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CIKIS = 'cubic-bezier(.23,1,.32,1)';
 
-/** Font dosyası ilk boyamadan sonra mı indi? İki ölçü de varsa karşılaştırır; yoksa false. */
+/** Font ilk boyamadan sonra indi ve o andan beri web fontlu kare çizilmedi mi? Ölçüler yoksa false. */
 function boyamadanSonraGeldi(belge) {
   const bag = belge.querySelector('link[rel="preload"][as="font"]');
   const kaynak = bag ? performance.getEntriesByName(bag.href)[0] : null;
   const boyamalar = performance.getEntriesByType('paint').map((g) => g.startTime);
   if (!kaynak || !kaynak.responseEnd || !boyamalar.length) return false;
-  return kaynak.responseEnd > Math.min(...boyamalar);
+  if (kaynak.responseEnd <= Math.min(...boyamalar)) return false;
+  const sonKare = Number(belge.timeline?.currentTime);
+  return !(sonKare > kaynak.responseEnd + 100);
 }
 
 function yaziYuzu(belge, kok) {

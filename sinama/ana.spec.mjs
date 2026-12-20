@@ -2,7 +2,8 @@
 //
 //   npm run build
 //   PLAYWRIGHT_YOLU=<playwright-core klasörü> AXE_YOLU=<axe-core klasörü> node --test sinama/ana.spec.mjs
-//   FONT_OLCUM=1 ...                 L-5 gecikme ölçümünü de koşar (Firefox; WebKit bilgi olarak; uzun sürer)
+//   L-5 gecikme ölçümü kabul koşusunun parçasıdır (Firefox; WebKit bilgi olarak; ~25 dk): 40/50/70/80 ms x 18 genişlik
+//   x TR/EN, her bileşim TEKRAR kez (varsayılan 3). Yalnız hızlı yerel koşuda FONT_OLCUM=0 ile atlanır.
 //
 // Playwright ve axe-core depoya bağımlılık olarak girmez (betikler/gorseller.mjs GORSEL_ARAC ile aynı yol): yolları
 // verilmezse sınama atlanır, npm test bu dosyayı koşmaz (yalnız *.test.mjs). Chromium için kurulu Chrome kullanılır
@@ -255,6 +256,65 @@ describe('ana sayfa ve 404 (gerçek tarayıcı)', { skip: atla }, () => {
     await baglam.close();
   });
 
+  test('404: İngilizce satır tam mürekkep; tek projeye inen iki öneri arasında boşluk yok, kap yüksekliği korunur', async () => {
+    for (const genislik of [390, 1280]) {
+      const { baglam, sayfa: s } = await sayfa({ genislik, yukseklik: 844 });
+      await s.goto(`${taban}/kolaykru`);
+      const d = await s.evaluate(() => {
+        const [tr, en] = [...document.querySelectorAll('[data-oneri]')].map((p) => p.getBoundingClientRect());
+        const kap = document.querySelector('.nf-oneriler');
+        return {
+          h1: getComputedStyle(document.querySelector('h1')).color,
+          en: getComputedStyle(document.querySelector('.nf-en')).color,
+          aralik: Math.round(en.top - tr.bottom),
+          bosluk: parseFloat(getComputedStyle(document.querySelectorAll('[data-oneri]')[1]).marginBlockStart),
+          kapAlt: Math.round(kap.getBoundingClientRect().bottom),
+          enAlt: Math.round(en.bottom),
+        };
+      });
+      assert.equal(d.en, d.h1, `${genislik}: .nf-en rengi`);
+      assert.equal(d.aralik, Math.round(d.bosluk), `${genislik}: öneriler arası`);
+      assert.ok(d.kapAlt >= d.enAlt, `${genislik}: ayrılan yükseklik kabın sonunda`);
+      await baglam.close();
+    }
+  });
+
+  test('dokunma hedefleri: her bağlantı, düğme ve özet en az 44x44 etkin alan (satır içi metin bağlantıları hariç); 390 ve 1280, TR/EN ve 404', async () => {
+    const kucuk = [];
+    for (const [w, h] of [[390, 844], [1280, 800]]) {
+      for (const yol of ['/', '/en/', '/kolaykru']) {
+        const { baglam, sayfa: s } = await sayfa({ genislik: w, yukseklik: h, dil: yol === '/en/' ? 'en' : 'tr' });
+        await s.goto(taban + yol, { waitUntil: 'load' });
+        await s.evaluate(() => document.fonts.ready);
+        const liste = await s.evaluate(async () => {
+          const l = [];
+          for (const e of document.querySelectorAll('a[href], button, summary')) {
+            if (e.closest('.gizli') || e.classList.contains('atla')) continue;
+            let r = e.getBoundingClientRect();
+            if (!r.width) continue;
+            const ust = e.parentElement;
+            const satirIci = e.tagName === 'A' && /^(P|LI|FIGCAPTION|DD|CAPTION|SPAN)$/.test(ust.tagName) && !ust.classList.contains('eposta') && ust.textContent.trim().length > e.textContent.trim().length + 3;
+            if (satirIci || (r.width >= 44 && r.height >= 44)) continue;
+            e.scrollIntoView({ block: 'center', behavior: 'instant' });
+            await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+            r = e.getBoundingClientRect();
+            const isabet = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
+            const x0 = r.left + Math.min(r.width / 2, 8);
+            const y0 = r.top + r.height / 2;
+            const uzanti = (adim) => { let n = 0; while (n < 200 && adim(n + 1)) n += 1; return n; };
+            const gen = isabet(x0, y0) ? uzanti((d) => isabet(x0 - d, y0)) + uzanti((d) => isabet(x0 + d, y0)) + 1 : 0;
+            const yuk = isabet(x0, y0) ? uzanti((d) => isabet(x0, y0 - d)) + uzanti((d) => isabet(x0, y0 + d)) + 1 : 0;
+            if (gen < 44 || yuk < 44) l.push(`${e.tagName}.${e.className} ${gen}x${yuk}`);
+          }
+          return l;
+        });
+        for (const k of liste) kucuk.push(`${w} ${yol}: ${k}`);
+        await baglam.close();
+      }
+    }
+    assert.deepEqual(kucuk, []);
+  });
+
   test('koyu temada sarı metin ve ince sarı çizgi 0 (sarı yalnız top yolu, birincil düğme, satır vurgusu, sekme)', async () => {
     for (const dil of ['tr', 'en']) {
       const { baglam, sayfa: s } = await sayfa({ renk: 'dark', dil, genislik: 1280 });
@@ -304,13 +364,52 @@ describe('ana sayfa ve 404 (gerçek tarayıcı)', { skip: atla }, () => {
     }
   });
 
-  test('L-5: Firefox, woff2 40/50/70/80 ms gecikmeli; ilk boyanan kareden sonra dikey kutu değişimi 0', { skip: !process.env.FONT_OLCUM && 'FONT_OLCUM=1 verilmedi' }, async () => {
+  test('L-5: ilk boyamadan sonra gelen font o görünümde yedekte kalır; font tarayıcının yazı tipi önbelleğine girince (sonraki görünüm) Firefox ve WebKit web fontunu kullanır', async () => {
     const sorunlar = [];
+    for (const motor of ['firefox', 'webkit']) {
+      for (const dil of ['tr', 'en']) {
+        const { baglam, sayfa: s } = await sayfa({ motor, dil, genislik: 1280, yukseklik: 800 });
+        const durum = () => s.evaluate(() => ({
+          yedek: document.documentElement.classList.contains('yedek'),
+          font: [...document.fonts].find((f) => f.family.replace(/"/g, '') === 'Bricolage Site')?.status,
+          yigin: getComputedStyle(document.body).fontFamily.includes('Bricolage Site'),
+        }));
+        // İlk görünüm: font ilk boyamadan çok sonra (400 ms) gelir; .yedek açık, yerleşim tek imza.
+        gecikme = 400;
+        fontIstekleri.length = 0;
+        await s.goto(taban + anaYol(dil), { waitUntil: 'load' });
+        for (let i = 0; i < 100 && !(fontIstekleri.length && fontIstekleri.every((f) => f.bitti)); i += 1) await s.waitForTimeout(25);
+        await s.waitForTimeout(300);
+        const ilk = await durum();
+        if (!ilk.yedek || ilk.yigin) sorunlar.push(`${motor} ${dil} ilk görünüm: ${JSON.stringify(ilk)}`);
+        // Karşı dil sayfası fontu HTTP önbelleğinden yükler (karar o an bitip bitmemesine göre; denetlenmez) ve
+        // tarayıcının yazı tipi önbelleğine alır; ardından yeniden yükleme web fontunu kullanmalıdır.
+        gecikme = 0;
+        await s.goto(taban + anaYol(dil === 'en' ? 'tr' : 'en'), { waitUntil: 'load' });
+        await s.evaluate(() => document.fonts.ready);
+        await s.waitForTimeout(200);
+        await s.reload({ waitUntil: 'load' });
+        await s.waitForTimeout(200);
+        const sonraki = await durum();
+        if (sonraki.yedek || sonraki.font !== 'loaded' || !sonraki.yigin) sorunlar.push(`${motor} ${dil} sonraki görünüm: ${JSON.stringify(sonraki)}`);
+        await baglam.close();
+      }
+    }
+    gecikme = 0;
+    assert.deepEqual(sorunlar, []);
+  });
+
+  test('L-5: Firefox, woff2 40/50/70/80 ms gecikmeli, her bileşim TEKRAR kez; ilk boyanan kareden sonra dikey kutu değişimi 0', { skip: process.env.FONT_OLCUM === '0' && 'FONT_OLCUM=0' }, async () => {
+    const sorunlar = [];
+    const tekrar = Math.max(1, Number(process.env.TEKRAR ?? 3));
+    let kosu = 0;
+    let webkitFarkli = 0;
     for (const motor of ['firefox', 'webkit']) {
       for (const g of [40, 50, 70, 80]) {
         gecikme = g;
         for (const dil of ['tr', 'en']) {
-          for (const [w, h] of GENISLIKLER) {
+          for (const [w, h] of GENISLIKLER) for (let deneme = 1; deneme <= tekrar; deneme += 1) {
+            kosu += 1;
             const { baglam, sayfa: s } = await sayfa({ motor, genislik: w, yukseklik: h, dil, hareket: 'no-preference' });
             await s.addInitScript(() => {
               const K = window.__k = { imzalar: [], dur: false };
@@ -330,14 +429,18 @@ describe('ana sayfa ve 404 (gerçek tarayıcı)', { skip: atla }, () => {
             for (let i = 0; i < 200 && !(fontIstekleri.length && fontIstekleri.every((f) => f.bitti)); i += 1) await new Promise((ok) => setTimeout(ok, 25));
             await s.waitForTimeout(700);
             const n = await s.evaluate(() => { window.__k.dur = true; return window.__k.imzalar.length; });
-            if (motor === 'firefox' && n > 1) sorunlar.push(`${motor} ${g}ms ${dil} ${w}: ${n} farklı yerleşim`);
-            if (motor === 'webkit' && n > 1) console.log(`bilgi: webkit ${g}ms ${dil} ${w}: ${n} farklı yerleşim`);
+            if (motor === 'firefox' && n > 1) sorunlar.push(`${motor} ${g}ms ${dil} ${w} deneme ${deneme}: ${n} farklı yerleşim`);
+            if (motor === 'webkit' && n > 1) {
+              webkitFarkli += 1;
+              console.log(`bilgi: webkit ${g}ms ${dil} ${w} deneme ${deneme}: ${n} farklı yerleşim`);
+            }
             await baglam.close();
           }
         }
       }
     }
     gecikme = 0;
+    console.log(`L-5 ölçümü: ${kosu} koşu (Firefox + WebKit), Firefox sorunlu ${sorunlar.length}, WebKit (bilgi) farklı ${webkitFarkli}`);
     assert.deepEqual(sorunlar, []);
   });
 });

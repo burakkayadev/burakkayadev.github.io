@@ -647,31 +647,6 @@
   min-block-size: var(--dokunma);
 }
 
-/* --- Ekran altındaki bölümler (şartname bölüm 7 "Ek"): ilk yerleşimde atlanır, görünür alana yaklaşınca
-   çizilir; ilk çizimden sonra gerçek boyları hatırlanır (auto). Tahminler 1280 px'teki boylara yakın. */
-.tl,
-.araclar,
-.indir,
-.hakkimda {
-  content-visibility: auto;
-}
-
-.tl {
-  contain-intrinsic-size: auto 1600px;
-}
-
-.araclar {
-  contain-intrinsic-size: auto 1800px;
-}
-
-.indir {
-  contain-intrinsic-size: auto 1500px;
-}
-
-.hakkimda {
-  contain-intrinsic-size: auto 600px;
-}
-
 /* --- #tl: gece zemini --------------------------------------------------------------------------- */
 .tl {
   padding-block: var(--bolum);
@@ -986,15 +961,6 @@
 
 /* >=1280: İndirmeler, Hakkımda ve İletişim başlıkları ad sütununda (1-4), içerik 5-12'de. */
 @media (min-width: 1280px) {
-  .kapanis-izgara > * {
-    grid-column: 5 / -1;
-  }
-
-  .kapanis-izgara > h2 {
-    grid-column: 1 / span 4;
-    grid-row: 1 / span 5;
-  }
-
   .indir,
   .hakkimda {
     display: grid;
@@ -1064,6 +1030,21 @@
 
 .kapanis-alt {
   padding-block: 0 var(--b48);
+}
+
+@media (min-width: 1280px) {
+  .kapanis-izgara > * {
+    grid-column: 5 / -1;
+  }
+
+  .kapanis-izgara > h2 {
+    grid-column: 1 / span 4;
+    grid-row: 1 / span 5;
+  }
+
+  .kapanis-alt p {
+    margin-inline-start: calc((100% + var(--oluk)) / 3);
+  }
 }
 
 /* --- 404 ------------------------------------------------------------------------------------------ */

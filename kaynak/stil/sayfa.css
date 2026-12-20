@@ -736,6 +736,12 @@
   inline-size: 100%;
 }
 
+/* Gece levhası 2560x1440 (16:9) karelerden gelir. Oran CSS'te sabit: WebKit, tembel yüklenen kare inince
+   özniteliklerden gelen oranı doğal boyuttan yeniden hesaplayıp kutuyu 0,02 px oynatıyordu (L-9 ölçümü). */
+.levha img {
+  aspect-ratio: 16 / 9;
+}
+
 .levha figcaption {
   margin-block-start: var(--b12);
 }

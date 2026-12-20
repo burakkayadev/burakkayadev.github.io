@@ -651,24 +651,31 @@
 }
 
 /* --- Ekran altı bölümler (lider kararı L-10, mobil TBT) ------------------------------------------
-   JS açıkken TL'den kapanışa bölümler ilk yerleşimde atlanır (content-visibility: auto): ilk yerleşim ve
-   boyama yalnız ilk ekranı çizer. Bölüm görünür alana yaklaşınca çizilir, gerçek boyu hatırlanır (auto);
-   tahmini boy yalnız hiç çizilmemiş bölümde geçerlidir ve ekranın altında kaldığı için görünür kutu
-   kaymaz (CLS 0). Tahmin, çapaya giden kaydırmayı saptırırdı (yumuşak kaydırmada #indir 723 px, d06fba8):
-   tema.js çapa tıklamasında, klavyede ve adreste çapa varken <main>'e .tam koyar; bölümlerin hepsi o an
-   bir kez çizilir, hedef gerçek boylarla hesaplanır. JS kapalıyken bölümler baştan çizilir (.js yok).
-   İlk ekrandaki kapak ve içindekiler hiç atlanmaz. */
-.js main:not(.tam) > :is(.tl, .araclar, .indir, .hakkimda, .kapanis) {
+   JS açıkken indirmelerden kapanışa bölümler ilk yerleşimde atlanır (content-visibility: auto): ilk
+   yerleşim ve boyama bunları çizmez. Bölüm görünür alana yaklaşınca çizilir, gerçek boyu hatırlanır (auto).
+   Atlanan bölüm, motorun yakınlık payının (Chromium'da görünür alanın %150'si) dışında başlamalı; yoksa
+   ikinci karede tahmini boydan gerçek boya geçer ve ilk boyamadan sonra kutu değişir (L-9 ölçümü: TL 1920
+   ve 2560 px'te, araçlar 2560x1440'ta bu payın içinde). İndirmeler 320-2560 px'te bu payın dışında başlar;
+   kaydırılmadıkça tahmini boyda kalır, ilk görünümde hiçbir kutu değişmez. Tahmin, çapaya giden kaydırmayı
+   saptırırdı (yumuşak kaydırmada #indir 723 px, d06fba8): tema.js çapa tıklamasında, klavyede ve adreste
+   çapa varken <main>'e .tam koyar; bölümlerin hepsi o an bir kez çizilir, hedef gerçek boylarla
+   hesaplanır. JS kapalıyken bölümler baştan çizilir (.js yok). */
+.js main:not(.tam) > :is(.indir, .hakkimda, .kapanis) {
   content-visibility: auto;
 }
 
-/* Tahminler 320-2560 px'te ölçülen boyların ortası (Chrome, TR ve EN; tl 1322-2293, araçlar 1171-2066,
-   indirmeler 1283-2099, hakkımda 315-654, kapanış 396-497 px). */
-.js main:not(.tam) > .tl {
-  contain-intrinsic-block-size: auto 1600px;
+/* Araçlar 320-2560 px'te en az 2325 px'te başlar: görünür alan <= 900 px yüksekken (telefonlar, 1280x800,
+   1366x768; Lighthouse mobil 412x823) yakınlık payının (2,5 x 900 = 2250 px) dışında kalır, o zaman atlanır. */
+@media (max-height: 899.98px) {
+  .js main:not(.tam) > .araclar {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 1500px;
+  }
 }
 
-.js main:not(.tam) > :is(.araclar, .indir) {
+/* Tahminler 320-2560 px'te ölçülen boyların ortası (Chrome, TR ve EN; indirmeler 1283-2099, hakkımda
+   315-654, kapanış 396-497 px). */
+.js main:not(.tam) > .indir {
   contain-intrinsic-block-size: auto 1500px;
 }
 

@@ -70,7 +70,7 @@ ${p.dosyalar.map((d) => {
     .flatMap((k) => veri.surumler.projeler[k].yayinlar)
     .filter((y) => !y.prerelease && derlemeAni - Date.parse(y.published_at) <= 90 * GUN).length;
 
-  const ttKareler = TT_ADIMLAR.map((k) => html`<li>${gorseller.resim(k, { dil, boyutlar: '(min-width: 1280px) 22vw, (min-width: 768px) 45vw, 90vw', altyazi: true })}</li>`);
+  const ttKareler = TT_ADIMLAR.map((k) => html`<li>${gorseller.resim(k, { dil, boyutlar: '(min-width: 1280px) 22vw, 45vw', altyazi: true })}</li>`);
   const kanitCizim = (sinif) => html`<figcaption class="kunye-yazi${sinif ? ` ${sinif}` : ''}">${kanit}</figcaption>`;
 
   const govde = html`${ust(ctx, { anaSayfada: true, sinif: 'ust-kapak' })}

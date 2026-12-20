@@ -647,6 +647,24 @@
   min-block-size: var(--dokunma);
 }
 
+/* --- Araç kareleri (şartname bölüm 7 "Ek"): TekTıkla ve KolayKur kareleri görünür alana yaklaşana kadar
+   çizilmez ve istenmez (ilk görünüm <= 8 istek). Yer tutucunun boyu karenin en-boy oranından gelir, çizilince
+   aynı kalır: çapalar ve kaydırma sapmaz. Bölüm düzeyinde content-visibility kullanılmaz (tahmini boy, yumuşak
+   kaydırmada #indir'i 723 px saptırıyordu; ölçüldü). */
+.adimlar picture,
+.arac-kare picture {
+  display: block;
+  content-visibility: auto;
+}
+
+.adimlar picture {
+  aspect-ratio: 16 / 9;
+}
+
+.arac-kare picture {
+  aspect-ratio: 2200 / 1440;
+}
+
 /* --- #tl: gece zemini --------------------------------------------------------------------------- */
 .tl {
   padding-block: var(--bolum);

@@ -30,9 +30,9 @@ window.BK_I18N = {
     demo_note: "Bu örnek uygulamayı taklit eder. Slayttaki kayıt ise uygulamanın kendisinden alındı.",
 
     tl_desc: "Hep yapmak istediğim 3D futbol menajerlik oyunu. Ticari bir amacı yok; isteyen oynayabilir.",
-    tl_platform: "Tarayıcıda oynanıyor; Windows, Linux ve Android için indirilebiliyor",
+    tl_platform: "Tarayıcıda oynanıyor; Windows ve Linux için indirilebiliyor; Android'de yalnız 3D maç demosu var",
     tl_matches: "Tarayıcıda, 3D bir maç motorunda oynanıyor",
-    tl_scope: "33 lig; kadro, taktik, antrenman, transfer, sağlık merkezi, ödüller, bilet, kombine ve sponsorlar",
+    tl_scope: "41 lig; kadro, taktik, antrenman, transfer, sağlık merkezi, ödüller, bilet, kombine ve sponsorlar",
     shots_label: "Oyundan kareler", shot_rec: "Maç kaydı", shot_sunset: "Gün batımı", shot_tactics: "Taktik", shot_commercial: "Bilet ve sponsor",
     shot_note: "Oyundan gerçek kareler; kulüp ve oyuncu adları kurgusal.",
     shot_alt_sunset: "TOUCHLINE 27: gün batımında 3D maç, kale arkası kamera", shot_alt_tactics: "TOUCHLINE 27 taktik ekranı", shot_alt_commercial: "TOUCHLINE 27 bilet, kombine ve sponsor ekranı",
@@ -113,9 +113,9 @@ window.BK_I18N = {
     demo_note: "This example imitates the app. The recording on the slide was taken from the app itself.",
 
     tl_desc: "The 3D football management game I always wanted to make. It's non-commercial; anyone can play.",
-    tl_platform: "Plays in the browser; downloads for Windows, Linux and Android",
+    tl_platform: "Plays in the browser; downloads for Windows and Linux; only a 3D match demo on Android",
     tl_matches: "Played in a 3D match engine, right in the browser",
-    tl_scope: "33 leagues; squad, tactics, training, transfers, medical centre, awards, tickets, season tickets and sponsors",
+    tl_scope: "41 leagues; squad, tactics, training, transfers, medical centre, awards, tickets, season tickets and sponsors",
     shots_label: "Frames from the game", shot_rec: "Match recording", shot_sunset: "Sunset", shot_tactics: "Tactics", shot_commercial: "Tickets and sponsors",
     shot_note: "Real frames from the game; club and player names are fictional.",
     shot_alt_sunset: "TOUCHLINE 27: a 3D match at sunset, behind-the-goal camera", shot_alt_tactics: "TOUCHLINE 27 tactics screen", shot_alt_commercial: "TOUCHLINE 27 tickets, season tickets and sponsors screen",

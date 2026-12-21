@@ -2,7 +2,7 @@
 window.BK_I18N = {
   tr: {
     meta_title: "Burak Kaya | Yazılım geliştirici",
-    meta_desc: "Yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.",
+    meta_desc: "Yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yaptım.",
     skip: "İçeriğe geç", lang_label: "Dil", nav_projects: "Projeler", slides_label: "Slaytlar",
     theme_dark: "Koyu temaya geç", theme_light: "Açık temaya geç",
     s_intro: "Giriş", s_about: "Hakkımda", s_how: "Yöntem", s_contact: "İletişim",
@@ -10,7 +10,7 @@ window.BK_I18N = {
     hint_x: "Tekerleği çevir, ok tuşlarına bas ya da kenardaki camı sürükle.",
     hint_y: "Yukarı kaydır ya da alttaki cama dokun.",
 
-    hero_title: "Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yapıyorum.",
+    hero_title: "Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yaptım.",
     hero_lead: "Ben Burak, yazılım geliştiriyorum. Yaptıklarım ya kendi ihtiyacımdan ya da hep yapmak istediğim bir fikirden çıkıyor; kodu yapay zekâyla birlikte yazıyorum.",
     cta_mail: "E-posta gönder", cta_projects: "Projeleri gör", cta_copy: "Adresi kopyala",
     mail_label: "burakcnkkaya@gmail.com adresine e-posta gönder",
@@ -66,7 +66,7 @@ window.BK_I18N = {
     about_p2: "Uygulamalarım bu alışkanlıktan çıkıyor. Önce kendi işimi kolaylaştıran aracı yazıp kullanıyorum; işe yarıyorsa herkese açıyorum. TekTıkla ve KolayKur böyle doğdu.",
     about_p3: "TOUCHLINE 27 ise ihtiyaçtan değil, hevesten doğdu. Futbolu ve menajerlik oyunlarını çok seviyorum; hep kendi oyunumu yapmak istiyordum. Ticari bir amacı yok: tarayıcıda açılıyor, isteyen oynuyor.",
     lately_title: "Şu sıralar",
-    lately_1: "TOUCHLINE 27'yi büyütüyorum", lately_2: "3D oyun geliştirmeyi öğreniyorum", lately_3: "Yapay zekâyla yeni ürünler deniyorum",
+    lately_2: "3D oyun geliştirmeyi öğreniyorum", lately_3: "Yapay zekâyla yeni ürünler deniyorum",
     stack_title: "Kullandığım araçlar", stack_lang: "Diller", stack_ui: "Arayüz", stack_plat: "Platform", stack_way: "Yöntem", stack_ai: "Yapay zekâ destekli geliştirme",
 
     how_title: "Nasıl çalışıyorum",
@@ -85,7 +85,7 @@ window.BK_I18N = {
   },
   en: {
     meta_title: "Burak Kaya | Software developer",
-    meta_desc: "Software developer. I build tools that make everyday tasks easier, and a football management game.",
+    meta_desc: "Software developer. I build tools that make everyday tasks easier, and I made a football management game.",
     skip: "Skip to content", lang_label: "Language", nav_projects: "Projects", slides_label: "Slides",
     theme_dark: "Switch to dark theme", theme_light: "Switch to light theme",
     s_intro: "Intro", s_about: "About", s_how: "Process", s_contact: "Contact",
@@ -93,7 +93,7 @@ window.BK_I18N = {
     hint_x: "Turn the wheel, press the arrow keys, or drag the glass at the edge.",
     hint_y: "Swipe up, or tap the glass at the bottom.",
 
-    hero_title: "I build tools that make everyday tasks easier, and a football management game.",
+    hero_title: "I build tools that make everyday tasks easier, and I made a football management game.",
     hero_lead: "I'm Burak, a software developer. What I build comes either from something I needed myself or from an idea I always wanted to make; I write the code together with AI.",
     cta_mail: "Send an email", cta_projects: "See the projects", cta_copy: "Copy address",
     mail_label: "Send an email to burakcnkkaya@gmail.com",
@@ -149,7 +149,7 @@ window.BK_I18N = {
     about_p2: "My apps come out of that habit. I first write and use the tool that makes my own work easier; if it holds up, I open it to everyone. TekTıkla and KolayKur started that way.",
     about_p3: "TOUCHLINE 27 came from enthusiasm rather than need. I love football and management games, and I always wanted to make my own. It's non-commercial: it opens in the browser and anyone can play.",
     lately_title: "Lately",
-    lately_1: "Growing TOUCHLINE 27", lately_2: "Learning 3D game development", lately_3: "Trying out new products with AI",
+    lately_2: "Learning 3D game development", lately_3: "Trying out new products with AI",
     stack_title: "Tools I use", stack_lang: "Languages", stack_ui: "Interface", stack_plat: "Platform", stack_way: "Approach", stack_ai: "AI-assisted development",
 
     how_title: "How I work",

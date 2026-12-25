@@ -1,8 +1,8 @@
 /* Sitenin iki dildeki metinleri. HTML'deki Türkçe metin varsayılandır; betik dili buradan uygular. */
 window.BK_I18N = {
   tr: {
-    meta_title: "Burak Kaya | Yazılım geliştirici",
-    meta_desc: "Yazılım geliştiriyorum. Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yaptım.",
+    meta_title: "Burak Kaya",
+    meta_desc: "Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yaptım.",
     skip: "İçeriğe geç", lang_label: "Dil", nav_projects: "Projeler", slides_label: "Slaytlar",
     theme_dark: "Koyu temaya geç", theme_light: "Açık temaya geç",
     s_intro: "Giriş", s_about: "Hakkımda", s_how: "Yöntem", s_contact: "İletişim",
@@ -11,7 +11,7 @@ window.BK_I18N = {
     hint_y: "Yukarı kaydır ya da alttaki cama dokun.",
 
     hero_title: "Günlük işleri kolaylaştıran araçlar ve bir futbol menajerlik oyunu yaptım.",
-    hero_lead: "Ben Burak, yazılım geliştiriyorum. Yaptıklarım ya kendi ihtiyacımdan ya da hep yapmak istediğim bir fikirden çıkıyor; kodu yapay zekâyla birlikte yazıyorum.",
+    hero_lead: "Ben Burak. Yaptıklarım ya kendi ihtiyacımdan ya da hep yapmak istediğim bir fikirden çıkıyor; kodu yapay zekâyla birlikte yazıyorum.",
     cta_mail: "E-posta gönder", cta_projects: "Projeleri gör", cta_copy: "Adresi kopyala",
     mail_label: "burakcnkkaya@gmail.com adresine e-posta gönder",
     now_text: "Yeni projelere açığım.",
@@ -84,8 +84,8 @@ window.BK_I18N = {
     footer_note: "TOUCHLINE 27 ticari olmayan bir hobi projesidir; herhangi bir kulüp, lig veya yayıncı ile resmî bağlantısı yoktur. Adlar ve logolar ilgili sahiplerine aittir."
   },
   en: {
-    meta_title: "Burak Kaya | Software developer",
-    meta_desc: "Software developer. I build tools that make everyday tasks easier, and I made a football management game.",
+    meta_title: "Burak Kaya",
+    meta_desc: "I build tools that make everyday tasks easier, and I made a football management game.",
     skip: "Skip to content", lang_label: "Language", nav_projects: "Projects", slides_label: "Slides",
     theme_dark: "Switch to dark theme", theme_light: "Switch to light theme",
     s_intro: "Intro", s_about: "About", s_how: "Process", s_contact: "Contact",
@@ -94,7 +94,7 @@ window.BK_I18N = {
     hint_y: "Swipe up, or tap the glass at the bottom.",
 
     hero_title: "I build tools that make everyday tasks easier, and I made a football management game.",
-    hero_lead: "I'm Burak, a software developer. What I build comes either from something I needed myself or from an idea I always wanted to make; I write the code together with AI.",
+    hero_lead: "I'm Burak. What I build comes either from something I needed myself or from an idea I always wanted to make; I write the code together with AI.",
     cta_mail: "Send an email", cta_projects: "See the projects", cta_copy: "Copy address",
     mail_label: "Send an email to burakcnkkaya@gmail.com",
     now_text: "Open to new projects.",
